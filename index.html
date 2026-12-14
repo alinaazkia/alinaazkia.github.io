@@ -7,7 +7,7 @@
     
     <!-- Meta Tag PWA & Mobile Standalone Support -->
     <meta name="theme-color" content="#FDF6E7">
-    <meta name="description" content="Aplikasi Pustaka Sumatif 3 Interaktif untuk Alina - Al-Islam, Literasi Digital, English, dan PPKn">
+    <meta name="description" content="Aplikasi Pustaka Sumatif 3 Interaktif untuk Alina - Al-Islam, Literasi Digital, English, PPKn, Seni Rupa, Matematika, dan Games">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -181,7 +181,7 @@
                 <i data-lucide="folder-open" class="w-4 h-4"></i>
             </button>
             <div class="w-10 h-10 rounded-full bg-[#FFD426] border-2 border-[#FF7675] text-[#EE5253] font-kids font-bold text-lg flex items-center justify-center shadow-sm">
-                6
+                7
             </div>
         </div>
     </header>
@@ -192,12 +192,12 @@
     <main class="flex-1 flex flex-col justify-center items-center w-full relative my-1">
         
         <!-- Container Swipe Horizontal -->
-        <div id="cardsCarousel" class="w-full max-w-6xl mx-auto flex items-center justify-start lg:justify-center overflow-x-auto snap-x snap-mandatory no-scrollbar py-6 px-6 sm:px-10 gap-4 sm:gap-5 cursor-grab active:cursor-grabbing">
+        <div id="cardsCarousel" class="w-full max-w-6xl mx-auto flex items-center justify-start overflow-x-auto snap-x snap-mandatory no-scrollbar py-6 px-6 sm:px-10 gap-4 sm:gap-5 cursor-grab active:cursor-grabbing">
             <!-- Kartu Buku Di-render lewat JavaScript -->
         </div>
 
         <!-- Indikator Titik untuk Layar HP/Tablet (Swipe Indicator) -->
-        <div id="swipeDots" class="flex lg:hidden items-center justify-center gap-2 mt-1"></div>
+        <div id="swipeDots" class="flex items-center justify-center gap-2 mt-1"></div>
 
     </main>
 
@@ -248,20 +248,20 @@
                     </span>
                     <div>
                         <h3 class="font-kids font-bold text-lg text-[#4A3B32]">Daftar File Folder</h3>
-                        <p class="text-xs text-[#8C7A6B]">Akses cepat 6 halaman Sumatif 3</p>
+                        <p class="text-xs text-[#8C7A6B]">Akses cepat 7 modul & games</p>
                     </div>
                 </div>
                 <button onclick="closeAllLinksModal()" class="w-8 h-8 rounded-full bg-amber-200/70 hover:bg-amber-300 flex items-center justify-center text-[#4A3B32]">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
-            <div id="quickLinksList" class="space-y-2.5"></div>
+            <div id="quickLinksList" class="space-y-2.5 max-h-[65vh] overflow-y-auto pr-1"></div>
         </div>
     </div>
 
     <script>
         // ==========================================
-        // DATA 4 BUKU & LINK TARGET DALAM 1 FOLDER
+        // DATA 7 BUKU & LINK TARGET
         // ==========================================
         const books = [
             {
@@ -270,7 +270,7 @@
                 title: 'Al-Islam',
                 stage: 'BUKU 01',
                 file: 'alislam-sumatif-3.html',
-                bgColor: '#78C2F2',      // Biru Langit Cerah (seperti kartu 2 di referensi)
+                bgColor: '#78C2F2',      // Biru Langit Cerah
                 bottomBg: '#5BA8DC',
                 badgeText: '#3B8AC4',
                 accentBtn: 'bg-[#3B8AC4] hover:bg-[#2d73a6]',
@@ -280,19 +280,15 @@
                     <svg viewBox="0 0 180 140" class="w-full h-full">
                         <circle cx="140" cy="32" r="14" fill="#FFD426"/>
                         <circle cx="146" cy="28" r="12" fill="#78C2F2"/>
-                        <!-- Awan -->
                         <path d="M25 45 Q32 35 42 42 Q50 32 60 42 Q68 42 68 50 L22 50 Q20 45 25 45 Z" fill="#FFFFFF" opacity="0.85"/>
-                        <!-- Bangunan Masjid -->
                         <rect x="45" y="75" width="90" height="55" rx="6" fill="#FFFFFF"/>
                         <path d="M55 75 C55 42, 125 42, 125 75 Z" fill="#FFD426"/>
                         <rect x="88" y="34" width="4" height="12" fill="#F59E0B"/>
                         <circle cx="90" cy="32" r="4" fill="#F59E0B"/>
-                        <!-- Menara Kiri & Kanan -->
                         <rect x="30" y="55" width="16" height="75" rx="4" fill="#F8FAFC"/>
                         <path d="M28 55 L38 38 L48 55 Z" fill="#FF7675"/>
                         <rect x="134" y="55" width="16" height="75" rx="4" fill="#F8FAFC"/>
                         <path d="M132 55 L142 38 L152 55 Z" fill="#FF7675"/>
-                        <!-- Pintu -->
                         <path d="M78 130 L78 102 C78 92, 102 92, 102 102 L102 130 Z" fill="#3B8AC4"/>
                     </svg>
                 `,
@@ -308,7 +304,7 @@
                 title: 'Literasi Digital',
                 stage: 'BUKU 02',
                 file: 'digital-sumatif-3.html',
-                bgColor: '#98D147',      // Hijau Segar (seperti kartu 3 di referensi)
+                bgColor: '#98D147',      // Hijau Segar
                 bottomBg: '#7CB82F',
                 badgeText: '#5A9216',
                 accentBtn: 'bg-[#5A9216] hover:bg-[#497910]',
@@ -316,19 +312,15 @@
                 illustration: `
                     <!-- Ilustrasi Laptop & Roket Digital Lucu -->
                     <svg viewBox="0 0 180 140" class="w-full h-full">
-                        <!-- Bintang Dekorasi -->
                         <circle cx="32" cy="35" r="4" fill="#FFD426"/>
                         <circle cx="148" cy="42" r="5" fill="#FFFFFF" opacity="0.8"/>
-                        <!-- Laptop Lucu -->
                         <rect x="44" y="45" width="92" height="62" rx="10" fill="#334155"/>
                         <rect x="51" y="52" width="78" height="48" rx="6" fill="#E0F2FE"/>
-                        <!-- Wajah Senyum di Layar -->
                         <circle cx="78" cy="73" r="4" fill="#334155"/>
                         <circle cx="102" cy="73" r="4" fill="#334155"/>
                         <path d="M84 82 Q90 88 96 82" stroke="#334155" stroke-width="3.5" stroke-linecap="round" fill="none"/>
                         <circle cx="71" cy="79" r="3.5" fill="#FF7675" opacity="0.7"/>
                         <circle cx="109" cy="79" r="3.5" fill="#FF7675" opacity="0.7"/>
-                        <!-- Alas Keyboard -->
                         <rect x="32" y="107" width="116" height="12" rx="6" fill="#F8FAFC"/>
                         <rect x="76" y="107" width="28" height="4" rx="2" fill="#CBD5E1"/>
                     </svg>
@@ -345,7 +337,7 @@
                 title: 'English',
                 stage: 'BUKU 03',
                 file: 'english-sumatif-3.html',
-                bgColor: '#F55365',      // Merah Muda / Coral Cerah (seperti kartu 4 di referensi)
+                bgColor: '#F55365',      // Merah Muda / Coral Cerah
                 bottomBg: '#D93B4D',
                 badgeText: '#D93B4D',
                 accentBtn: 'bg-[#D93B4D] hover:bg-[#b82d3d]',
@@ -353,17 +345,13 @@
                 illustration: `
                     <!-- Ilustrasi Balon Udara & Buku English -->
                     <svg viewBox="0 0 180 140" class="w-full h-full">
-                        <!-- Awan Kecil -->
                         <circle cx="38" cy="52" r="10" fill="#FFFFFF" opacity="0.75"/>
                         <circle cx="48" cy="52" r="8" fill="#FFFFFF" opacity="0.75"/>
-                        <!-- Balon Udara -->
                         <path d="M90 20 C62 20, 56 58, 76 80 L104 80 C124 58, 118 20, 90 20 Z" fill="#FFD426"/>
                         <path d="M90 20 C76 20, 73 58, 83 80 L97 80 C107 58, 104 20, 90 20 Z" fill="#FFFFFF"/>
-                        <!-- Tali & Keranjang -->
                         <line x1="80" y1="80" x2="82" y2="94" stroke="#78350F" stroke-width="2.5"/>
                         <line x1="100" y1="80" x2="98" y2="94" stroke="#78350F" stroke-width="2.5"/>
                         <rect x="78" y="94" width="24" height="18" rx="4" fill="#B45309"/>
-                        <!-- Badge ABC -->
                         <rect x="118" y="82" width="38" height="22" rx="11" fill="#FFFFFF"/>
                         <text x="137" y="97" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="bold" font-size="12" fill="#D93B4D">ABC</text>
                     </svg>
@@ -380,7 +368,7 @@
                 title: 'PPKn',
                 stage: 'BUKU 04',
                 file: 'ppkn-sumatif-3.html',
-                bgColor: '#7657C9',      // Ungu Ceria (seperti kartu 5 di referensi)
+                bgColor: '#7657C9',      // Ungu Ceria
                 bottomBg: '#5D40B0',
                 badgeText: '#5D40B0',
                 accentBtn: 'bg-[#5D40B0] hover:bg-[#493091]',
@@ -388,11 +376,9 @@
                 illustration: `
                     <!-- Ilustrasi Bola Dunia & Bintang Persatuan -->
                     <svg viewBox="0 0 180 140" class="w-full h-full">
-                        <!-- Bola Dunia -->
                         <circle cx="90" cy="82" r="42" fill="#4ADE80"/>
                         <path d="M62 65 Q75 58 84 70 Q92 80 78 92 Q64 98 58 82 Z" fill="#FDE047"/>
                         <path d="M102 58 Q118 62 120 78 Q112 94 98 88 Q92 75 102 58 Z" fill="#FDE047"/>
-                        <!-- Perisai Bintang Emas di Atas -->
                         <path d="M90 20 L108 28 L108 45 C108 56, 90 64, 90 64 C90 64, 72 56, 72 45 L72 28 Z" fill="#FFD426" stroke="#FFFFFF" stroke-width="3"/>
                         <polygon points="90,31 93,39 101,39 95,44 97,52 90,47 83,52 85,44 79,39 87,39" fill="#EE5253"/>
                     </svg>
@@ -417,19 +403,14 @@
                 illustration: `
                     <!-- Ilustrasi Palet Lukis & Kuas Warna-Warni -->
                     <svg viewBox="0 0 180 140" class="w-full h-full">
-                        <!-- Percikan Bintang Kreativitas -->
                         <circle cx="35" cy="36" r="4.5" fill="#FFFFFF" opacity="0.85"/>
                         <circle cx="145" cy="34" r="5" fill="#FFD426"/>
-                        <!-- Palet Lukis Kayu Krem -->
                         <path d="M45 78 C38 52, 65 32, 98 36 C126 40, 144 62, 136 86 C130 102, 112 100, 104 92 C96 84, 86 92, 86 104 C86 116, 62 118, 50 100 C47 93, 46 85, 45 78 Z" fill="#FFFBEB"/>
-                        <!-- Lubang Jempol Palet -->
                         <circle cx="114" cy="74" r="8" fill="#FF9F43"/>
-                        <!-- Tetesan Cat Warna-Warni -->
                         <circle cx="66" cy="56" r="7.5" fill="#EE5253"/>
                         <circle cx="88" cy="48" r="7.5" fill="#FFD426"/>
                         <circle cx="112" cy="54" r="7" fill="#2ECC71"/>
                         <circle cx="62" cy="80" r="7.5" fill="#3B8AC4"/>
-                        <!-- Kuas Lukis Melintang -->
                         <g transform="rotate(-32 105 88)">
                             <rect x="65" y="84" width="68" height="8" rx="4" fill="#78350F"/>
                             <rect x="128" y="83" width="10" height="10" rx="2" fill="#CBD5E1"/>
@@ -457,15 +438,11 @@
                 illustration: `
                     <!-- Ilustrasi Kalkulator Ceria & Bentuk Geometri -->
                     <svg viewBox="0 0 180 140" class="w-full h-full">
-                        <!-- Bentuk Geometri Melayang -->
                         <polygon points="34,42 46,24 58,42" fill="#FFD426"/>
                         <circle cx="144" cy="34" r="9" fill="#FF7675"/>
-                        <!-- Badan Kalkulator / Papan Hitung -->
                         <rect x="52" y="26" width="76" height="98" rx="14" fill="#FFFFFF"/>
                         <rect x="61" y="36" width="58" height="24" rx="6" fill="#E0F2FE"/>
-                        <!-- Teks 1 + 2 = 3 di Layar -->
                         <text x="90" y="53" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="bold" font-size="14" fill="#14877C">1 + 2 = 3</text>
-                        <!-- Tombol Simbol Matematika (+, -, x, =) -->
                         <rect x="62" y="68" width="24" height="20" rx="6" fill="#FFD426"/>
                         <text x="74" y="83" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="bold" font-size="15" fill="#4A3B32">+</text>
                         <rect x="94" y="68" width="24" height="20" rx="6" fill="#78C2F2"/>
@@ -482,6 +459,46 @@
                     { code: 'UJIAN', name: 'Mulai Latihan Sumatif 3', file: 'mtk-sumatif-3.html', primary: true },
                     { code: 'INTERAKTIF', name: '⏰ Belajar Jam Interaktif (Kelas 1 SD)', file: 'mtk-jam.html', primary: true }
                 ]
+            },
+            {
+                id: 'games',
+                subtitle: 'Zona Bermain',
+                title: 'Games',
+                stage: 'BUKU 07',
+                file: 'games/kalkulator-ajaib.html',
+                bgColor: '#FF6B9D',      // Pink Magenta Ceria
+                bottomBg: '#E04F80',
+                badgeText: '#C93668',
+                accentBtn: 'bg-[#C93668] hover:bg-[#ad2855]',
+                description: 'Kumpulan permainan edukatif seru untuk melatih logika berhitung, ketangkasan, dan kreativitas Alina.',
+                illustration: `
+                    <!-- Ilustrasi Stick Gamepad Ceria & Bintang -->
+                    <svg viewBox="0 0 180 140" class="w-full h-full">
+                        <!-- Bintang Dekorasi -->
+                        <circle cx="34" cy="36" r="5" fill="#FFD426"/>
+                        <circle cx="146" cy="38" r="4.5" fill="#FFFFFF" opacity="0.9"/>
+                        <path d="M138 22 L140 27 L145 28 L141 31 L142 36 L138 33 L134 36 L135 31 L131 28 L136 27 Z" fill="#FFD426"/>
+                        <!-- Badan Gamepad -->
+                        <rect x="34" y="48" width="112" height="58" rx="29" fill="#FFFFFF"/>
+                        <circle cx="58" cy="86" r="22" fill="#FFFFFF"/>
+                        <circle cx="122" cy="86" r="22" fill="#FFFFFF"/>
+                        <!-- D-Pad Kiri -->
+                        <rect x="54" y="64" width="10" height="26" rx="3" fill="#4A3B32"/>
+                        <rect x="46" y="72" width="26" height="10" rx="3" fill="#4A3B32"/>
+                        <!-- Tombol Aksi Kanan -->
+                        <circle cx="122" cy="66" r="5.5" fill="#FFD426"/>
+                        <circle cx="133" cy="77" r="5.5" fill="#2EC4B6"/>
+                        <circle cx="122" cy="88" r="5.5" fill="#EE5253"/>
+                        <circle cx="111" cy="77" r="5.5" fill="#78C2F2"/>
+                        <!-- Tombol Tengah -->
+                        <rect x="82" y="74" width="16" height="6" rx="3" fill="#CBD5E1"/>
+                    </svg>
+                `,
+                toc: [
+                    { code: 'GAME 01', name: '🧮 Kalkulator Ajaib (Balok Hitung)', file: 'games/kalkulator-ajaib.html', primary: true },
+                    { code: 'GAME 02', name: '⏰ Tantangan Jam Interaktif', file: 'mtk-jam.html' },
+                    { code: 'SEGERA', name: '🎮 Petualangan Angka Berikutnya', file: 'games/kalkulator-ajaib.html' }
+                ]
             }
         ];
 
@@ -496,7 +513,7 @@
             carousel.innerHTML = '';
             swipeDots.innerHTML = '';
 
-            // 1. KARTU GREETING CERIA UNTUK ALINA (Di sebelah kiri buku Al-Islam, bukan berbentuk buku)
+            // 1. KARTU GREETING CERIA UNTUK ALINA
             const greetingCard = document.createElement('div');
             greetingCard.className = 'snap-center shrink-0 w-[215px] sm:w-[230px] h-[370px] sm:h-[395px] rounded-[28px] bg-gradient-to-b from-[#FFE659] to-[#FFD026] border-4 border-white shadow-[0_12px_24px_-6px_rgba(245,158,11,0.3)] relative overflow-hidden flex flex-col justify-between p-5 text-center select-none';
             greetingCard.innerHTML = `
@@ -522,28 +539,20 @@
                 <!-- Ilustrasi Karakter Ceria (Bukan Buku) -->
                 <div class="relative z-10 w-full h-[145px] flex items-end justify-center mt-auto">
                     <svg viewBox="0 0 180 140" class="w-44 h-36">
-                        <!-- Bintang & Hati Melayang -->
                         <circle cx="30" cy="40" r="5" fill="#FFFFFF"/>
                         <circle cx="150" cy="35" r="6" fill="#FF7675"/>
                         <path d="M142 62 L145 68 L152 69 L147 74 L148 81 L142 77 L136 81 L137 74 L132 69 L139 68 Z" fill="#FFFFFF"/>
-                        
-                        <!-- Karakter Anak/Maskot Ceria Melambai -->
                         <circle cx="90" cy="78" r="36" fill="#FFFBEB" stroke="#F59E0B" stroke-width="4"/>
-                        <!-- Rambut / Pita Lucu -->
                         <path d="M62 65 Q90 35 118 65" fill="#4A3B32"/>
                         <circle cx="116" cy="52" r="9" fill="#EE5253"/>
                         <circle cx="116" cy="52" r="4" fill="#FFD426"/>
-                        <!-- Mata Berbinar & Senyum Lebar -->
                         <circle cx="78" cy="76" r="4.5" fill="#4A3B32"/>
                         <circle cx="79.5" cy="74.5" r="1.5" fill="#FFFFFF"/>
                         <circle cx="102" cy="76" r="4.5" fill="#4A3B32"/>
                         <circle cx="103.5" cy="74.5" r="1.5" fill="#FFFFFF"/>
-                        <!-- Pipi Merona -->
                         <ellipse cx="69" cy="84" rx="5.5" ry="3.5" fill="#FF7675" opacity="0.65"/>
                         <ellipse cx="111" cy="84" rx="5.5" ry="3.5" fill="#FF7675" opacity="0.65"/>
-                        <!-- Mulut Tertawa Ceria -->
                         <path d="M80 86 Q90 98 100 86 Z" fill="#EE5253"/>
-                        <!-- Tangan Melambai -->
                         <path d="M48 82 Q38 66 48 58 Q56 64 56 80" fill="#FDE68A" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
                         <path d="M132 82 Q142 66 132 58 Q124 64 124 80" fill="#FDE68A" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
                     </svg>
@@ -560,9 +569,8 @@
             };
             swipeDots.appendChild(greetDot);
 
-            // 2. RENDER 4 KARTU BUKU DI SEBELAH KANANNYA
+            // 2. RENDER SEMUA KARTU BUKU DI SEBELAH KANANNYA
             books.forEach((book, index) => {
-                // Kartu Vertikal Tinggi dengan Sudut Membulat (Rounded-3xl)
                 const card = document.createElement('div');
                 card.className = 'module-card snap-center shrink-0 w-[215px] sm:w-[230px] h-[370px] sm:h-[395px] rounded-[28px] relative overflow-hidden flex flex-col justify-between cursor-pointer select-none';
                 card.style.backgroundColor = book.bgColor;
@@ -582,7 +590,7 @@
                             ${book.title}
                         </h2>
                         
-                        <!-- Pil Putih (Mirip 'STAGE 1-1' di referensi) -->
+                        <!-- Pil Putih -->
                         <div class="mt-3 px-4 py-1 rounded-full bg-white shadow-sm">
                             <span class="font-kids text-xs font-bold tracking-wider uppercase" style="color: ${book.badgeText}">
                                 ${book.stage}
@@ -592,15 +600,10 @@
 
                     <!-- Bagian Bawah: Ilustrasi Karakter/Objek & Latar Belakang Bawah -->
                     <div class="relative w-full h-[185px] mt-auto flex items-end justify-center">
-                        <!-- Lengkung Latar Bawah -->
                         <div class="absolute bottom-0 inset-x-0 h-20 rounded-t-[40px]" style="background-color: ${book.bottomBg}"></div>
-                        
-                        <!-- Ilustrasi SVG -->
                         <div class="relative z-10 w-44 h-36 mb-3 transition-transform duration-300 group-hover:scale-105">
                             ${book.illustration}
                         </div>
-
-                        <!-- Petunjuk Ketuk Kecil -->
                         <div class="absolute bottom-2.5 right-3 z-20 w-7 h-7 rounded-full bg-white/25 backdrop-blur-sm flex items-center justify-center text-white">
                             <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
                         </div>
@@ -609,7 +612,6 @@
 
                 carousel.appendChild(card);
 
-                // Dot Indikator untuk Mobile (index + 1 karena slot 0 adalah kartu greeting)
                 const dot = document.createElement('button');
                 dot.ariaLabel = `Geser ke ${book.title}`;
                 dot.className = 'h-2.5 w-2.5 rounded-full bg-[#D5C7B8] transition-all duration-300';
@@ -619,7 +621,6 @@
                 swipeDots.appendChild(dot);
             });
 
-            // Isi juga Modal Daftar Cepat
             renderQuickLinks();
             lucide.createIcons();
         }
@@ -638,12 +639,10 @@
             const overlay = document.getElementById('bookOverlay');
             const container = document.getElementById('openBookContent');
 
-            // Pisahkan daftar isi menjadi lembaran (3 materi per lembar)
             const itemsPerPage = 3;
             const totalPages = Math.ceil(book.toc.length / itemsPerPage);
             const currentItems = book.toc.slice(page * itemsPerPage, (page + 1) * itemsPerPage);
 
-            // Render Daftar Isi pada Lembar Aktif
             const tocItemsHTML = currentItems.map((item, idx) => {
                 const realIdx = page * itemsPerPage + idx;
                 return `
@@ -679,7 +678,6 @@
                 </a>
             `}).join('');
 
-            // Tombol Navigasi Lembar Baru jika daftar isi lebih dari 1 lembar (3 materi awal -> Lembar 2)
             const pageNavHTML = totalPages > 1 ? `
                 <div class="mt-4 pt-3 border-t-2 border-dashed border-amber-200 flex items-center justify-between gap-2">
                     ${page > 0 ? `
@@ -702,11 +700,9 @@
                 </div>
             ` : '';
 
-            // Susun Buku Terbuka 2 Halaman (Kiri: Sampul Dalam & Ilustrasi, Kanan: Daftar Isi & Link HTML)
             container.innerHTML = `
                 <!-- HALAMAN KIRI (Sampul Dalam Berwarna) -->
                 <div class="paper-stack-left rounded-t-3xl md:rounded-l-3xl md:rounded-tr-none p-6 sm:p-8 text-white flex flex-col justify-between relative overflow-hidden" style="background-color: ${book.bgColor}">
-                    <!-- Efek Lipatan Tengah di Sisi Kanan Halaman Kiri -->
                     <div class="hidden md:block absolute inset-y-0 right-0 w-8 book-gutter pointer-events-none"></div>
 
                     <div>
@@ -722,12 +718,10 @@
                         </p>
                     </div>
 
-                    <!-- Ilustrasi di Halaman Kiri -->
                     <div class="w-44 h-36 mx-auto my-4 drop-shadow-md">
                         ${book.illustration}
                     </div>
 
-                    <!-- Info File Target -->
                     <div class="bg-black/15 backdrop-blur-sm rounded-2xl px-4 py-2.5 flex items-center justify-between text-xs">
                         <span class="text-white/80 font-medium">File Tujuan:</span>
                         <code class="font-mono font-bold text-white bg-white/15 px-2 py-0.5 rounded-md">${currentItems[0]?.file || book.file}</code>
@@ -736,7 +730,6 @@
 
                 <!-- HALAMAN KANAN (Kertas Putih Krem - Daftar Isi) -->
                 <div class="paper-stack-right bg-[#FFFDF9] rounded-b-3xl md:rounded-r-3xl md:rounded-bl-none p-6 sm:p-8 flex flex-col justify-between relative">
-                    <!-- Efek Lipatan Tengah di Sisi Kiri Halaman Kanan -->
                     <div class="hidden md:block absolute inset-y-0 left-0 w-6 book-gutter pointer-events-none"></div>
 
                     <div>
@@ -746,15 +739,14 @@
                                     ${totalPages > 1 ? `Navigasi Halaman • Lembar ${page + 1}` : 'Navigasi Halaman'}
                                 </span>
                                 <h3 class="font-kids text-2xl font-bold text-[#4A3B32]">
-                                    ${page === 1 && book.id === 'matematika' ? 'Media Belajar Interaktif' : 'Daftar Isi Buku'}
+                                    ${book.id === 'games' ? 'Pilih Permainan' : (page === 1 && book.id === 'matematika' ? 'Media Belajar Interaktif' : 'Daftar Isi Buku')}
                                 </h3>
                             </div>
                             <span class="w-10 h-10 rounded-2xl bg-[#FDF6E7] border border-amber-200 flex items-center justify-center text-[#EE5253]">
-                                <i data-lucide="${page === 1 ? 'clock' : 'list-ordered'}" class="w-5 h-5"></i>
+                                <i data-lucide="${book.id === 'games' ? 'gamepad-2' : (page === 1 ? 'clock' : 'list-ordered')}" class="w-5 h-5"></i>
                             </span>
                         </div>
 
-                        <!-- Daftar Bab & Link Langsung -->
                         <div class="space-y-3">
                             ${tocItemsHTML}
                         </div>
@@ -762,7 +754,6 @@
                         ${pageNavHTML}
                     </div>
 
-                    <!-- Footer Halaman Kanan -->
                     <div class="mt-5 pt-3 border-t border-amber-100 flex items-center justify-between text-xs text-[#8C7A6B]">
                         <span>Klik daftar isi untuk membuka file</span>
                         <button onclick="closeBookOverlay()" class="font-bold text-[#EE5253] hover:underline">
@@ -782,7 +773,7 @@
         }
 
         // ==========================================
-        // MODAL AKSES CEPAT KE 4 LINK HTML
+        // MODAL AKSES CEPAT KE SEMUA LINK HTML
         // ==========================================
         function renderQuickLinks() {
             const list = document.getElementById('quickLinksList');
@@ -839,7 +830,6 @@
             }
         });
 
-        // Drag dengan mouse di desktop
         let isDragging = false;
         let startX = 0;
         let scrollStart = 0;
@@ -858,7 +848,6 @@
             carousel.scrollLeft = scrollStart - (x - startX) * 1.4;
         });
 
-        // Tutup overlay dengan tombol ESC
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closeBookOverlay();
@@ -873,7 +862,6 @@
 
         function setupPWA() {
             try {
-                // 1. Buat Ikon Aplikasi SVG Ceria & Konversi ke Data URL
                 const appIconSvg = `
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
                         <rect width="512" height="512" rx="115" fill="#FFD426"/>
@@ -887,15 +875,13 @@
                 `.trim();
                 const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(appIconSvg);
 
-                // Pasang Apple Touch Icon untuk perangkat iOS/iPadOS
                 const appleIconEl = document.getElementById('appleTouchIcon');
                 if (appleIconEl) appleIconEl.href = iconUrl;
 
-                // 2. Buat Web App Manifest secara dinamis dalam 1 file
                 const manifestData = {
                     name: 'Pustaka Belajar Alina - Sumatif 3',
                     short_name: 'Pustaka Alina',
-                    description: 'Aplikasi Buku Interaktif Sumatif 3 (Al-Islam, Literasi Digital, English, PPKn)',
+                    description: 'Aplikasi Buku Interaktif Sumatif 3 (Al-Islam, Literasi Digital, English, PPKn, Seni Rupa, Matematika & Games)',
                     start_url: './index.html',
                     scope: './',
                     display: 'standalone',
@@ -923,10 +909,9 @@
                 const manifestLink = document.getElementById('pwaManifestLink');
                 if (manifestLink) manifestLink.href = manifestUrl;
 
-                // 3. Daftarkan Inline Service Worker untuk Cache Offline
                 if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
                     const swCode = `
-                        const CACHE_NAME = 'pustaka-alina-sumatif3-v3';
+                        const CACHE_NAME = 'pustaka-alina-sumatif3-v4';
                         const ASSETS_TO_CACHE = [
                             './',
                             './index.html',
@@ -936,7 +921,8 @@
                             './ppkn-sumatif-3.html',
                             './senirupa-sumatif-3.html',
                             './mtk-sumatif-3.html',
-                            './mtk-jam.html'
+                            './mtk-jam.html',
+                            './games/kalkulator-ajaib.html'
                         ];
 
                         self.addEventListener('install', (event) => {
@@ -979,16 +965,13 @@
 
                     const swBlob = new Blob([swCode], { type: 'application/javascript' });
                     const swUrl = URL.createObjectURL(swBlob);
-                    navigator.serviceWorker.register(swUrl).catch(() => {
-                        // Abaikan jika dijalankan langsung lewat file:// lokal tanpa server HTTP/HTTPS
-                    });
+                    navigator.serviceWorker.register(swUrl).catch(() => {});
                 }
             } catch (err) {
                 console.warn('Inisialisasi PWA dilewati:', err);
             }
         }
 
-        // Tangkap event instalasi PWA dari browser (Chrome/Edge/Android)
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredPrompt = e;
@@ -1010,7 +993,6 @@
             deferredPrompt = null;
         }
 
-        // Jalankan saat halaman dimuat
         renderBookCards();
         setupPWA();
     </script>
