@@ -470,7 +470,7 @@
                 bottomBg: '#E04F80',
                 badgeText: '#C93668',
                 accentBtn: 'bg-[#C93668] hover:bg-[#ad2855]',
-                description: 'Kumpulan permainan edukatif seru untuk melatih logika berhitung, ketangkasan, dan kreativitas Alina.',
+                description: 'Kumpulan permainan edukatif seru untuk melatih logika berhitung, ketangkasan, dan petualangan angka Alina.',
                 illustration: `
                     <!-- Ilustrasi Stick Gamepad Ceria & Bintang -->
                     <svg viewBox="0 0 180 140" class="w-full h-full">
@@ -496,8 +496,8 @@
                 `,
                 toc: [
                     { code: 'GAME 01', name: '🧮 Kalkulator Ajaib (Balok Hitung)', file: 'games/kalkulator-ajaib.html', primary: true },
-                    { code: 'GAME 02', name: '⏰ Tantangan Jam Interaktif', file: 'mtk-jam.html' },
-                    { code: 'SEGERA', name: '🎮 Petualangan Angka Berikutnya', file: 'games/kalkulator-ajaib.html' }
+                    { code: 'GAME 02', name: '⚔️ RPG Number Bound', file: '/games/rpg-number-bound.html', primary: true },
+                    { code: 'GAME 03', name: '⏰ Tantangan Jam Interaktif', file: 'mtk-jam.html' }
                 ]
             }
         ];
@@ -911,7 +911,7 @@
 
                 if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
                     const swCode = `
-                        const CACHE_NAME = 'pustaka-alina-sumatif3-v4';
+                        const CACHE_NAME = 'pustaka-alina-sumatif3-v5';
                         const ASSETS_TO_CACHE = [
                             './',
                             './index.html',
@@ -922,7 +922,8 @@
                             './senirupa-sumatif-3.html',
                             './mtk-sumatif-3.html',
                             './mtk-jam.html',
-                            './games/kalkulator-ajaib.html'
+                            './games/kalkulator-ajaib.html',
+                            '/games/rpg-number-bound.html'
                         ];
 
                         self.addEventListener('install', (event) => {
