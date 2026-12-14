@@ -172,6 +172,15 @@
             text-shadow: -1.5px -1.5px 0 #18181b, 1.5px -1.5px 0 #18181b, -1.5px 1.5px 0 #18181b, 1.5px 1.5px 0 #18181b, 0 3px 0 #18181b;
         }
 
+        /* Kursor Drag & Pan untuk Papan Kanvas */
+        .canvas-grab {
+            cursor: grab;
+            touch-action: none;
+        }
+        .canvas-grab:active {
+            cursor: grabbing;
+        }
+
         /* Custom scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 999px; }
@@ -180,110 +189,132 @@
 <body class="bg-retro-board text-zinc-900 h-screen w-screen flex flex-col lg:flex-row overflow-hidden">
 
     <!-- ========================================================== -->
-    <!-- SISI KIRI (75%): PAPAN BLOK 3D RETRO (TANPA HEADER ATAS)   -->
+    <!-- SISI KIRI (SISA AREA FULL-WIDTH): PAPAN BLOK 3D RETRO      -->
     <!-- ========================================================== -->
-    <main class="w-full lg:w-[75%] h-[56%] lg:h-full relative flex items-center justify-center overflow-hidden p-4 md:p-8">
+    <main id="board-viewport" class="canvas-grab w-full lg:flex-1 h-[48%] lg:h-full relative flex items-center justify-center overflow-hidden select-none">
         
-        <!-- Area Kanvas Blok di Tengah (Vertikal & Horizontal Lurus) -->
-        <div id="canvas-area" class="w-full h-full overflow-auto flex items-center justify-center pb-20 lg:pb-16">
-            <div id="blocks-stage" class="flex flex-wrap items-end justify-center gap-4 md:gap-6 m-auto">
-                <!-- Tampilan Awal Kosong (Hanya papan bersih siap dimainkan) -->
+        <!-- Layer Transformasi (Pan / Geser + Zoom) -->
+        <div id="pan-zoom-layer" class="w-full h-full flex items-center justify-center origin-center transition-transform duration-75 ease-out pointer-events-none">
+            <div id="blocks-stage" class="flex flex-wrap items-end justify-center gap-4 md:gap-6 pointer-events-auto p-8">
+                <!-- Blok visual 3D dirender di sini -->
             </div>
         </div>
 
-        <!-- POPUP QUEST RETRO DI KIRI BAWAH (Seperti Referensi Game) -->
-        <div id="quest-popup" class="quest-bubble font-mono-quest absolute bottom-4 left-4 md:bottom-6 md:left-6 z-20 p-4 md:p-5 max-w-[380px] md:max-w-[480px] flex items-center gap-3.5 md:gap-4 transition-all duration-200">
-            <!-- Tombol Ikon Quest / Sound Bulat Retro di Kiri Popup -->
-            <button id="sound-toggle" class="retro-btn btn-retro-green w-14 h-14 shrink-0 rounded-full flex items-center justify-center text-2xl font-bold" title="Suara Game">
-                🔊
+        <!-- KONTROL NAVIGASI PAPAN DI POJOK KIRI BAWAH (Zoom, Center, Rotate) -->
+        <div id="board-controls" class="absolute bottom-4 left-4 z-30 flex items-center gap-2 bg-white/95 border-[3px] border-zinc-900 p-2 rounded-2xl shadow-[0_5px_0_#cbd5e1,0_7px_0_#18181b]">
+            <button onclick="zoomBoard(-0.15)" class="retro-btn btn-retro-white w-10 h-10 flex items-center justify-center font-game text-xl" title="Perkecil (Zoom Out)">
+                −
             </button>
-            
-            <!-- Isi Teks Quest / Penjelasan Operasi -->
-            <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-2 mb-1.5">
-                    <span id="quest-badge" class="bg-amber-300 border-2 border-zinc-900 text-zinc-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">
-                        QUEST HITUNG
-                    </span>
-                    <span id="quest-step-count" class="text-sm md:text-base font-extrabold text-blue-600"></span>
-                </div>
-                <p id="visual-description" class="text-sm sm:text-base md:text-lg font-bold text-zinc-900 leading-snug tracking-tight">
-                    Tekan angka di kalkulator kanan untuk menyusun blok 3D!
-                </p>
-            </div>
+            <span id="zoom-label" class="font-mono-quest text-xs font-extrabold px-1.5 min-w-[46px] text-center text-zinc-800">
+                100%
+            </span>
+            <button onclick="zoomBoard(0.15)" class="retro-btn btn-retro-white w-10 h-10 flex items-center justify-center font-game text-xl" title="Perbesar (Zoom In)">
+                +
+            </button>
+            <div class="w-[2px] h-6 bg-zinc-300 mx-0.5"></div>
+            <button onclick="resetBoardView()" class="retro-btn btn-retro-blue px-3 h-10 flex items-center justify-center gap-1.5 font-mono-quest text-xs font-extrabold" title="Kembali ke Posisi Tengah">
+                <span>🎯</span>
+                <span>CENTER</span>
+            </button>
+            <button id="rotate-btn" onclick="toggleRotateBoard()" class="retro-btn btn-retro-orange px-3 h-10 flex items-center justify-center gap-1.5 font-mono-quest text-xs font-extrabold" title="Putar Arah Susunan Blok (Vertikal / Horizontal)">
+                <span>🔄</span>
+                <span id="rotate-label">ROTATE</span>
+            </button>
         </div>
 
         <!-- Notifikasi Peringatan Batas Blok (Bergaya Retro) -->
         <div id="toast-message" class="hidden absolute top-5 left-1/2 -translate-x-1/2 bg-amber-300 border-3 border-zinc-900 text-zinc-900 px-5 py-2 rounded-full shadow-[0_4px_0_#18181b] font-extrabold text-xs md:text-sm items-center gap-2 z-30">
             <span>⚡</span>
-            <span id="toast-text">Maksimal 20 blok agar muat di papan!</span>
+            <span id="toast-text">Maksimal 50 blok agar muat di papan!</span>
         </div>
     </main>
 
     <!-- ========================================================== -->
-    <!-- SISI KANAN (25%): HANGING CALCULATOR (CENTER VERTICAL)     -->
+    <!-- SISI KANAN (FIXED 280PX): NOTIF QUEST ATAS + CALCULATOR    -->
     <!-- ========================================================== -->
-    <aside class="w-full lg:w-[25%] h-[44%] lg:h-full flex items-center justify-center p-3 md:p-5 z-20">
+    <aside class="w-full lg:w-[280px] shrink-0 h-[52%] lg:h-full flex flex-col items-center justify-center gap-3 p-3 lg:px-0 lg:pr-5 z-20 overflow-y-auto">
         
-        <!-- Panel Kalkulator Menggantung (Hanging Frame) di Tengah Vertikal -->
-        <div class="retro-panel w-full max-w-[340px] p-3.5 md:p-4 flex flex-col gap-3">
+        <!-- POPUP QUEST RETRO DI ATAS KALKULATOR -->
+        <div id="quest-popup" class="quest-bubble font-mono-quest w-full max-w-[280px] p-3 flex items-start gap-2.5 transition-all duration-200">
+            <!-- Tombol Ikon Quest / Sound Bulat Retro -->
+            <button id="sound-toggle" class="retro-btn btn-retro-green w-10 h-10 shrink-0 rounded-full flex items-center justify-center text-lg font-bold mt-0.5" title="Suara Game">
+                🔊
+            </button>
+            
+            <!-- Isi Teks Quest / Penjelasan Operasi -->
+            <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span id="quest-badge" class="bg-amber-300 border-2 border-zinc-900 text-zinc-900 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase">
+                        QUEST HITUNG
+                    </span>
+                    <span id="quest-step-count" class="text-xs font-extrabold text-blue-600"></span>
+                </div>
+                <p id="visual-description" class="text-xs sm:text-sm font-bold text-zinc-900 leading-snug tracking-tight">
+                    Tekan angka di kalkulator untuk menyusun blok 3D!
+                </p>
+            </div>
+        </div>
+
+        <!-- Panel Kalkulator Menggantung (Fixed 280px Width) -->
+        <div class="retro-panel w-full max-w-[280px] p-3.5 flex flex-col gap-3">
             
             <!-- Layar Angka & Operasi di Atas Kalkulator -->
-            <div class="bg-[#e0f2fe] border-[3.5px] border-zinc-900 rounded-2xl p-3 shadow-inner flex flex-col justify-between min-h-[84px] md:min-h-[96px]">
+            <div class="bg-[#e0f2fe] border-[3.5px] border-zinc-900 rounded-2xl p-2.5 shadow-inner flex flex-col justify-between min-h-[78px]">
                 <div class="flex justify-between items-center">
-                    <span class="text-[11px] font-extrabold text-sky-800 uppercase tracking-wider bg-white/80 px-2 py-0.5 rounded-md border border-sky-300">
+                    <span class="text-[10px] font-extrabold text-sky-800 uppercase tracking-wider bg-white/80 px-2 py-0.5 rounded-md border border-sky-300">
                         OPERASI
                     </span>
-                    <span id="calc-result" class="font-game text-xl md:text-2xl text-emerald-500 text-outline-dark tracking-wide">
+                    <span id="calc-result" class="font-game text-lg md:text-xl text-emerald-500 text-outline-dark tracking-wide">
                         
                     </span>
                 </div>
                 
                 <!-- Angka yang diklik beserta operasinya (misal: 7 × 8) -->
-                <div id="calc-expression" class="font-game text-2xl md:text-3xl text-zinc-900 text-right tracking-wider mt-1 truncate">
+                <div id="calc-expression" class="font-game text-2xl text-zinc-900 text-right tracking-wider mt-1 truncate">
                     0
                 </div>
             </div>
 
-            <!-- Grid Tombol Retro 3D -->
-            <div class="grid grid-cols-4 gap-2 md:gap-2.5">
+            <!-- Grid Tombol Retro 3D (Konsisten Square untuk Tombol Angka) -->
+            <div class="grid grid-cols-4 gap-2">
                 <!-- Baris 1 -->
-                <button onclick="handleClear()" class="retro-btn btn-retro-pink col-span-2 py-2.5 md:py-3 font-game text-lg md:text-xl">
+                <button onclick="handleClear()" class="retro-btn btn-retro-pink col-span-2 h-12 font-game text-lg flex items-center justify-center">
                     AC
                 </button>
-                <button onclick="handleBackspace()" class="retro-btn btn-retro-orange py-2.5 md:py-3 font-bold text-lg md:text-xl">
+                <button onclick="handleBackspace()" class="retro-btn btn-retro-orange aspect-square font-bold text-lg flex items-center justify-center">
                     ⌫
                 </button>
-                <button onclick="handleOperator('/')" class="retro-btn btn-retro-purple py-2.5 md:py-3 font-game text-xl md:text-2xl">
+                <button onclick="handleOperator('/')" class="retro-btn btn-retro-purple aspect-square font-game text-xl flex items-center justify-center">
                     ÷
                 </button>
 
-                <!-- Baris 2 -->
-                <button onclick="handleNumber('7')" class="retro-btn btn-retro-white py-2.5 md:py-3 font-game text-xl md:text-2xl">7</button>
-                <button onclick="handleNumber('8')" class="retro-btn btn-retro-white py-2.5 md:py-3 font-game text-xl md:text-2xl">8</button>
-                <button onclick="handleNumber('9')" class="retro-btn btn-retro-white py-2.5 md:py-3 font-game text-xl md:text-2xl">9</button>
-                <button onclick="handleOperator('*')" class="retro-btn btn-retro-blue py-2.5 md:py-3 font-game text-xl md:text-2xl">
+                <!-- Baris 2 (7, 8, 9 Square) -->
+                <button onclick="handleNumber('7')" class="retro-btn btn-retro-white aspect-square font-game text-xl flex items-center justify-center">7</button>
+                <button onclick="handleNumber('8')" class="retro-btn btn-retro-white aspect-square font-game text-xl flex items-center justify-center">8</button>
+                <button onclick="handleNumber('9')" class="retro-btn btn-retro-white aspect-square font-game text-xl flex items-center justify-center">9</button>
+                <button onclick="handleOperator('*')" class="retro-btn btn-retro-blue aspect-square font-game text-xl flex items-center justify-center">
                     ×
                 </button>
 
-                <!-- Baris 3 -->
-                <button onclick="handleNumber('4')" class="retro-btn btn-retro-white py-2.5 md:py-3 font-game text-xl md:text-2xl">4</button>
-                <button onclick="handleNumber('5')" class="retro-btn btn-retro-white py-2.5 md:py-3 font-game text-xl md:text-2xl">5</button>
-                <button onclick="handleNumber('6')" class="retro-btn btn-retro-white py-2.5 md:py-3 font-game text-xl md:text-2xl">6</button>
-                <button onclick="handleOperator('-')" class="retro-btn btn-retro-orange py-2.5 md:py-3 font-game text-xl md:text-2xl">
+                <!-- Baris 3 (4, 5, 6 Square) -->
+                <button onclick="handleNumber('4')" class="retro-btn btn-retro-white aspect-square font-game text-xl flex items-center justify-center">4</button>
+                <button onclick="handleNumber('5')" class="retro-btn btn-retro-white aspect-square font-game text-xl flex items-center justify-center">5</button>
+                <button onclick="handleNumber('6')" class="retro-btn btn-retro-white aspect-square font-game text-xl flex items-center justify-center">6</button>
+                <button onclick="handleOperator('-')" class="retro-btn btn-retro-orange aspect-square font-game text-xl flex items-center justify-center">
                     −
                 </button>
 
-                <!-- Baris 4 -->
-                <button onclick="handleNumber('1')" class="retro-btn btn-retro-white py-2.5 md:py-3 font-game text-xl md:text-2xl">1</button>
-                <button onclick="handleNumber('2')" class="retro-btn btn-retro-white py-2.5 md:py-3 font-game text-xl md:text-2xl">2</button>
-                <button onclick="handleNumber('3')" class="retro-btn btn-retro-white py-2.5 md:py-3 font-game text-xl md:text-2xl">3</button>
-                <button onclick="handleOperator('+')" class="retro-btn btn-retro-green py-2.5 md:py-3 font-game text-xl md:text-2xl">
+                <!-- Baris 4 (1, 2, 3 Square) -->
+                <button onclick="handleNumber('1')" class="retro-btn btn-retro-white aspect-square font-game text-xl flex items-center justify-center">1</button>
+                <button onclick="handleNumber('2')" class="retro-btn btn-retro-white aspect-square font-game text-xl flex items-center justify-center">2</button>
+                <button onclick="handleNumber('3')" class="retro-btn btn-retro-white aspect-square font-game text-xl flex items-center justify-center">3</button>
+                <button onclick="handleOperator('+')" class="retro-btn btn-retro-green aspect-square font-game text-xl flex items-center justify-center">
                     +
                 </button>
 
-                <!-- Baris 5 -->
-                <button onclick="handleNumber('0')" class="retro-btn btn-retro-white col-span-2 py-2.5 md:py-3 font-game text-xl md:text-2xl">0</button>
-                <button onclick="handleEquals()" class="retro-btn btn-retro-green col-span-2 py-2.5 md:py-3 font-game text-2xl md:text-3xl">
+                <!-- Baris 5 (0 Square agar konsisten + = mengisi 3 kolom) -->
+                <button onclick="handleNumber('0')" class="retro-btn btn-retro-white aspect-square font-game text-xl flex items-center justify-center">0</button>
+                <button onclick="handleEquals()" class="retro-btn btn-retro-green col-span-3 font-game text-2xl flex items-center justify-center">
                     =
                 </button>
             </div>
@@ -299,10 +330,14 @@
             operator: null,
             secondNum: '',
             isResultShown: false,
-            soundEnabled: true
+            soundEnabled: true,
+            isHorizontal: false, // Mode Rotate: false = Vertikal (ke atas), true = Horizontal (ke samping)
+            zoom: 1,
+            panX: 0,
+            panY: 0
         };
 
-        const MAX_VISUAL_NUM = 20;
+        const MAX_VISUAL_NUM = 50; // Diperbesar hingga 50 karena sudah mendukung kelipatan 10 + pan/zoom!
 
         // Referensi DOM
         const exprEl = document.getElementById('calc-expression');
@@ -314,6 +349,103 @@
         const toastEl = document.getElementById('toast-message');
         const toastTextEl = document.getElementById('toast-text');
         const soundBtn = document.getElementById('sound-toggle');
+
+        // Referensi DOM untuk Pan, Zoom & Rotate Papan
+        const boardViewport = document.getElementById('board-viewport');
+        const panZoomLayer = document.getElementById('pan-zoom-layer');
+        const zoomLabel = document.getElementById('zoom-label');
+        const rotateBtn = document.getElementById('rotate-btn');
+        const rotateLabel = document.getElementById('rotate-label');
+
+        // ==========================================================
+        // LOGIKA DRAG/PAN, ZOOM, RESET CENTER, DAN ROTATE PAPAN
+        // ==========================================================
+        let isDraggingBoard = false;
+        let dragStartX = 0;
+        let dragStartY = 0;
+
+        function applyBoardTransform() {
+            panZoomLayer.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
+            zoomLabel.textContent = `${Math.round(state.zoom * 100)}%`;
+            // Ikut geser pola grid background agar terasa menyatu saat digeser
+            boardViewport.style.backgroundPosition = `${state.panX}px ${state.panY}px, ${state.panX}px ${state.panY}px, ${state.panX}px ${state.panY}px`;
+        }
+
+        function zoomBoard(delta) {
+            playPopSound('F5');
+            state.zoom = Math.min(2.2, Math.max(0.4, +(state.zoom + delta).toFixed(2)));
+            applyBoardTransform();
+        }
+
+        function resetBoardView() {
+            playPopSound('A5');
+            state.zoom = 1;
+            state.panX = 0;
+            state.panY = 0;
+            applyBoardTransform();
+        }
+
+        function toggleRotateBoard() {
+            playPopSound('G5');
+            state.isHorizontal = !state.isHorizontal;
+            rotateBtn.classList.toggle('btn-retro-orange', !state.isHorizontal);
+            rotateBtn.classList.toggle('btn-retro-purple', state.isHorizontal);
+            rotateLabel.textContent = state.isHorizontal ? 'TIDUR' : 'ROTATE';
+            renderVisualBlocks();
+        }
+
+        // Mouse Drag pada Area Papan
+        boardViewport.addEventListener('mousedown', (e) => {
+            if (e.target.closest('#board-controls')) return;
+            isDraggingBoard = true;
+            dragStartX = e.clientX - state.panX;
+            dragStartY = e.clientY - state.panY;
+            panZoomLayer.style.transition = 'none';
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDraggingBoard) return;
+            state.panX = e.clientX - dragStartX;
+            state.panY = e.clientY - dragStartY;
+            applyBoardTransform();
+        });
+
+        window.addEventListener('mouseup', () => {
+            if (isDraggingBoard) {
+                isDraggingBoard = false;
+                panZoomLayer.style.transition = 'transform 75ms ease-out';
+            }
+        });
+
+        // Touch Drag pada Mobile / Tablet
+        boardViewport.addEventListener('touchstart', (e) => {
+            if (e.target.closest('#board-controls') || e.touches.length !== 1) return;
+            isDraggingBoard = true;
+            dragStartX = e.touches[0].clientX - state.panX;
+            dragStartY = e.touches[0].clientY - state.panY;
+            panZoomLayer.style.transition = 'none';
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+            if (!isDraggingBoard || e.touches.length !== 1) return;
+            state.panX = e.touches[0].clientX - dragStartX;
+            state.panY = e.touches[0].clientY - dragStartY;
+            applyBoardTransform();
+        }, { passive: true });
+
+        window.addEventListener('touchend', () => {
+            if (isDraggingBoard) {
+                isDraggingBoard = false;
+                panZoomLayer.style.transition = 'transform 75ms ease-out';
+            }
+        });
+
+        // Wheel Zoom dengan Scroll Mouse di Area Papan
+        boardViewport.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const delta = e.deltaY < 0 ? 0.1 : -0.1;
+            zoomBoard(delta);
+        }, { passive: false });
 
         // Audio Synthesizer Retro dengan Tone.js
         let synth = null;
@@ -516,7 +648,34 @@
             return block;
         }
 
-        // Render Semua Blok Secara Vertikal-Horizontal Lurus
+        // ==========================================================
+        // HELPER KELIPATAN 10 (BASE-10) & ORIENTASI ROTATE
+        // Jika jumlah blok > 10 (misal 13), otomatis dipecah menjadi
+        // kolom/baris kelipatan 10 di kiri (10) dan sisanya di kanan (3)
+        // ==========================================================
+        function createBase10Stacks(blocksList) {
+            const container = document.createElement('div');
+            // Susunan antar kolom kelipatan 10 (ke kanan jika vertikal, ke bawah jika rotated/tidur)
+            container.className = state.isHorizontal
+                ? 'flex flex-col items-start justify-center gap-2.5'
+                : 'flex flex-row items-end justify-center gap-2.5';
+
+            for (let i = 0; i < blocksList.length; i += 10) {
+                const chunk = blocksList.slice(i, i + 10);
+                const stack = document.createElement('div');
+                // Arah susunan dalam 1 grup 10 blok:
+                // Normal: ke atas (flex-col-reverse), Rotated: ke samping kanan (flex-row)
+                stack.className = state.isHorizontal
+                    ? 'flex flex-row gap-2'
+                    : 'flex flex-col-reverse gap-2';
+
+                chunk.forEach(blockEl => stack.appendChild(blockEl));
+                container.appendChild(stack);
+            }
+            return container;
+        }
+
+        // Render Semua Blok Secara Vertikal-Horizontal Lurus (Dengan Kelipatan 10)
         function renderVisualBlocks() {
             stageEl.innerHTML = '';
 
@@ -533,56 +692,60 @@
                 return;
             }
 
-            // 2. Baru Angka Pertama -> Susun Ke Atas Warna Base Biru (block-blue)
+            // 2. Baru Angka Pertama -> Susun Kelipatan 10 Warna Base Biru (block-blue)
             if (!op || num2 === null) {
                 questBadgeEl.textContent = 'SUSUN BLOK';
                 questBadgeEl.className = 'bg-sky-300 border-2 border-zinc-900 text-zinc-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase';
                 questStepEl.textContent = `${num1} BLOK`;
-                descEl.textContent = `Menyusun ${num1} blok biru vertikal ke atas.`;
+
+                const tens = Math.floor(num1 / 10);
+                const ones = num1 % 10;
+                if (tens > 0 && ones > 0) {
+                    descEl.textContent = `${num1} blok disusun ${tens} kolom isi 10 + ${ones} blok di samping kanannya.`;
+                } else {
+                    descEl.textContent = `Menyusun ${num1} blok biru (maksimal 10 per kolom).`;
+                }
 
                 if (num1 === 0) return;
 
                 const colWrapper = document.createElement('div');
                 colWrapper.className = 'flex flex-col items-center gap-3 p-3 rounded-2xl bg-sky-100/60 border-[3px] border-zinc-900 shadow-[0_4px_0_#18181b]';
 
-                const stack = document.createElement('div');
-                stack.className = 'flex flex-col-reverse gap-2';
-
+                const blocks = [];
                 for (let i = 1; i <= num1; i++) {
-                    stack.appendChild(createRetroBlock('block-blue', '✦'));
+                    blocks.push(createRetroBlock('block-blue', '✦'));
                 }
 
-                colWrapper.appendChild(stack);
+                colWrapper.appendChild(createBase10Stacks(blocks));
                 stageEl.appendChild(colWrapper);
                 return;
             }
 
-            // 3. PERKALIAN (×): num1 blok ke atas warna biru, direplika num2 kali ke kanan dengan sekat antar kelompok
+            // 3. PERKALIAN (×): num1 blok (kelipatan 10) warna biru, direplika num2 kali dengan sekat
             if (op === '*') {
                 const total = num1 * num2;
                 questBadgeEl.textContent = 'PERKALIAN ×';
                 questBadgeEl.className = 'bg-sky-400 border-2 border-zinc-900 text-zinc-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase';
                 questStepEl.textContent = `${num1} × ${num2} = ${total}`;
-                descEl.textContent = `${num1} blok biru ke atas direplika ${num2} kelompok ke kanan.`;
+                descEl.textContent = `${num1} blok biru direplika ${num2} kelompok (kelipatan 10 per kolom).`;
 
                 if (num1 === 0 || num2 === 0) return;
 
                 const rowContainer = document.createElement('div');
-                rowContainer.className = 'flex flex-wrap items-end justify-center gap-3 md:gap-4';
+                rowContainer.className = state.isHorizontal
+                    ? 'flex flex-col items-start justify-center gap-3 md:gap-4'
+                    : 'flex flex-wrap items-end justify-center gap-3 md:gap-4';
 
                 for (let g = 1; g <= num2; g++) {
-                    // Sekat antar setiap kelompok
                     const groupSep = document.createElement('div');
                     groupSep.className = 'flex flex-col items-center gap-2 p-2.5 rounded-2xl bg-sky-100/70 border-[3px] border-zinc-900 shadow-[0_4px_0_#18181b]';
 
-                    const stack = document.createElement('div');
-                    stack.className = 'flex flex-col-reverse gap-2';
-
+                    const blocks = [];
                     for (let i = 1; i <= num1; i++) {
-                        stack.appendChild(createRetroBlock('block-blue', '✦'));
+                        blocks.push(createRetroBlock('block-blue', '✦'));
                     }
 
-                    groupSep.appendChild(stack);
+                    groupSep.appendChild(createBase10Stacks(blocks));
                     rowContainer.appendChild(groupSep);
                 }
 
@@ -590,33 +753,31 @@
                 return;
             }
 
-            // 4. PENJUMLAHAN (+): Warna berbeda untuk angka 1 (Biru) dan angka 2 (Pink/Ungu)
+            // 4. PENJUMLAHAN (+): Warna berbeda (Biru + Pink) disusun kelipatan 10
             if (op === '+') {
                 const total = num1 + num2;
                 questBadgeEl.textContent = 'TAMBAH +';
                 questBadgeEl.className = 'bg-emerald-300 border-2 border-zinc-900 text-zinc-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase';
                 questStepEl.textContent = `${num1} + ${num2} = ${total}`;
-                descEl.textContent = `${num1} blok biru digabung dengan ${num2} blok pink menjadi ${total}!`;
+                descEl.textContent = `${num1} blok biru + ${num2} blok pink = ${total} (geser ke kanan tiap 10 blok).`;
 
                 const groupBox = document.createElement('div');
                 groupBox.className = 'flex flex-col items-center gap-2 p-3 rounded-2xl bg-slate-100/80 border-[3px] border-zinc-900 shadow-[0_4px_0_#18181b]';
 
-                const stack = document.createElement('div');
-                stack.className = 'flex flex-col-reverse gap-2';
-
+                const blocks = [];
                 for (let i = 1; i <= num1; i++) {
-                    stack.appendChild(createRetroBlock('block-blue', '✦'));
+                    blocks.push(createRetroBlock('block-blue', '✦'));
                 }
                 for (let j = 1; j <= num2; j++) {
-                    stack.appendChild(createRetroBlock('block-pink', '♥'));
+                    blocks.push(createRetroBlock('block-pink', '♥'));
                 }
 
-                groupBox.appendChild(stack);
+                groupBox.appendChild(createBase10Stacks(blocks));
                 stageEl.appendChild(groupBox);
                 return;
             }
 
-            // 5. PENGURANGAN (-): Warna berbeda (Oranye) untuk blok yang dikurangi
+            // 5. PENGURANGAN (-): Warna berbeda (Oranye) untuk blok yang dikurangi, kelipatan 10
             if (op === '-') {
                 const diff = num1 - num2;
                 questBadgeEl.textContent = 'KURANG −';
@@ -629,26 +790,24 @@
                 const groupBox = document.createElement('div');
                 groupBox.className = 'flex flex-col items-center gap-2 p-3 rounded-2xl bg-orange-50/80 border-[3px] border-zinc-900 shadow-[0_4px_0_#18181b]';
 
-                const stack = document.createElement('div');
-                stack.className = 'flex flex-col-reverse gap-2';
-
+                const blocks = [];
                 const maxBlocks = Math.max(num1, num2);
                 for (let i = 1; i <= maxBlocks; i++) {
                     if (i <= diff) {
-                        stack.appendChild(createRetroBlock('block-blue', '✦', false));
+                        blocks.push(createRetroBlock('block-blue', '✦', false));
                     } else if (i <= num1) {
-                        stack.appendChild(createRetroBlock('block-orange', '', true));
+                        blocks.push(createRetroBlock('block-orange', '', true));
                     } else {
-                        stack.appendChild(createRetroBlock('block-pink', '−', true));
+                        blocks.push(createRetroBlock('block-pink', '−', true));
                     }
                 }
 
-                groupBox.appendChild(stack);
+                groupBox.appendChild(createBase10Stacks(blocks));
                 stageEl.appendChild(groupBox);
                 return;
             }
 
-            // 6. PEMBAGIAN (÷): Dibagi rata ke dalam kotak separator ber-border tebal
+            // 6. PEMBAGIAN (÷): Dibagi rata ke dalam kotak separator ber-border tebal (kelipatan 10)
             if (op === '/') {
                 if (num2 === 0) {
                     descEl.textContent = 'Angka tidak bisa dibagi 0!';
@@ -666,20 +825,20 @@
                     : `${num1} blok dibagi ke ${num2} kotak (${perGroup} per kotak, sisa ${remainder}).`;
 
                 const divRow = document.createElement('div');
-                divRow.className = 'flex flex-wrap items-end justify-center gap-4';
+                divRow.className = state.isHorizontal
+                    ? 'flex flex-col items-start justify-center gap-4'
+                    : 'flex flex-wrap items-end justify-center gap-4';
 
                 for (let g = 1; g <= num2; g++) {
                     const sepBox = document.createElement('div');
                     sepBox.className = 'flex flex-col items-center justify-end p-3 rounded-2xl bg-purple-100/75 border-[3.5px] border-dashed border-zinc-900 min-w-[68px] min-h-[68px]';
 
-                    const stack = document.createElement('div');
-                    stack.className = 'flex flex-col-reverse gap-2';
-
+                    const blocks = [];
                     for (let b = 1; b <= perGroup; b++) {
-                        stack.appendChild(createRetroBlock('block-purple', '☾'));
+                        blocks.push(createRetroBlock('block-purple', '☾'));
                     }
 
-                    sepBox.appendChild(stack);
+                    sepBox.appendChild(createBase10Stacks(blocks));
                     divRow.appendChild(sepBox);
                 }
 
@@ -687,14 +846,12 @@
                     const remBox = document.createElement('div');
                     remBox.className = 'flex flex-col items-center justify-end p-3 rounded-2xl bg-cyan-100/80 border-[3.5px] border-dotted border-zinc-900 min-w-[68px] min-h-[68px]';
 
-                    const remStack = document.createElement('div');
-                    remStack.className = 'flex flex-col-reverse gap-2';
-
+                    const remBlocks = [];
                     for (let r = 1; r <= remainder; r++) {
-                        remStack.appendChild(createRetroBlock('block-cyan', '★'));
+                        remBlocks.push(createRetroBlock('block-cyan', '★'));
                     }
 
-                    remBox.appendChild(remStack);
+                    remBox.appendChild(createBase10Stacks(remBlocks));
                     divRow.appendChild(remBox);
                 }
 
