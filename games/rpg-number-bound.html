@@ -28,14 +28,31 @@
             font-family: 'JetBrains Mono', monospace;
         }
 
-        /* Latar Belakang Padang Rumput Kartun seperti di Gambar Referensi */
+        /* Latar Belakang Arena & Lantai Perspektif 3D Skew */
         .bg-meadow {
-            background-color: #36a86d;
-            background-image: 
-                radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.12) 0%, transparent 45%),
-                radial-gradient(circle at 80% 70%, rgba(16, 100, 56, 0.25) 0%, transparent 50%),
-                /* Rumput-rumput kecil */
-                url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23237a4d' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M25 35 L22 28 M29 35 L29 26 M33 35 L36 28'/%3E%3Cpath d='M110 55 L107 48 M114 55 L114 46 M118 55 L121 48'/%3E%3Cpath d='M60 120 L57 113 M64 120 L64 111 M68 120 L71 113'/%3E%3Ccircle cx='135' cy='130' r='3' fill='%23237a4d'/%3E%3C/g%3E%3C/svg%3E");
+            background-color: #16a34a;
+        }
+
+        .floor-perspective-wrap {
+            perspective: 520px;
+            overflow: hidden;
+        }
+
+        .floor-deck-skew {
+            position: absolute;
+            left: -48%;
+            right: -48%;
+            top: -18%;
+            bottom: -4%;
+            transform-origin: 50% 100%;
+            transform: rotateX(52deg);
+            background-color: #4ade80;
+            background-image: url('https://kitoro-edu.github.io/bg-forest.png');
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            background-position: center bottom;
+            image-rendering: pixelated;
+            box-shadow: inset 0 28px 46px rgba(15, 58, 22, 0.35);
         }
 
         /* Outline Hitam Tebal Ala Kartun */
@@ -46,24 +63,75 @@
 
         .cartoon-card {
             border: 3.5px solid #1e1b2e;
-            box-shadow: 0 6px 0 #1e1b2e, 0 12px 18px rgba(0, 0, 0, 0.22);
-            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, z-index 0s;
+            transform-origin: bottom center;
         }
 
         .cartoon-card:hover:not(:disabled) {
-            transform: translateY(-10px) scale(1.04);
-            box-shadow: 0 12px 0 #1e1b2e, 0 18px 24px rgba(0, 0, 0, 0.28);
+            box-shadow: 0 12px 22px rgba(0, 0, 0, 0.2);
+            z-index: 40 !important;
         }
 
         .cartoon-card:active:not(:disabled) {
-            transform: translateY(-2px) scale(0.98);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+        }
+
+        .cartoon-card:hover:not(:disabled) {
+            box-shadow: 0 14px 0 #1e1b2e, 0 22px 28px rgba(0, 0, 0, 0.34);
+            z-index: 40 !important;
+        }
+
+        .cartoon-card:active:not(:disabled) {
+            box-shadow: 0 4px 0 #1e1b2e, 0 8px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Animasi Entrance: Kartu Naik dari Bawah ke Tengah lalu Melebar ke Posisi Kipas */
+        @keyframes cardDealIn {
+            0% {
+                opacity: 0;
+                transform: translateX(var(--center-offset, 0px)) translateY(150px) rotate(0deg) scale(0.75);
+            }
+            45% {
+                opacity: 1;
+                transform: translateX(var(--center-offset, 0px)) translateY(-8px) rotate(0deg) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0px) translateY(var(--fan-y, 0px)) rotate(var(--fan-rot, 0deg)) scale(1);
+            }
+        }
+
+        /* Animasi Exit: Kartu Menutup ke Tengah Jadi Satu lalu Turun ke Bawah */
+        @keyframes cardGatherOut {
+            0% {
+                opacity: 1;
+                transform: translateX(0px) translateY(var(--fan-y, 0px)) rotate(var(--fan-rot, 0deg)) scale(1);
+            }
+            55% {
+                opacity: 1;
+                transform: translateX(var(--center-offset, 0px)) translateY(-6px) rotate(0deg) scale(0.92);
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(var(--center-offset, 0px)) translateY(160px) rotate(0deg) scale(0.75);
+            }
+        }
+
+        .card-entrance {
+            animation: cardDealIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+        }
+
+        .card-exit {
+            animation: cardGatherOut 0.45s cubic-bezier(0.55, 0, 0.85, 0.36) forwards !important;
+            pointer-events: none;
         }
 
         .text-stroke-dark {
             text-shadow: -2px -2px 0 #1e1b2e, 2px -2px 0 #1e1b2e, -2px 2px 0 #1e1b2e, 2px 2px 0 #1e1b2e, 0 4px 0 #1e1b2e;
         }
 
-        /* Lingkaran Seleksi Dashed di Bawah Hero Aktif (Seperti Gambar Referensi) */
+        /* Lingkaran Seleksi Dashed di Bawah Hero Aktif */
         .hero-ring {
             border: 4px dashed rgba(255, 255, 255, 0.85);
             animation: spinSlow 14s linear infinite;
@@ -74,25 +142,58 @@
             to { transform: rotate(360deg); }
         }
 
-        /* Animasi Idle Menggemaskan Karakter */
-        @keyframes floatIdle {
-            0%, 100% { transform: translateY(0px) scaleY(1); }
-            50% { transform: translateY(-6px) scaleY(1.03); }
+        /* Animasi Idle Melompat Lembut */
+        @keyframes idleBounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
         }
         .animate-idle {
-            animation: floatIdle 2.2s ease-in-out infinite;
+            animation: idleBounce 2.2s ease-in-out infinite;
         }
 
-        /* Animasi Hero Melompat Menyerang Bos dengan Pedang */
+        /* Animasi Hero SVG Standar Melompat & Menebas Boss */
         @keyframes heroSlash {
-            0% { transform: translateX(0) scale(1); }
-            35% { transform: translateX(-160px) translateY(-25px) scale(1.15) rotate(-10deg); }
-            55% { transform: translateX(-180px) translateY(0px) scale(1.2) rotate(15deg); }
-            100% { transform: translateX(0) scale(1) rotate(0deg); }
+            0% { transform: translateX(0) translateY(0) rotate(0deg) scale(1); }
+            35% { transform: translateX(180px) translateY(-45px) rotate(-14deg) scale(1.15); }
+            55% { transform: translateX(220px) translateY(0px) rotate(22deg) scale(1.2); }
+            100% { transform: translateX(0) translateY(0) rotate(0deg) scale(1); }
         }
         .animate-slash {
             animation: heroSlash 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            z-index: 40 !important;
+        }
+
+        /* Animasi Berkedip / Glitch Teleport untuk Hero 3 (SHEET) */
+        @keyframes teleportBlink {
+            0%, 100% { opacity: 1; filter: brightness(1); }
+            25% { opacity: 0.15; filter: brightness(2.4) hue-rotate(90deg); }
+            50% { opacity: 0.85; filter: brightness(1.8); }
+            75% { opacity: 0.1; filter: brightness(2.5) hue-rotate(-90deg); }
+        }
+        .animate-teleport-blink {
+            animation: teleportBlink 0.16s linear infinite;
+        }
+
+        /* Animasi Boss (di Kanan) Menyerang Tim Hero (di Kiri) */
+        @keyframes bossAttack {
+            0% { transform: translateX(0) scale(1); }
+            35% { transform: translateX(-160px) translateY(-20px) scale(1.15) rotate(-10deg); }
+            55% { transform: translateX(-185px) translateY(0px) scale(1.2) rotate(12deg); }
+            100% { transform: translateX(0) scale(1) rotate(0deg); }
+        }
+        .animate-boss-attack {
+            animation: bossAttack 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
             z-index: 40;
+        }
+
+        /* Animasi Perisai Pertahanan Tim Hero */
+        @keyframes shieldPop {
+            0% { opacity: 0; transform: scale(0.4); }
+            45% { opacity: 1; transform: scale(1.15); }
+            100% { opacity: 0; transform: scale(1.35); }
+        }
+        .shield-fx {
+            animation: shieldPop 0.65s ease-out forwards;
         }
 
         /* Animasi Bos Terkena Tebasan Pedang */
@@ -139,84 +240,78 @@
 </head>
 <body class="bg-meadow h-screen w-screen flex flex-col justify-between relative overflow-hidden text-zinc-900">
 
-    <!-- Dekorasi Pepohonan Kartun di Sudut Atas & Bawah -->
-    <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <!-- Pohon Kiri Atas -->
-        <svg class="absolute -top-6 -left-6 w-32 h-32 md:w-44 md:h-44 opacity-95" viewBox="0 0 120 120">
-            <rect x="52" y="75" width="16" height="35" rx="4" fill="#8b5a2b" stroke="#1e1b2e" stroke-width="4"/>
-            <circle cx="60" cy="52" r="36" fill="#258053" stroke="#1e1b2e" stroke-width="4"/>
-            <circle cx="46" cy="44" r="14" fill="#34a86e"/>
-        </svg>
-        <!-- Pohon Kanan Atas -->
-        <svg class="absolute -top-6 -right-6 w-32 h-32 md:w-44 md:h-44 opacity-95" viewBox="0 0 120 120">
-            <rect x="52" y="75" width="16" height="35" rx="4" fill="#8b5a2b" stroke="#1e1b2e" stroke-width="4"/>
-            <circle cx="60" cy="52" r="36" fill="#258053" stroke="#1e1b2e" stroke-width="4"/>
-            <circle cx="72" cy="42" r="14" fill="#34a86e"/>
-        </svg>
+    <!-- ===================================================================== -->
+    <!-- LATAR BELAKANG DUA ZONA: 60VH BG-MAIN (ATAS) & 40VH FLOOR SKEW (BAWAH) -->
+    <!-- ===================================================================== -->
+    <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden flex flex-col">
+        <div class="w-full h-[60vh] bg-cover bg-center bg-no-repeat" style="background-image: url('https://kitoro-edu.github.io/rpg-number-bound/bg-main.png'); image-rendering: pixelated;"></div>
+        <div class="relative w-full h-[40vh] floor-perspective-wrap border-t-[4px] border-zinc-900 bg-green-600">
+            <div class="floor-deck-skew"></div>
+        </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- BAR ATAS: BOSS HP (KIRI) | TARGET ROLE TENGAH | TOTAL 3 HERO HP (KANAN) -->
+    <!-- BAR ATAS: HP TIM HERO (KIRI) | EQUATION TENGAH | BOSS HP (KANAN)      -->
     <!-- ===================================================================== -->
-    <header class="relative z-20 w-full max-w-6xl mx-auto pt-3 px-3 sm:px-6 flex flex-col gap-2">
-        
-        <!-- Info Stage / Infinite Level & Tombol Sound -->
-        <div class="flex items-center justify-between">
-            <div class="cartoon-box bg-[#fef3c7] px-3.5 py-1 rounded-full flex items-center gap-2">
-                <span class="text-base">🏆</span>
-                <span id="stage-label" class="font-game text-sm sm:text-base text-amber-900">BOS #1</span>
-                <span class="text-xs font-extrabold bg-amber-400 border-2 border-zinc-900 px-2 py-0.5 rounded-full" id="role-counter">
-                    ROLE 1 / 3
-                </span>
-            </div>
+    <header class="relative z-30 w-full max-w-6xl mx-auto px-3 pt-2.5 sm:px-6 sm:pt-3.5">
+        <div class="flex flex-row items-center justify-between gap-2 sm:gap-3">
 
-            <!-- Indikator Urutan Role (Seperti Turn Bar di Atas Gambar Referensi) -->
-            <div class="hidden md:flex items-center gap-2 bg-[#fefce8] cartoon-box px-4 py-1 rounded-full">
-                <span class="font-game text-xs text-zinc-700 mr-1">GILIRAN:</span>
-                <div id="role-dots" class="flex items-center gap-2">
-                    <!-- Diisi otomatis via JS -->
+            <!-- KIRI ATAS: HEALTH BAR TIM HERO -->
+            <div class="cartoon-box bg-[#fffbeb] px-2.5 sm:px-3.5 py-2 rounded-2xl w-[28%] max-w-[260px] flex items-center gap-2">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-sky-200 border-[3px] border-zinc-900 flex items-center justify-center text-lg sm:text-xl shrink-0">
+                    🛡️
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-game text-[11px] sm:text-sm text-sky-700 truncate">HP TIM HERO</span>
+                        <span id="hero-hp-text" class="font-mono-rpg text-[10px] sm:text-xs font-extrabold text-zinc-900">30 / 30</span>
+                    </div>
+                    <div class="w-full h-3 sm:h-3.5 bg-zinc-200 rounded-full border-2 border-zinc-900 overflow-hidden">
+                        <div id="hero-hp-bar" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-300" style="width: 100%;"></div>
+                    </div>
                 </div>
             </div>
 
-            <button id="sound-btn" class="cartoon-box bg-white w-10 h-10 rounded-full flex items-center justify-center text-lg active:translate-y-1">
-                🔊
-            </button>
-        </div>
-
-        <!-- HEALTH BAR UTAMA: KIRI BOS | TENGAH TARGET ROLE | KANAN TOTAL 3 HERO -->
-        <div class="grid grid-cols-12 items-center gap-2 sm:gap-3 mt-1">
-            
-            <!-- KIRI (5 Kolom): BOSS HEALTH BAR -->
-            <div class="col-span-4 sm:col-span-5 cartoon-box bg-[#fffbeb] p-2 sm:p-2.5 rounded-2xl">
-                <div class="flex justify-between items-center mb-1">
-                    <span class="font-game text-xs sm:text-sm text-rose-600 truncate" id="boss-name-label">🍦 KING CONE</span>
-                    <span class="font-mono-rpg text-xs sm:text-sm font-extrabold text-zinc-900" id="boss-hp-text">30 / 30</span>
+            <!-- TENGAH ATAS: ROLE PLAY / NUMBER BOND EQUATION -->
+            <div class="flex-1 max-w-md flex flex-col items-center gap-1">
+                <div id="equation-box" class="cartoon-box bg-amber-300 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-2xl flex flex-col items-center justify-center w-full transform transition-transform">
+                    <div class="w-full flex items-center justify-between mb-1 px-1">
+                        <span id="equation-title" class="font-mono-rpg text-[10px] sm:text-xs font-extrabold text-zinc-900 uppercase">⚔️ ROLE 1/3</span>
+                        <span id="phase-badge" class="text-[10px] sm:text-xs font-extrabold bg-amber-400 border-2 border-zinc-900 px-2 py-0.5 rounded-full">⚔️ ATTACK (1/3)</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-1.5 sm:gap-3">
+                        <div id="slot-hero" class="cartoon-box bg-white px-2.5 sm:px-3 py-0.5 rounded-xl font-game text-lg sm:text-2xl text-zinc-900 min-w-[38px] sm:min-w-[44px] text-center">7</div>
+                        <span class="font-game text-lg sm:text-2xl text-zinc-900">+</span>
+                        <div id="slot-card" class="cartoon-box bg-white px-2.5 sm:px-3 py-0.5 rounded-xl font-game text-lg sm:text-2xl text-amber-600 min-w-[38px] sm:min-w-[44px] text-center">?</div>
+                        <span class="font-game text-lg sm:text-2xl text-zinc-900">=</span>
+                        <div id="target-number" class="cartoon-box bg-rose-500 text-white px-3 sm:px-3.5 py-0.5 rounded-xl font-game text-xl sm:text-3xl min-w-[44px] sm:min-w-[50px] text-center">12</div>
+                    </div>
                 </div>
-                <div class="w-full h-4 sm:h-5 bg-zinc-800 rounded-full p-0.5 overflow-hidden border-2 border-zinc-900">
-                    <div id="boss-hp-bar" class="h-full bg-gradient-to-r from-rose-500 to-pink-500 rounded-full transition-all duration-500" style="width: 100%;"></div>
-                </div>
+                <div id="role-dots" class="flex items-center justify-center gap-1.5"></div>
             </div>
 
-            <!-- TENGAH (4/2 Kolom): ANGKA TARGET ROLE SAAT INI -->
-            <div class="col-span-4 sm:col-span-2 flex flex-col items-center justify-center">
-                <div id="target-badge" class="cartoon-box bg-amber-300 px-3 py-1.5 sm:px-4 sm:py-2 rounded-2xl flex flex-col items-center justify-center w-full transform transition-transform">
-                    <span class="text-[9px] sm:text-[10px] font-mono-rpg font-extrabold uppercase text-amber-950 tracking-wider leading-none">
-                        TARGET ROLE
-                    </span>
-                    <span id="target-number" class="font-game text-2xl sm:text-4xl text-white text-stroke-dark leading-tight">
-                        12
-                    </span>
+            <!-- KANAN ATAS: HEALTH BAR BOSS + TOMBOL SUARA -->
+            <div class="flex items-center justify-end gap-1.5 sm:gap-2 w-[30%] max-w-[310px]">
+                <div class="cartoon-box bg-[#fffbeb] px-2.5 sm:px-3.5 py-2 rounded-2xl flex-1 min-w-0 flex items-center gap-2">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-rose-200 border-[3px] border-zinc-900 flex items-center justify-center text-lg sm:text-xl shrink-0">
+                        👑
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between mb-1">
+                            <span id="boss-name-label" class="font-game text-[11px] sm:text-sm text-rose-600 truncate">🍦 KING CONE</span>
+                            <span id="boss-hp-text" class="font-mono-rpg text-[10px] sm:text-xs font-extrabold text-zinc-900">45 / 45</span>
+                        </div>
+                        <div class="w-full h-3 sm:h-3.5 bg-zinc-200 rounded-full border-2 border-zinc-900 overflow-hidden">
+                            <div id="boss-hp-bar" class="h-full bg-gradient-to-r from-rose-500 to-orange-400 transition-all duration-300" style="width: 100%;"></div>
+                        </div>
+                    </div>
                 </div>
-            </div>
 
-            <!-- KANAN (5 Kolom): TOTAL HP 3 HERO -->
-            <div class="col-span-4 sm:col-span-5 cartoon-box bg-[#fffbeb] p-2 sm:p-2.5 rounded-2xl">
-                <div class="flex justify-between items-center mb-1">
-                    <span class="font-mono-rpg text-xs sm:text-sm font-extrabold text-zinc-900" id="hero-hp-text">17 / 17</span>
-                    <span class="font-game text-xs sm:text-sm text-sky-600 truncate">TIM 3 HERO 🛡️</span>
-                </div>
-                <div class="w-full h-4 sm:h-5 bg-zinc-800 rounded-full p-0.5 overflow-hidden border-2 border-zinc-900">
-                    <div id="hero-hp-bar" class="h-full bg-gradient-to-r from-emerald-400 to-sky-400 rounded-full transition-all duration-500 ml-auto" style="width: 100%;"></div>
+                <div class="flex flex-col items-center gap-1 shrink-0">
+                    <button id="sound-btn" class="cartoon-box bg-amber-300 hover:bg-amber-200 active:translate-y-0.5 w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-base sm:text-lg cursor-pointer" title="Suara Efek">
+                        🔊
+                    </button>
+                    <span id="stage-label" class="font-mono-rpg text-[9px] sm:text-[10px] font-extrabold bg-zinc-900 text-amber-300 px-1.5 sm:px-2 py-0.5 rounded-full">BOS #1</span>
                 </div>
             </div>
 
@@ -224,110 +319,85 @@
     </header>
 
     <!-- ===================================================================== -->
-    <!-- ARENA PERTARUNGAN TENGAH: BOS (KIRI) VS 3 HERO (KANAN)                -->
+    <!-- ARENA PERTARUNGAN TENGAH: 3 HERO (KIRI) VS BOS (KANAN) DI AREA FLOOR  -->
     <!-- ===================================================================== -->
-    <main class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 flex items-center justify-between">
+    <main class="fixed inset-x-0 bottom-0 h-screen z-10 w-full max-w-6xl mx-auto px-4 sm:px-10 flex items-end justify-between pb-0 pointer-events-none">
         
-        <!-- AREA BOS DI KIRI -->
-        <div class="relative flex flex-col items-center justify-center w-1/3 sm:w-2/5">
-            <!-- Badge Angka HP di Atas Bos -->
-            <div class="cartoon-box bg-rose-500 text-white font-game text-sm sm:text-lg px-3 py-0.5 rounded-full mb-2">
-                <span id="boss-head-hp">30 HP</span>
+        <!-- AREA 3 HERO DI KIRI (POSISI RELATIF DARI BAWAH LAYAR: 35VH, 30VH, 25VH) -->
+        <div id="heroes-area" class="relative w-3/5 sm:w-7/12 h-full flex items-end justify-center">
+            <div id="heroes-grid" class="relative w-full max-w-[480px] h-full"></div>
+
+            <div id="shield-overlay" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center z-30">
+                <div class="shield-fx cartoon-box bg-sky-300/95 px-5 py-3 rounded-3xl flex flex-col items-center">
+                    <span class="text-4xl sm:text-5xl">🛡️✨</span>
+                    <span class="font-game text-sm sm:text-lg text-sky-950 mt-1">TERTANGKIS!</span>
+                </div>
             </div>
 
-            <!-- Kontainer Karakter Bos + Efek Tebasan Pedang -->
-            <div id="boss-container" class="relative animate-idle cursor-pointer" title="Kalahkan Bos dengan Number Bond!">
-                <div id="boss-sprite" class="w-28 h-28 sm:w-40 sm:h-40 md:w-44 md:h-44 flex items-center justify-center">
-                    <!-- SVG Bos Kartun Imut (Berganti tiap ronde Infinite) -->
-                </div>
+            <div id="hero-popup-anchor" class="pointer-events-none absolute bottom-[44vh] left-1/2 -translate-x-1/2 z-40"></div>
+        </div>
 
-                <!-- Efek Visual Tebasan Pedang & Damage -->
+        <!-- AREA BOS DI KANAN (SEJAJAR DI AREA FLOOR, UKURAN 2X LEBIH BESAR) -->
+        <div class="relative flex flex-col items-center justify-end w-2/5 sm:w-5/12 h-full pb-[26vh]">
+            <div id="boss-head-badge" class="cartoon-box bg-rose-500 text-white font-game text-base sm:text-xl px-4 py-1 rounded-full mb-3 z-20">
+                <span id="boss-head-hp">45 HP</span>
+            </div>
+
+            <div id="boss-container" class="relative animate-idle cursor-pointer pointer-events-auto" title="Kalahkan Bos dengan Number Bond!">
+                <div id="boss-sprite" class="w-64 h-64 sm:w-[352px] sm:h-[352px] md:w-[384px] md:h-[384px] flex items-center justify-center"></div>
+
                 <div id="slash-overlay" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center z-30">
-                    <svg class="w-36 h-36 slash-fx" viewBox="0 0 120 120">
+                    <svg class="w-56 h-56 sm:w-72 sm:h-72 slash-fx" viewBox="0 0 120 120">
                         <path d="M15 95 Q60 40 105 15 Q75 65 25 105 Z" fill="#fef08a" stroke="#1e1b2e" stroke-width="4"/>
                         <path d="M25 20 L95 95" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
                     </svg>
                 </div>
                 <div id="damage-popup-anchor" class="pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 z-40"></div>
             </div>
-
-            <!-- Bayangan di Bawah Bos -->
-            <div class="w-24 sm:w-32 h-4 bg-black/20 rounded-full -mt-2"></div>
         </div>
-
-        <!-- PANEL EQUATION / NUMBER BOND DI TENGAH ARENA -->
-        <div class="flex flex-col items-center justify-center z-20 mx-1">
-            <div id="equation-box" class="cartoon-box bg-white/95 px-3 py-2 sm:px-5 sm:py-3 rounded-3xl flex flex-col items-center gap-1 min-w-[135px] sm:min-w-[205px]">
-                <span id="guide-hint" class="font-mono-rpg text-[10px] sm:text-xs font-extrabold text-emerald-700 text-center">
-                    1. PILIH HERO DULU!
-                </span>
-
-                <!-- Kotak Penjumlahan: [Hero] + [Kartu] = [Target] -->
-                <div class="flex items-center justify-center gap-1.5 sm:gap-2 my-1">
-                    <div id="slot-hero" class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl border-[3px] border-dashed border-sky-500 bg-sky-50 flex items-center justify-center font-game text-lg sm:text-2xl text-sky-700">
-                        ?
-                    </div>
-                    <span class="font-game text-xl sm:text-2xl text-zinc-800">+</span>
-                    <div id="slot-card" class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl border-[3px] border-dashed border-amber-500 bg-amber-50 flex items-center justify-center font-game text-lg sm:text-2xl text-amber-700">
-                        ?
-                    </div>
-                    <span class="font-game text-xl sm:text-2xl text-zinc-800">=</span>
-                    <div id="slot-target" class="w-11 h-11 sm:w-13 sm:h-13 rounded-xl border-[3px] border-zinc-900 bg-amber-300 flex items-center justify-center font-game text-xl sm:text-2xl text-zinc-900">
-                        12
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- AREA 3 HERO DI KANAN -->
-        <div class="w-2/5 sm:w-2/5 flex items-center justify-center">
-            <div id="heroes-grid" class="grid grid-cols-3 gap-2 sm:gap-4 md:gap-6 items-end">
-                <!-- 3 Hero akan dirender di sini -->
-            </div>
-        </div>
-
     </main>
 
     <!-- ===================================================================== -->
-    <!-- DEK 5 KARTU ANGKA RANDOM DI BAGIAN BAWAH (SEPERTI GAMBAR REFERENSI)   -->
+    <!-- FOREGROUND PARALLAX OVERLAY (DI ATAS HERO & BG, DI BAWAH STATE & CARD) -->
     <!-- ===================================================================== -->
-    <footer class="relative z-20 w-full max-w-5xl mx-auto pb-3 pt-1 px-3 sm:px-6 flex flex-col items-center">
-        
-        <div class="flex items-center justify-between w-full mb-1.5 px-1">
-            <span class="cartoon-box bg-pink-500 text-white font-game text-xs sm:text-sm px-3 py-0.5 rounded-full">
-                🃏 5 KARTU ANGKA
+    <div id="foreground-parallax" class="pointer-events-none fixed inset-0 z-20 bg-cover bg-bottom bg-no-repeat transition-transform duration-300 ease-out" style="background-image: url('https://kitoro-edu.github.io/rpg-number-bound/foregorn-parallax.png'); image-rendering: pixelated;"></div>
+
+    <!-- ===================================================================== -->
+    <!-- DEK 5 KARTU ANGKA RANDOM DI BAGIAN BAWAH                              -->
+    <!-- ===================================================================== -->
+    <footer class="fixed inset-x-0 bottom-0 z-30 w-full max-w-5xl mx-auto pb-3 pt-1 px-3 sm:px-6 flex flex-col items-center pointer-events-none">
+        <div class="flex items-center justify-between w-full mb-2 px-1 gap-2">
+            <span id="turn-instruction" class="cartoon-box bg-pink-500 text-white font-game text-xs sm:text-sm px-3 py-0.5 rounded-full truncate">
+                ⚔️ PILIH KARTU UNTUK MENYERANG!
             </span>
-            <span id="combo-streak-label" class="cartoon-box bg-sky-400 text-zinc-950 font-mono-rpg text-xs font-extrabold px-3 py-0.5 rounded-full">
-                BOS DIKALAHKAN: 0
+            <span id="combo-streak-label" class="cartoon-box bg-sky-400 text-zinc-950 font-mono-rpg text-xs font-extrabold px-3 py-0.5 rounded-full shrink-0">
+                BOS KALAH: 0
             </span>
         </div>
 
-        <!-- 5 Kartu Angka Random -->
-        <div id="cards-hand" class="grid grid-cols-5 gap-2 sm:gap-3 md:gap-4 w-full max-w-3xl">
-            <!-- 5 Kartu dirender di sini -->
-        </div>
+        <div id="cards-hand" class="flex items-end justify-center w-full max-w-3xl h-[135px] sm:h-[160px] pt-3 pb-1 pointer-events-auto"></div>
     </footer>
 
     <!-- ===================================================================== -->
-    <!-- MODAL OVERLAY KEMENANGAN BOS / LANJUT INFINITE PLAY                   -->
+    <!-- MODAL OVERLAY KEMENANGAN / COBA LAGI (INFINITE PLAY)                  -->
     <!-- ===================================================================== -->
     <div id="victory-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs items-center justify-center p-4">
         <div class="cartoon-box bg-[#fffbeb] max-w-sm w-full p-6 rounded-3xl flex flex-col items-center text-center gap-3 transform scale-100">
-            <div class="text-5xl animate-bounce">🎉⚔️👑</div>
-            <h2 class="font-game text-2xl sm:text-3xl text-amber-500 text-stroke-dark">
+            <div id="modal-emoji" class="text-5xl animate-bounce">🎉⚔️👑</div>
+            <h2 id="modal-title" class="font-game text-2xl sm:text-3xl text-amber-500 text-stroke-dark">
                 BOS KALAH!
             </h2>
             <p id="victory-desc" class="font-mono-rpg text-xs sm:text-sm font-bold text-zinc-700">
-                3 Hero berhasil mengalahkan Bos dengan Number Bond!
+                Hebat! Tim Hero berhasil mengalahkan Bos dengan Number Bond!
             </p>
-            <button onclick="spawnNextBoss()" class="cartoon-box bg-emerald-400 hover:bg-emerald-300 text-zinc-950 font-game text-lg sm:text-xl px-6 py-3 rounded-2xl w-full mt-2 active:translate-y-1 cursor-pointer">
+            <button id="modal-action-btn" onclick="handleModalAction()" class="cartoon-box bg-emerald-400 hover:bg-emerald-300 text-zinc-950 font-game text-lg sm:text-xl px-6 py-3 rounded-2xl w-full mt-2 active:translate-y-1 cursor-pointer">
                 BOS BERIKUTNYA ▶
             </button>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- LOGIKA GAMEPLAY RPG NUMBER BOND (3 HERO VS BOS, 3 ROLE, INFINITE)     -->
+    <!-- LOGIKA GAMEPLAY RPG NUMBER BOND + SPRITE SHEET ANIMATION              -->
     <!-- ===================================================================== -->
     <script>
         // Daftar Tema Bos Kartun Imut untuk Mode Infinite Play
@@ -338,12 +408,402 @@
             { name: '👾 CYBER BLOB', color: '#3b82f6', accent: '#f43f5e', type: 'blob' }
         ];
 
-        // Daftar 3 Hero dengan Gaya Buah/Popsicle Kartun + Pedang
+        // Daftar 3 Hero dengan Placeholder Blok Kotak Sprite & Gaya Gerak Unik ke Depan Boss:
+        // 0: KUCING (Lompat) | 1: SHEEP WITCH (Underground Teleportation) | 2: BULL (Placeholder)
         const HERO_PROFILES = [
-            { id: 0, name: 'APEL', bg: '#f43f5e', leaf: '#4ade80', badge: 'bg-rose-500' },
-            { id: 1, name: 'CHOCO', bg: '#92400e', leaf: '#f472b6', badge: 'bg-amber-600' },
-            { id: 2, name: 'JERUK', bg: '#fb923c', leaf: '#22c55e', badge: 'bg-orange-500' }
+            {
+                id: 0,
+                name: 'KUCING',
+                moveType: 'JUMP',
+                moveLabel: '🐱 LOMPAT',
+                spriteUrl: 'https://kitoro-edu.github.io/rpg-number-bound/Cat.png',
+                cols: 8,
+                rows: 8,
+                boxBg: 'bg-sky-100/90',
+                boxBorder: 'border-sky-600',
+                accentHex: '#0284c7',
+                icon: '🐱'
+            },
+            {
+                id: 1,
+                name: 'SHEEP WITCH',
+                moveType: 'UNDERGROUND_TELEPORT',
+                moveLabel: '🔮 TELEPORT BAWAH TANAH',
+                spriteUrl: 'https://kitoro-edu.github.io/rpg-number-bound/Sheep.png',
+                cols: 8,
+                rows: 8,
+                boxBg: 'bg-purple-100/90',
+                boxBorder: 'border-purple-600',
+                accentHex: '#9333ea',
+                icon: '🐑'
+            },
+            {
+                id: 2,
+                name: 'BULL',
+                moveType: 'DASH',
+                moveLabel: '🐂 GIANT HAMMER SMASH',
+                spriteUrl: 'https://kitoro-edu.github.io/rpg-number-bound/Bull.png',
+                cols: 8,
+                rows: 8,
+                boxBg: 'bg-amber-100/90',
+                boxBorder: 'border-amber-600',
+                accentHex: '#d97706',
+                icon: '🐂'
+            }
         ];
+
+        // =====================================================================
+        // SISTEM SPRITE SHEET 8x8 & PLACEHOLDER KOTAK UNTUK KE-3 HERO
+        // =====================================================================
+        const heroSpriteStates = {
+            0: { loaded: false, cleanCanvas: null, anim: 'IDLE', frameIdx: 0, lastTick: 0, offsetX: 0, offsetY: 0, baseScale: 1, scale: 1, opacity: 1 },
+            1: { loaded: false, cleanCanvas: null, anim: 'IDLE', frameIdx: 0, lastTick: 0, offsetX: 0, offsetY: 0, baseScale: 1, scale: 1, opacity: 1 },
+            2: { loaded: false, cleanCanvas: null, anim: 'IDLE', frameIdx: 0, lastTick: 0, offsetX: 0, offsetY: 0, baseScale: 1.6, scale: 1.6, opacity: 1 }
+        };
+
+        // Tata letak baris 8x8 sesuai spesifikasi:
+        // Row 1: Idle (5) | Row 2: Attack (6) | Row 3: Move (8) | Row 4: Hit (4)
+        // Row 5: Blink (4) | Row 6: Sleep (5) | Row 7: Wake Up (5) | Row 8: Move Back (6)
+        const SPRITE_ROWS = {
+            IDLE:      { row: 0, count: 5, interval: 165 },
+            ATTACK:    { row: 1, count: 6, interval: 90  },
+            MOVE:      { row: 2, count: 8, interval: 70  },
+            HIT:       { row: 3, count: 4, interval: 110 },
+            BLINK:     { row: 4, count: 4, interval: 95  },
+            SLEEP:     { row: 5, count: 5, interval: 220 },
+            WAKE_UP:   { row: 6, count: 5, interval: 130 },
+            RETURN:    { row: 7, count: 6, interval: 80  },
+            ENHANCE:   { row: 4, count: 4, interval: 90  }
+        };
+
+        // Muat gambar sprite sheet jika URL tersedia (jika kosong, otomatis tampil placeholder blok kotak)
+        function loadAllHeroSprites() {
+            HERO_PROFILES.forEach((profile) => {
+                if (!profile.spriteUrl) return;
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = () => {
+                    try {
+                        const offCanvas = document.createElement('canvas');
+                        offCanvas.width = img.width;
+                        offCanvas.height = img.height;
+                        const ctx = offCanvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0);
+
+                        const imgData = ctx.getImageData(0, 0, offCanvas.width, offCanvas.height);
+                        const d = imgData.data;
+
+                        if (d[3] > 20) {
+                            const bgR = d[0], bgG = d[1], bgB = d[2];
+                            for (let i = 0; i < d.length; i += 4) {
+                                const r = d[i], g = d[i + 1], b = d[i + 2];
+                                const dist = Math.abs(r - bgR) + Math.abs(g - bgG) + Math.abs(b - bgB);
+                                if (dist < 42 && r > 175 && g > 175 && b > 175) {
+                                    d[i + 3] = 0;
+                                } else if (dist < 62 && r > 180 && g > 180 && b > 180) {
+                                    d[i + 3] = Math.round(((dist - 42) / 20) * 255);
+                                }
+                            }
+                            ctx.putImageData(imgData, 0, 0);
+                        }
+                        heroSpriteStates[profile.id].cleanCanvas = offCanvas;
+                        heroSpriteStates[profile.id].loaded = true;
+                        renderHeroes();
+                    } catch (err) {
+                        heroSpriteStates[profile.id].cleanCanvas = img;
+                        heroSpriteStates[profile.id].loaded = true;
+                        renderHeroes();
+                    }
+                };
+                img.src = profile.spriteUrl;
+            });
+        }
+
+        // Loop animasi 60fps untuk menggambar sprite / menggerakkan posisi ke-3 Hero
+        function startCatSpriteLoop() {
+            function tick(now) {
+                HERO_PROFILES.forEach((profile) => {
+                    const st = heroSpriteStates[profile.id];
+                    const moverEl = document.getElementById(`hero-mover-${profile.id}`);
+                    const canvas = document.getElementById(`hero-canvas-${profile.id}`);
+
+                    if (moverEl) {
+                        moverEl.style.transformOrigin = '50% 88%';
+                        moverEl.style.transform = `translate(${st.offsetX}px, ${st.offsetY}px) scale(${st.scale})`;
+                        moverEl.style.opacity = `${st.opacity}`;
+                    }
+
+                    if (canvas && st.loaded && st.cleanCanvas) {
+                        const rowCfg = SPRITE_ROWS[st.anim] || SPRITE_ROWS.IDLE;
+                        if (now - st.lastTick > rowCfg.interval) {
+                            st.lastTick = now;
+                            st.frameIdx = (st.frameIdx + 1) % rowCfg.count;
+                        }
+
+                        const src = st.cleanCanvas;
+                        const cols = profile.cols || 8;
+                        const rows = profile.rows || 8;
+                        const cellW = src.width / cols;
+                        const cellH = src.height / rows;
+                        const sx = (st.frameIdx % rowCfg.count) * cellW;
+                        const sy = rowCfg.row * cellH;
+
+                        const ctx = canvas.getContext('2d');
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                        // Beri ruang bleed lebih luas untuk Bull (id 2) agar palu raksasa & tanduk tidak terpotong/over
+                        const pad = profile.id === 2 ? canvas.width * 0.14 : canvas.width * 0.08;
+                        const drawYOffset = profile.id === 2 ? canvas.height * 0.05 : 0;
+                        ctx.drawImage(src, sx, sy, cellW, cellH, pad, pad + drawYOffset, canvas.width - pad * 2, canvas.height - pad * 2);
+                    }
+                });
+
+                requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        }
+
+        // Hitung jarak dinamis agar setiap Hero berhenti tepat 20px di depan sisi kiri Boss
+        function getDistanceToBossFront(heroId) {
+            const moverEl = document.getElementById(`hero-mover-${heroId}`);
+            const bossEl = document.getElementById('boss-container');
+            if (!moverEl || !bossEl) return { x: 300, y: 0 };
+
+            const heroRect = moverEl.getBoundingClientRect();
+            const bossRect = bossEl.getBoundingClientRect();
+            const distX = Math.max(120, (bossRect.left - heroRect.right) - 20);
+            const distY = (bossRect.bottom - heroRect.bottom) * 0.72;
+            return { x: distX, y: distY };
+        }
+
+        // =====================================================================
+        // AKSI GERAKAN UNIK TIAP HERO KE DEPAN BOSS (20PX) SEBELUM MELAKUKAN HIT
+        // =====================================================================
+        function playHeroUniqueAttackSequence(hero, onImpactCallback, onCompleteCallback) {
+            const heroWrapper = document.getElementById(`hero-unit-${hero.id}`);
+            const moverEl = document.getElementById(`hero-mover-${hero.id}`);
+            const st = heroSpriteStates[hero.id];
+            const target = getDistanceToBossFront(hero.id);
+            if (heroWrapper) heroWrapper.style.zIndex = '45';
+
+            // 1. KUCING -> MELOMPAT (Parabolic Jump ke 20px di depan Boss lalu Hit)
+            if (hero.moveType === 'JUMP') {
+                st.anim = 'ENHANCE';
+                st.frameIdx = 0;
+                st.lastTick = performance.now();
+                st.scale = 1.12;
+                showPopupAt('hero-popup-anchor', '🐱 LOMPAT!', 'text-sky-300');
+
+                setTimeout(() => {
+                    st.anim = 'MOVE';
+                    st.frameIdx = 0;
+                    st.lastTick = performance.now();
+                    const jumpStart = performance.now();
+                    const jumpDur = 500;
+
+                    function stepJump(nowJ) {
+                        const jt = Math.min(1, (nowJ - jumpStart) / jumpDur);
+                        const easeJ = 1 - Math.pow(1 - jt, 2);
+                        st.offsetX = easeJ * target.x;
+                        st.offsetY = (easeJ * target.y) - Math.sin(jt * Math.PI) * 90;
+                        st.scale = 1.12 + Math.sin(jt * Math.PI) * 0.14;
+
+                        if (jt < 1) {
+                            requestAnimationFrame(stepJump);
+                        } else {
+                            // Mendarat tepat 20px di depan Boss -> Tebasan Pedang (Row 2)
+                            st.anim = 'ATTACK';
+                            st.frameIdx = 0;
+                            st.lastTick = performance.now();
+                            st.offsetX = target.x;
+                            st.offsetY = target.y;
+                            st.scale = 1.24;
+
+                            setTimeout(() => {
+                                if (onImpactCallback) onImpactCallback();
+                            }, 240);
+
+                            setTimeout(() => {
+                                // Kembali ke formasi (Row 8 / RETURN)
+                                st.anim = 'RETURN';
+                                st.frameIdx = 0;
+                                st.lastTick = performance.now();
+                                st.scale = 1.05;
+                                const backStart = performance.now();
+                                const backDur = 460;
+
+                                function stepJumpBack(nowB) {
+                                    const bt = Math.min(1, (nowB - backStart) / backDur);
+                                    st.offsetX = (1 - bt) * target.x;
+                                    st.offsetY = ((1 - bt) * target.y) - Math.sin(bt * Math.PI) * 52;
+                                    if (bt < 1) {
+                                        requestAnimationFrame(stepJumpBack);
+                                    } else {
+                                        st.anim = 'IDLE';
+                        st.frameIdx = 0;
+                        st.offsetX = 0;
+                        st.offsetY = 0;
+                        st.scale = st.baseScale;
+                        if (heroWrapper) heroWrapper.style.zIndex = '';
+                        if (onCompleteCallback) onCompleteCallback();
+                    }
+                }
+                requestAnimationFrame(stepJumpBack);
+            }, 540);
+        }
+    }
+    requestAnimationFrame(stepJump);
+}, 260);
+return;
+}
+
+            // 2. SHEEP WITCH -> UNDERGROUND TELEPORTATION (Row 3: Frame 1-4 tenggelam -> pindah ke 20px depan Boss -> Frame 5-8 muncul -> Row 2 Attack -> Row 8 Move Back)
+            if (hero.moveType === 'UNDERGROUND_TELEPORT') {
+                st.anim = 'ENHANCE';
+                st.frameIdx = 0;
+                st.lastTick = performance.now();
+                st.scale = st.baseScale * 1.12;
+                showPopupAt('hero-popup-anchor', '🔮 TELEPORT BAWAH TANAH!', 'text-purple-300');
+
+                setTimeout(() => {
+                    // Tahap A: Tenggelam masuk ke bawah tanah (Row 3 / MOVE frame 0..3)
+                    st.anim = 'MOVE';
+                    st.frameIdx = 0;
+                    st.lastTick = performance.now();
+
+                    setTimeout(() => {
+                        // Tahap B: Saat frame 4 (hilang sempurna), pindah posisi ke 20px di depan Boss lalu muncul (frame 4..7)
+                        st.offsetX = target.x;
+                        st.offsetY = target.y;
+                        st.scale = st.baseScale * 1.22;
+                        st.frameIdx = 4;
+                        st.lastTick = performance.now();
+
+                        setTimeout(() => {
+                            // Tahap C: Menembakkan serangan sihir (Row 2 / ATTACK, 6 frame)
+                            st.anim = 'ATTACK';
+                            st.frameIdx = 0;
+                            st.lastTick = performance.now();
+
+                            setTimeout(() => {
+                                if (onImpactCallback) onImpactCallback();
+                            }, 240);
+
+                            setTimeout(() => {
+                                // Tahap D: Mundur kembali ke posisi awal (Row 8 / RETURN, 6 frame)
+                                st.anim = 'RETURN';
+                                st.frameIdx = 0;
+                                st.lastTick = performance.now();
+                                st.scale = st.baseScale * 1.05;
+
+                                const backStart = performance.now();
+                                const backDur = 480;
+
+                                function stepMoveBack(nowB) {
+                                    const bt = Math.min(1, (nowB - backStart) / backDur);
+                                    st.offsetX = (1 - bt) * target.x;
+                                    st.offsetY = (1 - bt) * target.y;
+                                    if (bt < 1) {
+                                        requestAnimationFrame(stepMoveBack);
+                                    } else {
+                                        st.anim = 'IDLE';
+                                        st.frameIdx = 0;
+                                        st.offsetX = 0;
+                                        st.offsetY = 0;
+                                        st.scale = st.baseScale;
+                                        if (heroWrapper) heroWrapper.style.zIndex = '';
+                                        if (onCompleteCallback) onCompleteCallback();
+                                    }
+                                }
+                                requestAnimationFrame(stepMoveBack);
+                            }, 540);
+                        }, 300);
+                    }, 300);
+                }, 260);
+                return;
+            }
+
+            // 3. BULL -> HEAVY TANK RUN (Row 3) + GIANT HAMMER SMASH (Row 2) + MOVE BACK (Row 8)
+            if (hero.moveType === 'DASH') {
+                st.anim = 'ENHANCE';
+                st.frameIdx = 0;
+                st.lastTick = performance.now();
+                st.scale = st.baseScale * 1.08;
+                const chargeStart = performance.now();
+
+                // Ancang-ancang mundur sedikit sebelum menerobos lari berat
+                function stepCharge(nowC) {
+                    const ct = Math.min(1, (nowC - chargeStart) / 260);
+                    st.offsetX = -Math.sin(ct * Math.PI) * 24;
+                    if (ct < 1) {
+                        requestAnimationFrame(stepCharge);
+                    } else {
+                        // Heavy Tank Run (Row 3 / MOVE, 8 frame) menerobos ke 20px depan Boss
+                        st.anim = 'MOVE';
+                        st.frameIdx = 0;
+                        st.lastTick = performance.now();
+                        st.scale = st.baseScale * 1.14;
+                        showPopupAt('hero-popup-anchor', '💨 HEAVY TANK RUN!', 'text-amber-300');
+                        const dashStart = performance.now();
+                        const dashDur = 480;
+
+                        function stepDash(nowD) {
+                            const dt = Math.min(1, (nowD - dashStart) / dashDur);
+                            const easeDash = dt * dt * (3 - 2 * dt);
+                            st.offsetX = easeDash * target.x;
+                            st.offsetY = (easeDash * target.y) - Math.abs(Math.sin(dt * Math.PI * 4)) * 8;
+
+                            if (dt < 1) {
+                                requestAnimationFrame(stepDash);
+                            } else {
+                                // Tiba 20px di depan Boss -> GIANT HAMMER SMASH (Row 2 / ATTACK, 6 frame)
+                                st.anim = 'ATTACK';
+                                st.frameIdx = 0;
+                                st.lastTick = performance.now();
+                                st.offsetX = target.x + 12;
+                                st.offsetY = target.y + 8;
+                                st.scale = st.baseScale * 1.12;
+
+                                setTimeout(() => {
+                                    st.offsetX = target.x;
+                                    if (onImpactCallback) onImpactCallback();
+                                }, 260);
+
+                                setTimeout(() => {
+                                    // Move Back (Row 8 / RETURN, 6 frame)
+                                    st.anim = 'RETURN';
+                                    st.frameIdx = 0;
+                                    st.lastTick = performance.now();
+                                    st.scale = st.baseScale * 1.04;
+                                    const runBackStart = performance.now();
+                                    const runBackDur = 480;
+
+                                    function stepRunBack(nowRB) {
+                                        const rbt = Math.min(1, (nowRB - runBackStart) / runBackDur);
+                                        st.offsetX = (1 - rbt) * target.x;
+                                        st.offsetY = ((1 - rbt) * target.y) - Math.abs(Math.sin(rbt * Math.PI * 4)) * 6;
+                                        if (rbt < 1) {
+                                            requestAnimationFrame(stepRunBack);
+                                        } else {
+                                            st.anim = 'IDLE';
+                                            st.frameIdx = 0;
+                                            st.offsetX = 0;
+                                            st.offsetY = 0;
+                                            st.scale = st.baseScale;
+                                            if (heroWrapper) heroWrapper.style.zIndex = '';
+                                            if (onCompleteCallback) onCompleteCallback();
+                                        }
+                                    }
+                                    requestAnimationFrame(stepRunBack);
+                                }, 560);
+                            }
+                        }
+                        requestAnimationFrame(stepDash);
+                    }
+                }
+                requestAnimationFrame(stepCharge);
+                return;
+            }
+        }
 
         // State Permainan Utama
         let game = {
@@ -351,19 +811,40 @@
             bossesDefeated: 0,
             bossName: '🍦 KING CONE',
             bossType: 'icecream',
-            bossMaxHp: 30,
-            bossHp: 30,
-            roleIndex: 0, // 0, 1, 2 (3 kali role per bos)
-            roleTargets: [12, 10, 8], // 3 angka target yang jumlahnya = bossMaxHp
-            heroes: [], // { id, name, value, disabled, ... }
-            cards: [],  // 5 angka random
-            selectedHeroId: null,
+            bossMaxHp: 45,
+            bossHp: 45,
+            heroMaxHp: 30,
+            heroHp: 30,
+            phase: 'ATTACK',
+            activeHeroIdx: 0,
+            attackRoleStep: 1, // 3x Role per giliran menyerang (1 -> 2 -> 3)
+            baseNumber: 7,
+            targetNumber: 12,
+            heroes: [],
+            cards: [],
             selectedCardIdx: null,
             isAnimating: false,
+            animateCardsEntrance: false,
+            isGameOver: false,
             soundEnabled: true
         };
 
-        // Audio Synthesizer Kartun dengan Tone.js
+        // =====================================================================
+        // HELPER UTILITAS & EFEK SUARA RETRO (TONE.JS)
+        // =====================================================================
+        function randInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
         let synth = null;
         function playSfx(type) {
             if (!game.soundEnabled) return;
@@ -374,380 +855,544 @@
                         envelope: { attack: 0.01, decay: 0.12, sustain: 0.05, release: 0.15 }
                     }).toDestination();
                 }
-                if (Tone.context.state !== 'running') Tone.start();
-
-                if (type === 'selectHero') synth.triggerAttackRelease('E5', '16n');
-                else if (type === 'selectCard') synth.triggerAttackRelease('G5', '16n');
-                else if (type === 'slash') {
-                    synth.triggerAttackRelease(['C5', 'G5', 'C6'], '8n');
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                if (type === 'select') {
+                    synth.triggerAttackRelease('E5', '16n');
+                } else if (type === 'enhance') {
+                    synth.triggerAttackRelease(['G4', 'B4', 'D5'], '16n');
+                } else if (type === 'slash') {
+                    synth.triggerAttackRelease(['C5', 'G5'], '8n');
+                } else if (type === 'shield') {
+                    synth.triggerAttackRelease(['F5', 'A5'], '8n');
                 } else if (type === 'wrong') {
-                    synth.triggerAttackRelease(['C3', 'Db3'], '8n');
+                    synth.triggerAttackRelease(['E3', 'Bb2'], '8n');
                 } else if (type === 'win') {
                     synth.triggerAttackRelease(['C5', 'E5', 'G5', 'C6'], '4n');
                 }
-            } catch (e) {}
+            } catch (e) {
+                console.warn('Audio tidak tersedia:', e);
+            }
         }
 
-        document.getElementById('sound-btn').addEventListener('click', (e) => {
+        document.getElementById('sound-btn').addEventListener('click', () => {
             game.soundEnabled = !game.soundEnabled;
-            e.currentTarget.textContent = game.soundEnabled ? '🔊' : '🔇';
+            document.getElementById('sound-btn').textContent = game.soundEnabled ? '🔊' : '🔇';
         });
 
-        // Helper Acak Angka Bulat [min..max]
-        function randInt(min, max) {
-            return Math.floor(Math.random() * (max - min + 1)) + min;
-        }
+        // =====================================================================
+        // GENERATOR SOAL NUMBER BOND & 5 KARTU (PENJUMLAHAN HINGGA 20)
+        // =====================================================================
+        function setupTurnData() {
+            const target = randInt(10, 20);
+            const minBase = Math.max(2, target - 10);
+            const maxBase = Math.min(12, target - 1);
+            const base = randInt(minBase, maxBase);
+            const neededCard = target - base;
 
-        // Acak Array
-        function shuffle(arr) {
-            const copy = [...arr];
-            for (let i = copy.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [copy[i], copy[j]] = [copy[j], copy[i]];
+            game.baseNumber = base;
+            game.targetNumber = target;
+
+            if (game.phase === 'ATTACK') {
+                game.heroes.forEach((h, idx) => {
+                    if (idx === game.activeHeroIdx) {
+                        h.value = base;
+                    } else if (!h.used) {
+                        h.value = randInt(2, 12);
+                    }
+                });
             }
-            return copy;
+
+            const deck = [neededCard];
+            while (deck.length < 5) {
+                const distractor = randInt(1, 12);
+                if (!deck.includes(distractor)) {
+                    deck.push(distractor);
+                }
+            }
+            game.cards = shuffle(deck);
+            game.selectedCardIdx = null;
         }
 
         // =====================================================================
-        // GENERATOR SOAL NUMBER BOND YANG DIJAMIN SELALU BISA DISELESAIKAN!
+        // INISIALISASI BOS & TIM 3 HERO (INFINITE PLAY)
         // =====================================================================
         function initBossRound() {
             const theme = BOSS_THEMES[(game.bossCount - 1) % BOSS_THEMES.length];
             game.bossName = theme.name;
             game.bossType = theme.type;
 
-            // 1. Tentukan 3 nilai hero random (misal: 9, 3, 5 atau angka ramah anak 2..12)
-            const heroVals = [randInt(3, 10), randInt(2, 9), randInt(3, 10)];
+            const bossHp = 38 + Math.min(24, (game.bossCount - 1) * 5);
+            game.bossMaxHp = bossHp;
+            game.bossHp = bossHp;
+            game.heroMaxHp = 30;
+            game.heroHp = 30;
 
-            // 2. Tentukan 3 kartu pasangan yang pasti cocok dengan masing-masing hero
-            const matchingCards = [randInt(2, 9), randInt(2, 9), randInt(2, 9)];
+            game.phase = 'ATTACK';
+            game.activeHeroIdx = 0;
+            game.attackRoleStep = 1;
+            game.isGameOver = false;
+            game.isAnimating = false;
+            game.animateCardsEntrance = true;
 
-            // 3. Target per role adalah hasil penjumlahan (Hero[i] + MatchingCard[i])
-            // Total HP Bos = jumlah ketiga target role (misalnya 12 + 10 + 8 = 30)
-            const targets = [
-                heroVals[0] + matchingCards[0],
-                heroVals[1] + matchingCards[1],
-                heroVals[2] + matchingCards[2]
-            ];
+            HERO_PROFILES.forEach((p) => {
+                const st = heroSpriteStates[p.id];
+                st.anim = 'IDLE';
+                st.offsetX = 0;
+                st.offsetY = 0;
+                st.scale = st.baseScale;
+                st.opacity = 1;
+            });
 
-            // Acak urutan target role agar anak berpikir memasangkan hero yang tepat!
-            game.roleTargets = shuffle(targets);
-            game.bossMaxHp = targets.reduce((a, b) => a + b, 0);
-            game.bossHp = game.bossMaxHp;
-            game.roleIndex = 0;
-
-            // Buat 3 Hero aktif
-            game.heroes = HERO_PROFILES.map((prof, idx) => ({
-                ...prof,
-                value: heroVals[idx],
-                disabled: false
+            game.heroes = HERO_PROFILES.map((profile) => ({
+                ...profile,
+                value: randInt(2, 9),
+                used: false
             }));
 
-            // Buat 5 Kartu Angka Random (3 kartu solusi + 2 kartu pengecoh acak)
-            const decoy1 = randInt(1, 10);
-            const decoy2 = randInt(1, 10);
-            game.cards = shuffle([...matchingCards, decoy1, decoy2]);
+            setupTurnData();
 
-            game.selectedHeroId = null;
-            game.selectedCardIdx = null;
-            game.isAnimating = false;
-
-            document.getElementById('victory-modal').classList.add('hidden');
-            document.getElementById('victory-modal').classList.remove('flex');
+            const modal = document.getElementById('victory-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
 
             renderAll();
+            setTimeout(() => {
+                game.animateCardsEntrance = false;
+            }, 700);
         }
 
-        function spawnNextBoss() {
-            game.bossCount += 1;
+        function handleModalAction() {
+            if (!game.isGameOver) {
+                game.bossCount += 1;
+            }
             initBossRound();
         }
 
         // =====================================================================
-        // INTERAKSI PEMILIHAN HERO & KARTU (NUMBER BOND)
+        // INTERAKSI PEMILIHAN KARTU ANGKA (FASE ATTACK & DEFENSE)
         // =====================================================================
-        function selectHero(heroId) {
-            if (game.isAnimating) return;
-            const hero = game.heroes.find(h => h.id === heroId);
-            if (!hero || hero.disabled) return;
+        function selectCard(idx) {
+            if (game.isAnimating || game.isGameOver) return;
 
-            playSfx('selectHero');
-            game.selectedHeroId = (game.selectedHeroId === heroId) ? null : heroId;
-            renderAll();
-            checkNumberBond();
-        }
+            playSfx('select');
+            game.selectedCardIdx = idx;
+            const chosenValue = game.cards[idx];
+            const sum = game.baseNumber + chosenValue;
 
-        function selectCard(cardIdx) {
-            if (game.isAnimating) return;
-            if (game.cards[cardIdx] === null) return;
+            renderCards();
+            updateEquationPreview();
 
-            playSfx('selectCard');
-            game.selectedCardIdx = (game.selectedCardIdx === cardIdx) ? null : cardIdx;
-            renderAll();
-            checkNumberBond();
-        }
-
-        // Cek Apakah Hero + Kartu = Angka Target Role Saat Ini
-        function checkNumberBond() {
-            if (game.selectedHeroId === null || game.selectedCardIdx === null) return;
-
-            const hero = game.heroes.find(h => h.id === game.selectedHeroId);
-            const cardVal = game.cards[game.selectedCardIdx];
-            const targetVal = game.roleTargets[game.roleIndex];
-            const sum = hero.value + cardVal;
-
-            if (sum === targetVal) {
-                // BENAR! Hero menyerang Bos dengan pedang!
-                executeHeroAttack(hero, game.selectedCardIdx, targetVal);
+            if (game.phase === 'ATTACK') {
+                if (sum === game.targetNumber) {
+                    executeHeroAttack(sum);
+                } else {
+                    handleWrongAttack(sum);
+                }
             } else {
-                // SALAH! Beri feedback getar & reset pilihan kartu
-                playSfx('wrong');
-                const eqBox = document.getElementById('equation-box');
-                eqBox.classList.remove('animate-wrong');
-                void eqBox.offsetWidth;
-                eqBox.classList.add('animate-wrong');
-
-                const hintEl = document.getElementById('guide-hint');
-                hintEl.textContent = `${hero.value} + ${cardVal} = ${sum} (Target: ${targetVal}!)`;
-                hintEl.className = 'font-mono-rpg text-[10px] sm:text-xs font-extrabold text-rose-600 text-center';
-
-                setTimeout(() => {
-                    game.selectedCardIdx = null;
-                    renderAll();
-                }, 650);
+                if (sum === game.targetNumber) {
+                    executeHeroDefenseSuccess();
+                } else {
+                    executeHeroDefenseFail(sum);
+                }
             }
         }
 
         // =====================================================================
-        // EKSEKUSI SERANGAN PEDANG HERO KE BOS
+        // FASE 1: ATTACK (GILIRAN HERO - BERGERAK KE DEPAN BOSS BARU HIT)
         // =====================================================================
-        function executeHeroAttack(hero, cardIdx, damage) {
+        function executeHeroAttack(damage) {
             game.isAnimating = true;
-            playSfx('slash');
 
-            const hintEl = document.getElementById('guide-hint');
-            hintEl.textContent = `⚔️ MANTAP! ${hero.value} + ${game.cards[cardIdx]} = ${damage}!`;
-            hintEl.className = 'font-mono-rpg text-[10px] sm:text-xs font-extrabold text-emerald-600 text-center';
+            const activeHero = game.heroes[game.activeHeroIdx];
+            const bossContainer = document.getElementById('boss-container');
+            const slashOverlay = document.getElementById('slash-overlay');
 
-            // Animasi Hero melompat menebas Bos
-            const heroCardEl = document.getElementById(`hero-unit-${hero.id}`);
-            if (heroCardEl) heroCardEl.classList.add('animate-slash');
+            playSfx('enhance');
+            showPopupAt('hero-popup-anchor', `${activeHero.moveLabel}!`, 'text-amber-300');
 
-            // Setelah 280ms pedang mengenai Bos
-            setTimeout(() => {
-                const bossContainer = document.getElementById('boss-container');
-                const slashOverlay = document.getElementById('slash-overlay');
-                bossContainer.classList.add('animate-boss-hurt');
-                slashOverlay.classList.remove('hidden');
+            playHeroUniqueAttackSequence(
+                activeHero,
+                // Callback tepat saat Hero tiba 20px di depan Boss & melakukan HIT
+                () => {
+                    playSfx('slash');
+                    slashOverlay.classList.remove('hidden');
+                    bossContainer.classList.add('animate-boss-hurt');
+                    game.bossHp = Math.max(0, game.bossHp - damage);
+                    showPopupAt('damage-popup-anchor', `-${damage} HP!`, 'text-amber-300');
+                    updateTopHealthBars();
 
-                // Pop-up angka damage di atas Bos
-                showDamageNumber(damage);
-
-                // Kurangi HP Bos
-                game.bossHp = Math.max(0, game.bossHp - damage);
-                updateTopHealthBars();
-            }, 280);
-
-            // Selesai animasi serangan (750ms): Hero angka hilang & disable, lanjut Role berikutnya
-            setTimeout(() => {
-                const slashOverlay = document.getElementById('slash-overlay');
-                const bossContainer = document.getElementById('boss-container');
-                slashOverlay.classList.add('hidden');
-                bossContainer.classList.remove('animate-boss-hurt');
-
-                // Hero selesai tugasnya pada role ini -> angka hilang & hero disable
-                hero.value = null;
-                hero.disabled = true;
-
-                // Kartu yang dipakai diganti kartu random baru agar dek tetap penuh (atau ditandai terpakai)
-                game.cards[cardIdx] = randInt(1, 10);
-
-                game.selectedHeroId = null;
-                game.selectedCardIdx = null;
-                game.roleIndex += 1;
-                game.isAnimating = false;
-
-                // Cek apakah Bos sudah kalah (3 Role selesai / HP Bos = 0)
-                if (game.bossHp <= 0 || game.roleIndex >= 3) {
-                    game.bossesDefeated += 1;
-                    playSfx('win');
-                    renderAll();
                     setTimeout(() => {
-                        document.getElementById('victory-desc').textContent = 
-                            `${game.bossName} (${game.bossMaxHp} HP) berhasil dikalahkan dalam 3 Role! Siap untuk Bos berikutnya?`;
-                        document.getElementById('victory-modal').classList.remove('hidden');
-                        document.getElementById('victory-modal').classList.add('flex');
-                    }, 350);
-                } else {
-                    renderAll();
+                        slashOverlay.classList.add('hidden');
+                        bossContainer.classList.remove('animate-boss-hurt');
+                    }, 450);
+                },
+                // Callback setelah Hero kembali ke posisi formasinya
+                () => {
+                    finishHeroAttackTurn();
                 }
-            }, 820);
+            );
         }
 
-        function showDamageNumber(dmg) {
-            const anchor = document.getElementById('damage-popup-anchor');
-            const el = document.createElement('div');
-            el.className = 'dmg-float font-game text-3xl sm:text-4xl text-amber-300 text-stroke-dark whitespace-nowrap';
-            el.textContent = `-${dmg} ⚔️`;
-            anchor.appendChild(el);
-            setTimeout(() => el.remove(), 950);
+        function finishHeroAttackTurn() {
+            if (game.bossHp <= 0) {
+                game.bossesDefeated += 1;
+                playSfx('win');
+                showEndModal(
+                    false,
+                    '🎉⚔️👑',
+                    'BOS KALAH!',
+                    `Hebat! Tim Hero berhasil mengalahkan ${game.bossName}!`,
+                    'BOS BERIKUTNYA ▶'
+                );
+                game.isAnimating = false;
+                return;
+            }
+
+            const currentHero = game.heroes[game.activeHeroIdx];
+            if (currentHero) currentHero.used = true;
+
+            // Jalankan 3x Role berturut-turut untuk ke-3 Hero sebelum giliran Defense Boss
+            if (game.attackRoleStep < game.heroes.length) {
+                game.attackRoleStep += 1;
+                game.activeHeroIdx = (game.activeHeroIdx + 1) % game.heroes.length;
+                transitionToNextPhase('ATTACK');
+            } else {
+                // Setelah 3x role selesai, reset status hero & masuk ke fase Defense Boss
+                game.attackRoleStep = 1;
+                game.activeHeroIdx = 0;
+                game.heroes.forEach(h => { h.used = false; });
+                transitionToNextPhase('DEFENSE');
+            }
+        }
+
+        function handleWrongAttack(wrongSum) {
+            game.isAnimating = true;
+            playSfx('wrong');
+
+            const bossContainer = document.getElementById('boss-container');
+            const heroesArea = document.getElementById('heroes-area');
+            const eqBox = document.getElementById('equation-box');
+            const bossDamage = Math.min(8, Math.max(4, Math.abs(game.targetNumber - wrongSum) + 3));
+
+            eqBox.classList.add('animate-wrong', 'bg-rose-300');
+            showPopupAt('hero-popup-anchor', `Salah! ${game.baseNumber} + ${game.cards[game.selectedCardIdx]} = ${wrongSum}`, 'text-rose-300');
+            bossContainer.classList.add('animate-boss-attack');
+
+            setTimeout(() => {
+                heroesArea.classList.add('animate-boss-hurt');
+                HERO_PROFILES.forEach((p) => {
+                    if (heroSpriteStates[p.id].loaded) {
+                        heroSpriteStates[p.id].anim = 'HIT';
+                        heroSpriteStates[p.id].frameIdx = 0;
+                    }
+                });
+                game.heroHp = Math.max(0, game.heroHp - bossDamage);
+                showPopupAt('hero-popup-anchor', `Boss Balas! -${bossDamage} HP`, 'text-rose-400');
+                updateTopHealthBars();
+            }, 260);
+
+            setTimeout(() => {
+                eqBox.classList.remove('animate-wrong', 'bg-rose-300');
+                heroesArea.classList.remove('animate-boss-hurt');
+                bossContainer.classList.remove('animate-boss-attack');
+                HERO_PROFILES.forEach((p) => {
+                    if (heroSpriteStates[p.id].loaded) {
+                        heroSpriteStates[p.id].anim = 'IDLE';
+                        heroSpriteStates[p.id].frameIdx = 0;
+                    }
+                });
+
+                if (game.heroHp <= 0) {
+                    showEndModal(
+                        true,
+                        '💪🌟❤️',
+                        'AYO COBA LAGI!',
+                        'HP Tim Hero habis terkena serangan balik Bos. Yuk coba lagi!',
+                        'MAIN LAGI ↻'
+                    );
+                    game.isAnimating = false;
+                    return;
+                }
+
+                game.selectedCardIdx = null;
+                game.isAnimating = false;
+                renderCards();
+                updateEquationPreview();
+            }, 780);
         }
 
         // =====================================================================
-        // RENDER SEMUA KOMPONEN UI
+        // FASE 2: DEFENSE (GILIRAN BOSS MENYERANG)
+        // =====================================================================
+        function executeHeroDefenseSuccess() {
+            game.isAnimating = true;
+            playSfx('shield');
+
+            const bossContainer = document.getElementById('boss-container');
+            const shieldOverlay = document.getElementById('shield-overlay');
+
+            bossContainer.classList.add('animate-boss-attack');
+
+            setTimeout(() => {
+                shieldOverlay.classList.remove('hidden');
+                showPopupAt('hero-popup-anchor', '🛡️ TANGKIS! 0 DMG', 'text-sky-300');
+            }, 260);
+
+            setTimeout(() => {
+                shieldOverlay.classList.add('hidden');
+                bossContainer.classList.remove('animate-boss-attack');
+                transitionToNextPhase('ATTACK');
+            }, 750);
+        }
+
+        function executeHeroDefenseFail(wrongSum) {
+            game.isAnimating = true;
+            playSfx('wrong');
+
+            const bossContainer = document.getElementById('boss-container');
+            const heroesArea = document.getElementById('heroes-area');
+            const eqBox = document.getElementById('equation-box');
+
+            const bossDamage = Math.min(8, Math.max(4, Math.abs(game.targetNumber - wrongSum) + 3));
+
+            bossContainer.classList.add('animate-boss-attack');
+            eqBox.classList.add('animate-wrong', 'bg-rose-300');
+
+            setTimeout(() => {
+                heroesArea.classList.add('animate-boss-hurt');
+                // Jalankan animasi HIT pada sprite Hero yang memiliki sprite sheet
+                HERO_PROFILES.forEach((p) => {
+                    if (heroSpriteStates[p.id].loaded) {
+                        heroSpriteStates[p.id].anim = 'HIT';
+                        heroSpriteStates[p.id].frameIdx = 0;
+                    }
+                });
+                game.heroHp = Math.max(0, game.heroHp - bossDamage);
+                showPopupAt('hero-popup-anchor', `Aduh! -${bossDamage} HP`, 'text-rose-400');
+                updateTopHealthBars();
+            }, 260);
+
+            setTimeout(() => {
+                heroesArea.classList.remove('animate-boss-hurt');
+                bossContainer.classList.remove('animate-boss-attack');
+                eqBox.classList.remove('animate-wrong', 'bg-rose-300');
+                HERO_PROFILES.forEach((p) => {
+                    if (heroSpriteStates[p.id].loaded) {
+                        heroSpriteStates[p.id].anim = 'IDLE';
+                        heroSpriteStates[p.id].frameIdx = 0;
+                    }
+                });
+
+                if (game.heroHp <= 0) {
+                    showEndModal(
+                        true,
+                        '💪🌟❤️',
+                        'AYO COBA LAGI!',
+                        'HP Tim Hero habis. Yuk berlatih Number Bond lagi!',
+                        'MAIN LAGI ↻'
+                    );
+                    game.isAnimating = false;
+                    return;
+                }
+
+                transitionToNextPhase('ATTACK');
+            }, 780);
+        }
+
+        function transitionToNextPhase(nextPhase) {
+            const cardEls = document.querySelectorAll('#cards-hand .cartoon-card');
+            cardEls.forEach(el => el.classList.add('card-exit'));
+
+            setTimeout(() => {
+                game.phase = nextPhase;
+                setupTurnData();
+                game.animateCardsEntrance = true;
+                game.isAnimating = false;
+                renderAll();
+
+                setTimeout(() => {
+                    game.animateCardsEntrance = false;
+                }, 650);
+            }, 430);
+        }
+
+        function showEndModal(isRetry, emoji, title, desc, btnText) {
+            game.isGameOver = isRetry;
+            document.getElementById('combo-streak-label').textContent = `BOS KALAH: ${game.bossesDefeated}`;
+            document.getElementById('modal-emoji').textContent = emoji;
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('victory-desc').textContent = desc;
+            document.getElementById('modal-action-btn').textContent = btnText;
+
+            const modal = document.getElementById('victory-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function showPopupAt(anchorId, text, colorClass) {
+            const anchor = document.getElementById(anchorId);
+            if (!anchor) return;
+            const badge = document.createElement('div');
+            badge.className = `dmg-float font-game text-2xl sm:text-3xl ${colorClass} text-stroke-dark whitespace-nowrap`;
+            badge.textContent = text;
+            anchor.appendChild(badge);
+            setTimeout(() => badge.remove(), 950);
+        }
+
+        // =====================================================================
+        // RENDER UI: TOP HEALTH BARS, FASE ATTACK/DEFENSE, BOSS, 3 HEROES, 5 CARDS
         // =====================================================================
         function updateTopHealthBars() {
-            // Bos HP (Kiri)
-            document.getElementById('boss-name-label').textContent = game.bossName;
-            document.getElementById('boss-hp-text').textContent = `${game.bossHp} / ${game.bossMaxHp}`;
-            document.getElementById('boss-head-hp').textContent = `${game.bossHp} HP`;
-            const bossPct = (game.bossHp / game.bossMaxHp) * 100;
-            document.getElementById('boss-hp-bar').style.width = `${bossPct}%`;
+            const isAttack = game.phase === 'ATTACK';
 
-            // Total 3 Hero HP / Kekuatan Tersisa (Kanan)
-            const activeHeroesSum = game.heroes.reduce((acc, h) => acc + (h.disabled ? 0 : h.value), 0);
-            const initialHeroesSum = game.heroes.reduce((acc, h) => acc + (h.disabled ? 0 : h.value), 0);
-            // Tampilkan total poin kekuatan 3 hero yang masih aktif
-            const maxHeroDisplay = Math.max(activeHeroesSum, 1);
-            document.getElementById('hero-hp-text').textContent = `${activeHeroesSum} PWR`;
-            const heroPct = game.heroes.filter(h => !h.disabled).length / 3 * 100;
+            document.getElementById('hero-hp-text').textContent = `${game.heroHp} / ${game.heroMaxHp}`;
+            const heroPct = game.heroMaxHp > 0 ? (game.heroHp / game.heroMaxHp) * 100 : 0;
             document.getElementById('hero-hp-bar').style.width = `${heroPct}%`;
 
-            // Target Role di Tengah
-            const currentTarget = game.roleTargets[Math.min(game.roleIndex, 2)];
-            document.getElementById('target-number').textContent = currentTarget;
-            document.getElementById('slot-target').textContent = currentTarget;
+            document.getElementById('boss-name-label').textContent = game.bossName;
+            document.getElementById('boss-hp-text').textContent = `${game.bossHp} / ${game.bossMaxHp}`;
+            const bossPct = game.bossMaxHp > 0 ? (game.bossHp / game.bossMaxHp) * 100 : 0;
+            document.getElementById('boss-hp-bar').style.width = `${bossPct}%`;
 
-            // Stage & Role Counter
+            const bossBadge = document.getElementById('boss-head-badge');
+            const bossHeadText = document.getElementById('boss-head-hp');
+            if (isAttack) {
+                bossBadge.className = 'cartoon-box bg-rose-500 text-white font-game text-base sm:text-xl px-4 py-1 rounded-full mb-3 z-20';
+                bossHeadText.textContent = `${game.bossHp} HP`;
+            } else {
+                bossBadge.className = 'cartoon-box bg-purple-600 text-amber-200 font-game text-base sm:text-xl px-4 py-1 rounded-full mb-3 z-20 animate-bounce';
+                bossHeadText.textContent = `💥 BOSS TURN: ${game.baseNumber}`;
+            }
+
+            const eqBox = document.getElementById('equation-box');
+            const eqTitle = document.getElementById('equation-title');
+            const phaseBadge = document.getElementById('phase-badge');
+            const turnInst = document.getElementById('turn-instruction');
+
+            if (isAttack) {
+                eqBox.className = 'cartoon-box bg-amber-300 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-2xl flex flex-col items-center justify-center w-full transform transition-transform';
+                eqTitle.textContent = `⚔️ ROLE ${game.attackRoleStep}/3 • ${game.heroes[game.activeHeroIdx].name}`;
+                phaseBadge.textContent = `⚔️ ATTACK (${game.attackRoleStep}/3)`;
+                phaseBadge.className = 'text-xs font-extrabold bg-amber-400 border-2 border-zinc-900 px-2.5 py-0.5 rounded-full';
+                turnInst.textContent = `⚔️ ROLE ${game.attackRoleStep}/3: ${game.baseNumber} + ? = ${game.targetNumber}`;
+                turnInst.className = 'cartoon-box bg-amber-400 text-zinc-950 font-game text-xs sm:text-sm px-3 py-0.5 rounded-full truncate';
+            } else {
+                eqBox.className = 'cartoon-box bg-sky-300 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-2xl flex flex-col items-center justify-center w-full transform transition-transform';
+                eqTitle.textContent = '🛡️ TANGKIS SERANGAN BOSS';
+                phaseBadge.textContent = '🛡️ FASE DEFENSE';
+                phaseBadge.className = 'text-xs font-extrabold bg-sky-400 border-2 border-zinc-900 px-2.5 py-0.5 rounded-full';
+                turnInst.textContent = `🛡️ TANGKIS BOSS: ${game.baseNumber} + ? = ${game.targetNumber}`;
+                turnInst.className = 'cartoon-box bg-sky-400 text-zinc-950 font-game text-xs sm:text-sm px-3 py-0.5 rounded-full truncate';
+            }
+
+            document.getElementById('slot-hero').textContent = game.baseNumber;
+            document.getElementById('target-number').textContent = game.targetNumber;
             document.getElementById('stage-label').textContent = `BOS #${game.bossCount}`;
-            document.getElementById('role-counter').textContent = `ROLE ${Math.min(game.roleIndex + 1, 3)} / 3`;
-            document.getElementById('combo-streak-label').textContent = `BOS DIKALAHKAN: ${game.bossesDefeated}`;
         }
 
         function renderRoleDots() {
             const dotsEl = document.getElementById('role-dots');
             dotsEl.innerHTML = '';
-            game.roleTargets.forEach((tgt, idx) => {
-                const isDone = idx < game.roleIndex;
-                const isCurrent = idx === game.roleIndex;
+
+            const phases = [
+                { key: 'ATTACK', label: `⚔️ 3× ROLE (${game.attackRoleStep}/3)` },
+                { key: 'DEFENSE', label: '🛡️ DEFENSE (BOSS)' }
+            ];
+
+            phases.forEach((p) => {
+                const isCurrent = game.phase === p.key;
                 const pill = document.createElement('div');
                 pill.className = `px-2.5 py-0.5 rounded-full border-2 border-zinc-900 font-game text-xs transition-all ${
-                    isDone ? 'bg-zinc-300 text-zinc-500 line-through' :
-                    isCurrent ? 'bg-amber-300 text-zinc-950 scale-110 shadow-[0_2px_0_#1e1b2e]' :
-                    'bg-white text-zinc-600'
+                    isCurrent
+                        ? (p.key === 'ATTACK' ? 'bg-amber-300 text-zinc-950 scale-105 shadow-[0_2px_0_#18181b]' : 'bg-sky-300 text-zinc-950 scale-105 shadow-[0_2px_0_#18181b]')
+                        : 'bg-white text-zinc-400 opacity-70'
                 }`;
-                pill.textContent = isDone ? `✓ ${tgt}` : `R${idx + 1}: ${tgt}`;
+                pill.textContent = p.label;
                 dotsEl.appendChild(pill);
             });
         }
 
         function renderBossSprite() {
             const spriteEl = document.getElementById('boss-sprite');
-            if (game.bossType === 'icecream') {
-                // Bos Ice Cream Cone Kartun seperti di Gambar Referensi!
-                spriteEl.innerHTML = `
-                <svg viewBox="0 0 160 170" class="w-full h-full drop-shadow-md">
-                    <!-- Kaki -->
-                    <path d="M62 142 L62 162 L52 162" fill="none" stroke="#1e1b2e" stroke-width="5" stroke-linecap="round"/>
-                    <path d="M98 142 L98 162 L108 162" fill="none" stroke="#1e1b2e" stroke-width="5" stroke-linecap="round"/>
-                    <!-- Cone Wafel -->
-                    <polygon points="42,88 118,88 80,152" fill="#e09f5a" stroke="#1e1b2e" stroke-width="5" stroke-linejoin="round"/>
-                    <path d="M55 104 L95 126 M65 124 L88 136 M105 104 L65 126" stroke="#b46928" stroke-width="3.5" stroke-linecap="round"/>
-                    <!-- Krim Pink Atas -->
-                    <path d="M35 88 C30 68 48 58 52 50 C52 34 72 24 80 14 C88 26 112 34 110 52 C122 60 130 74 125 88 Z" fill="#f472b6" stroke="#1e1b2e" stroke-width="5" stroke-linejoin="round"/>
-                    <!-- Meses Warna-warni -->
-                    <rect x="65" y="36" width="8" height="4" rx="2" fill="#fde047" transform="rotate(20 65 36)"/>
-                    <rect x="92" y="42" width="8" height="4" rx="2" fill="#38bdf8" transform="rotate(-25 92 42)"/>
-                    <rect x="52" y="60" width="8" height="4" rx="2" fill="#4ade80" transform="rotate(-15 52 60)"/>
-                    <!-- Mata Marah Lucu & Mulut -->
-                    <circle cx="66" cy="70" r="4.5" fill="#1e1b2e"/>
-                    <circle cx="94" cy="70" r="4.5" fill="#1e1b2e"/>
-                    <path d="M58 61 L72 65 M102 61 L88 65" stroke="#1e1b2e" stroke-width="4" stroke-linecap="round"/>
-                    <path d="M72 78 Q80 73 88 78" fill="none" stroke="#1e1b2e" stroke-width="4" stroke-linecap="round"/>
-                </svg>`;
-            } else if (game.bossType === 'octopus') {
-                spriteEl.innerHTML = `
-                <svg viewBox="0 0 160 160" class="w-full h-full drop-shadow-md">
-                    <path d="M35 105 C25 135 45 145 55 125 C65 148 80 148 80 125 C80 148 95 148 105 125 C115 145 135 135 125 105" fill="#a855f7" stroke="#1e1b2e" stroke-width="5" stroke-linejoin="round"/>
-                    <path d="M35 105 C25 50 50 22 80 22 C110 22 135 50 125 105 Z" fill="#c084fc" stroke="#1e1b2e" stroke-width="5"/>
-                    <circle cx="64" cy="74" r="5" fill="#1e1b2e"/>
-                    <circle cx="96" cy="74" r="5" fill="#1e1b2e"/>
-                    <path d="M56 64 L70 69 M104 64 L90 69" stroke="#1e1b2e" stroke-width="4" stroke-linecap="round"/>
-                    <circle cx="80" cy="88" r="7" fill="#1e1b2e"/>
-                </svg>`;
-            } else {
-                spriteEl.innerHTML = `
-                <svg viewBox="0 0 160 160" class="w-full h-full drop-shadow-md">
-                    <path d="M62 132 L62 152 L50 152 M98 132 L98 152 L110 152" stroke="#1e1b2e" stroke-width="5" stroke-linecap="round"/>
-                    <rect x="34" y="34" width="92" height="100" rx="42" fill="#fb923c" stroke="#1e1b2e" stroke-width="5"/>
-                    <polygon points="62,34 72,14 82,34" fill="#fde047" stroke="#1e1b2e" stroke-width="4"/>
-                    <polygon points="82,34 92,14 102,34" fill="#fde047" stroke="#1e1b2e" stroke-width="4"/>
-                    <circle cx="64" cy="78" r="5" fill="#1e1b2e"/>
-                    <circle cx="96" cy="78" r="5" fill="#1e1b2e"/>
-                    <path d="M56 68 L70 72 M104 68 L90 72" stroke="#1e1b2e" stroke-width="4" stroke-linecap="round"/>
-                    <path d="M68 96 L74 90 L80 96 L86 90 L92 96" fill="none" stroke="#1e1b2e" stroke-width="4" stroke-linecap="round"/>
-                </svg>`;
-            }
+            const theme = BOSS_THEMES[(game.bossCount - 1) % BOSS_THEMES.length];
+
+            spriteEl.innerHTML = `
+                <svg viewBox="0 0 180 180" class="w-full h-full">
+                    <!-- Kaki Bos -->
+                    <path d="M68 148 L68 168 L56 168 M112 148 L112 168 L124 168" stroke="#1e1b2e" stroke-width="6" stroke-linecap="round"/>
+                    <!-- Cone / Badan Bawah Bos -->
+                    <polygon points="52,96 128,96 90,162" fill="#f59e0b" stroke="#1e1b2e" stroke-width="5" stroke-linejoin="round"/>
+                    <path d="M64 114 L116 114 M74 134 L106 134" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+                    <!-- Kepala / Scoop Bos -->
+                    <ellipse cx="90" cy="84" rx="52" ry="34" fill="${theme.color}" stroke="#1e1b2e" stroke-width="5"/>
+                    <ellipse cx="90" cy="54" rx="36" ry="24" fill="${theme.color}" stroke="#1e1b2e" stroke-width="5"/>
+                    <!-- Mahkota Mini Bos -->
+                    <polygon points="72,32 80,16 90,28 100,16 108,32" fill="${theme.accent}" stroke="#1e1b2e" stroke-width="4" stroke-linejoin="round"/>
+                    <!-- Alis Marah & Mata Bos Menghadap ke Kiri -->
+                    <path d="M62 72 L78 78 M112 72 L96 78" stroke="#1e1b2e" stroke-width="4.5" stroke-linecap="round"/>
+                    <circle cx="71" cy="83" r="4.5" fill="#1e1b2e"/>
+                    <circle cx="103" cy="83" r="4.5" fill="#1e1b2e"/>
+                    <!-- Mulut Bos -->
+                    <path d="M78 96 Q87 90 96 96" fill="none" stroke="#1e1b2e" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+            `;
         }
 
         function renderHeroes() {
             const grid = document.getElementById('heroes-grid');
             grid.innerHTML = '';
 
-            game.heroes.forEach((hero) => {
-                const isSelected = game.selectedHeroId === hero.id;
-                const isDisabled = hero.disabled;
+            const isAttackPhase = game.phase === 'ATTACK';
 
-                const wrapper = document.createElement('button');
+            // Posisi Relatif dari Bawah Layar (vh):
+            // 0 (Cat): bottom-[35vh] | 1 (Sheep Witch): bottom-[25vh] | 2 (Bull): bottom-[30vh]
+            const rpgFormations = [
+                'left-[4%] sm:left-[6%] bottom-[35vh] z-10',
+                'left-[4%] sm:left-[6%] bottom-[25vh] z-30',
+                'left-[38%] sm:left-[42%] bottom-[30vh] z-20'
+            ];
+
+            game.heroes.forEach((hero, idx) => {
+                const isActiveAttacker = isAttackPhase && (idx === game.activeHeroIdx);
+                const isUsedInCombo = isAttackPhase && hero.used;
+                const posClass = rpgFormations[idx] || '';
+
+                const wrapper = document.createElement('div');
                 wrapper.id = `hero-unit-${hero.id}`;
-                wrapper.disabled = isDisabled;
-                wrapper.onclick = () => selectHero(hero.id);
-                wrapper.className = `relative flex flex-col items-center justify-end p-1 rounded-2xl transition-all focus:outline-none ${
-                    isDisabled ? 'opacity-45 grayscale cursor-not-allowed scale-90' :
-                    isSelected ? 'scale-110 -translate-y-2 cursor-pointer' :
-                    'hover:scale-105 cursor-pointer animate-idle'
+                wrapper.className = `absolute ${posClass} flex flex-col items-center justify-end transition-all duration-300 ${
+                    isActiveAttacker ? 'brightness-105' : (isUsedInCombo ? 'opacity-70' : 'opacity-95')
                 }`;
 
-                // Lingkaran Dashed Seleksi di Bawah Hero jika Dipilih (Seperti Gambar Referensi)
-                const ringHtml = isSelected
-                    ? `<div class="hero-ring absolute -bottom-2 w-20 h-10 sm:w-24 sm:h-12 rounded-full pointer-events-none"></div>`
-                    : '';
-
-                // Badge Angka Hero di Atas Kepala (Hilang jika sudah selesai Role-nya!)
-                const numberBadgeHtml = isDisabled
-                    ? `<div class="cartoon-box bg-zinc-700 text-zinc-300 font-mono-rpg text-[10px] sm:text-xs font-extrabold px-2.5 py-0.5 rounded-full mb-1">SELESAI</div>`
-                    : `<div class="cartoon-box ${isSelected ? 'bg-amber-300 scale-110' : 'bg-white'} text-zinc-950 font-game text-lg sm:text-2xl px-3 py-0.5 rounded-full mb-1 transition-transform">
-                         ${hero.value}
+                const numberBadgeHtml = isAttackPhase
+                    ? (isActiveAttacker
+                        ? `<div class="cartoon-box bg-amber-300 scale-110 text-zinc-950 font-game text-base sm:text-xl px-3 py-0.5 rounded-full mb-1 z-20">
+                             ⚔️ ${hero.value}
+                           </div>`
+                        : (isUsedInCombo
+                            ? `<div class="cartoon-box bg-emerald-200 text-emerald-900 font-game text-xs sm:text-sm px-2.5 py-0.5 rounded-full mb-1 z-20">
+                                 ✓ SELESAI
+                               </div>`
+                            : `<div class="cartoon-box bg-white/90 text-zinc-700 font-game text-xs sm:text-sm px-2.5 py-0.5 rounded-full mb-1 z-20">
+                                 ${hero.value}
+                               </div>`))
+                    : `<div class="cartoon-box bg-sky-300 text-sky-950 font-game text-xs sm:text-sm px-2.5 py-0.5 rounded-full mb-1 z-20">
+                         🛡️ SIAGA
                        </div>`;
 
-                // SVG Hero Kartun Menggemaskan + Pedang
-                const heroSvg = `
-                <svg viewBox="0 0 130 130" class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 drop-shadow">
-                    <!-- Pedang Hero di Sisi Kiri -->
-                    <g transform="translate(14, 34) rotate(-22)">
-                        <rect x="8" y="42" width="6" height="16" rx="2" fill="#78350f" stroke="#1e1b2e" stroke-width="3"/>
-                        <rect x="2" y="38" width="18" height="6" rx="2" fill="#fbbf24" stroke="#1e1b2e" stroke-width="3"/>
-                        <polygon points="5,38 11,4 17,38" fill="#e2e8f0" stroke="#1e1b2e" stroke-width="3" stroke-linejoin="round"/>
-                    </g>
-                    <!-- Kaki -->
-                    <path d="M55 102 L55 118 L47 118 M79 102 L79 118 L87 118" stroke="#1e1b2e" stroke-width="4.5" stroke-linecap="round"/>
-                    <!-- Badan Hero Kartun -->
-                    <circle cx="67" cy="72" r="34" fill="${hero.bg}" stroke="#1e1b2e" stroke-width="4.5"/>
-                    <!-- Daun / Topping Atas -->
-                    <ellipse cx="67" cy="36" rx="12" ry="7" fill="${hero.leaf}" stroke="#1e1b2e" stroke-width="4"/>
-                    <!-- Mata & Mulut Imut -->
-                    <circle cx="57" cy="70" r="3.8" fill="#1e1b2e"/>
-                    <circle cx="77" cy="70" r="3.8" fill="#1e1b2e"/>
-                    <path d="M62 77 Q67 82 72 77" fill="none" stroke="#1e1b2e" stroke-width="3.5" stroke-linecap="round"/>
-                </svg>`;
+                // Ukuran tinggi seluruh karakter seragam sama besar, tanpa border dashed maupun shadow di bawahnya
+                const visualSlotHtml = hero.spriteUrl
+                    ? `<canvas id="hero-canvas-${hero.id}" width="${hero.id === 2 ? 320 : 240}" height="${hero.id === 2 ? 320 : 240}" class="w-36 h-36 sm:w-40 sm:h-40 md:w-44 md:h-44 overflow-visible pointer-events-none"></canvas>`
+                    : `<div class="w-36 h-36 sm:w-40 sm:h-40 md:w-44 md:h-44 rounded-2xl border-[3.5px] border-dashed ${hero.boxBorder} ${hero.boxBg} select-none"></div>`;
 
                 wrapper.innerHTML = `
                     ${numberBadgeHtml}
-                    <div class="relative flex items-center justify-center">
-                        ${ringHtml}
-                        ${heroSvg}
+                    <div class="relative flex flex-col items-center justify-center">
+                        <div id="hero-mover-${hero.id}" class="relative flex items-center justify-center overflow-visible z-10">
+                            ${visualSlotHtml}
+                        </div>
                     </div>
-                    <span class="font-game text-[11px] sm:text-xs text-white text-stroke-dark mt-0.5">${hero.name}</span>
                 `;
 
                 grid.appendChild(wrapper);
@@ -757,24 +1402,64 @@
         function renderCards() {
             const handEl = document.getElementById('cards-hand');
             handEl.innerHTML = '';
+            const isAttack = game.phase === 'ATTACK';
 
             const cardColors = [
-                { bg: 'bg-[#fef08a]', header: 'bg-amber-400', icon: '⚡' },
-                { bg: 'bg-[#bae6fd]', header: 'bg-sky-400', icon: '💧' },
-                { bg: 'bg-[#bbf7d0]', header: 'bg-emerald-400', icon: '🍀' },
-                { bg: 'bg-[#fbcfe8]', header: 'bg-pink-400', icon: '🌸' },
-                { bg: 'bg-[#ddd6fe]', header: 'bg-purple-400', icon: '🔮' }
+                { bg: 'bg-[#fef08a]', header: 'bg-amber-400', icon: isAttack ? '⚔️' : '🛡️' },
+                { bg: 'bg-[#bae6fd]', header: 'bg-sky-400', icon: isAttack ? '⚡' : '🛡️' },
+                { bg: 'bg-[#bbf7d0]', header: 'bg-emerald-400', icon: isAttack ? '🍀' : '🛡️' },
+                { bg: 'bg-[#fbcfe8]', header: 'bg-pink-400', icon: isAttack ? '🌸' : '🛡️' },
+                { bg: 'bg-[#ddd6fe]', header: 'bg-purple-400', icon: isAttack ? '🔮' : '🛡️' }
             ];
+
+            const fanAngles = [-11, -5.5, 0, 5.5, 11];
+            const fanOffsetsY = [14, 4, 0, 4, 14];
+            const centerOffsetsX = [130, 65, 0, -65, -130];
 
             game.cards.forEach((val, idx) => {
                 const theme = cardColors[idx % cardColors.length];
                 const isSelected = game.selectedCardIdx === idx;
+                const rot = fanAngles[idx] ?? 0;
+                const offsetY = fanOffsetsY[idx] ?? 0;
+                const centerOffset = centerOffsetsX[idx] ?? 0;
 
                 const cardBtn = document.createElement('button');
                 cardBtn.onclick = () => selectCard(idx);
-                cardBtn.className = `cartoon-card ${theme.bg} rounded-2xl p-1.5 sm:p-2.5 flex flex-col items-center justify-between aspect-[3/4] max-h-[145px] sm:max-h-[165px] cursor-pointer relative ${
-                    isSelected ? '-translate-y-4 ring-4 ring-white scale-105' : ''
+
+                const overlapClass = idx === 0 ? '' : '-ml-3 sm:-ml-4 md:-ml-5';
+                const entranceClass = game.animateCardsEntrance ? 'card-entrance' : '';
+
+                cardBtn.className = `cartoon-card ${theme.bg} ${overlapClass} ${entranceClass} w-[76px] sm:w-[98px] md:w-[112px] h-[112px] sm:h-[140px] md:h-[154px] rounded-2xl p-1.5 sm:p-2.5 flex flex-col items-center justify-between cursor-pointer relative shrink-0 ${
+                    isSelected ? 'ring-4 ring-white' : ''
                 }`;
+
+                cardBtn.style.setProperty('--fan-rot', `${rot}deg`);
+                cardBtn.style.setProperty('--fan-y', `${offsetY}px`);
+                cardBtn.style.setProperty('--center-offset', `${centerOffset}px`);
+                cardBtn.style.zIndex = isSelected ? '35' : `${10 + idx}`;
+
+                if (game.animateCardsEntrance) {
+                    cardBtn.style.animationDelay = `${idx * 45}ms`;
+                }
+
+                const applyRestTransform = () => {
+                    if (isSelected) {
+                        cardBtn.style.transform = `translateY(-24px) rotate(0deg) scale(1.1)`;
+                        cardBtn.style.zIndex = '35';
+                    } else {
+                        cardBtn.style.transform = `translateY(${offsetY}px) rotate(${rot}deg) scale(1)`;
+                        cardBtn.style.zIndex = `${10 + idx}`;
+                    }
+                };
+                applyRestTransform();
+
+                cardBtn.addEventListener('mouseenter', () => {
+                    cardBtn.style.transform = `translateY(-22px) rotate(0deg) scale(1.08)`;
+                    cardBtn.style.zIndex = '40';
+                });
+                cardBtn.addEventListener('mouseleave', () => {
+                    applyRestTransform();
+                });
 
                 cardBtn.innerHTML = `
                     <div class="w-full flex items-center justify-between">
@@ -792,7 +1477,7 @@
 
                     <div class="w-full bg-white/85 border-2 border-zinc-900 rounded-lg py-0.5 text-center">
                         <span class="font-mono-rpg text-[9px] sm:text-[11px] font-extrabold text-zinc-900">
-                            KARTU
+                            ${isAttack ? 'SERANG' : 'TANGKIS'}
                         </span>
                     </div>
                 `;
@@ -804,26 +1489,10 @@
         function updateEquationPreview() {
             const slotHero = document.getElementById('slot-hero');
             const slotCard = document.getElementById('slot-card');
-            const hintEl = document.getElementById('guide-hint');
-
-            const selectedHero = game.heroes.find(h => h.id === game.selectedHeroId);
             const selectedCard = game.selectedCardIdx !== null ? game.cards[game.selectedCardIdx] : null;
 
-            slotHero.textContent = selectedHero ? selectedHero.value : '?';
+            slotHero.textContent = game.baseNumber;
             slotCard.textContent = selectedCard !== null ? selectedCard : '?';
-
-            if (!selectedHero && selectedCard === null) {
-                hintEl.textContent = '1. PILIH HERO & KARTU!';
-                hintEl.className = 'font-mono-rpg text-[10px] sm:text-xs font-extrabold text-emerald-700 text-center';
-            } else if (selectedHero && selectedCard === null) {
-                const need = game.roleTargets[game.roleIndex] - selectedHero.value;
-                hintEl.textContent = `CARI KARTU +${need} UNTUK JADI ${game.roleTargets[game.roleIndex]}!`;
-                hintEl.className = 'font-mono-rpg text-[10px] sm:text-xs font-extrabold text-sky-700 text-center';
-            } else if (!selectedHero && selectedCard !== null) {
-                const need = game.roleTargets[game.roleIndex] - selectedCard;
-                hintEl.textContent = `PILIH HERO ANGKA ${need}!`;
-                hintEl.className = 'font-mono-rpg text-[10px] sm:text-xs font-extrabold text-amber-700 text-center';
-            }
         }
 
         function renderAll() {
@@ -835,8 +1504,10 @@
             updateEquationPreview();
         }
 
-        // Mulai Permainan Pertama
+        // Mulai Permainan & Loop Animasi Sprite Cat Ninja
         window.onload = () => {
+            loadAllHeroSprites();
+            startCatSpriteLoop();
             initBossRound();
         };
     </script>
