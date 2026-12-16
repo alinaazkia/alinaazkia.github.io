@@ -61,6 +61,26 @@
             box-shadow: 0 5px 0 #1e1b2e;
         }
 
+        /* Gaya HUD RPG Trapesium / Skewed Tanpa Sudut Membulat (No Rounded) */
+        .rpg-trapezoid-hud {
+            border-radius: 0px !important;
+            border: 3px solid #18181b;
+            clip-path: polygon(0 0, 100% 0, 93% 100%, 0% 100%);
+            box-shadow: 0 6px 0 #18181b;
+        }
+
+        .rpg-unit-hp-bar {
+            border-radius: 0px !important;
+            transform: skewX(-18deg);
+            border: 2.5px solid #18181b;
+            background-color: #18181b;
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+        }
+
+        .rpg-unit-hp-bar > .unskew-content {
+            transform: skewX(18deg);
+        }
+
         .cartoon-card {
             border: 3.5px solid #1e1b2e;
             box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
@@ -241,78 +261,62 @@
 <body class="bg-meadow h-screen w-screen flex flex-col justify-between relative overflow-hidden text-zinc-900">
 
     <!-- ===================================================================== -->
-    <!-- LATAR BELAKANG DUA ZONA: 60VH BG-MAIN (ATAS) & 40VH FLOOR SKEW (BAWAH) -->
+    <!-- LATAR BELAKANG: 60VH ATAS HUTAN (BG-MAIN) & 40VH BAWAH LANTAI SKEW    -->
     <!-- ===================================================================== -->
-    <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden flex flex-col">
-        <div class="w-full h-[60vh] bg-cover bg-center bg-no-repeat" style="background-image: url('https://kitoro-edu.github.io/rpg-number-bound/bg-main.png'); image-rendering: pixelated;"></div>
-        <div class="relative w-full h-[40vh] floor-perspective-wrap border-t-[4px] border-zinc-900 bg-green-600">
+    <div class="pointer-events-none fixed inset-0 z-0 flex flex-col">
+        <!-- 60vh Bagian Atas: Gambar Hutan -->
+        <div class="w-full h-[60vh] bg-[#1e1b2e] bg-cover bg-center bg-no-repeat" style="background-image: url('https://kitoro-edu.github.io/rpg-number-bound/bg-main.png'); image-rendering: pixelated;"></div>
+        <!-- 40vh Bagian Bawah: Lantai Rumput Perspektif 3D Deck Skew -->
+        <div class="floor-perspective-wrap relative w-full h-[40vh] bg-[#16a34a]">
             <div class="floor-deck-skew"></div>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- BAR ATAS: HP TIM HERO (KIRI) | EQUATION TENGAH | BOSS HP (KANAN)      -->
+    <!-- BAR ATAS: ROLE PLAY KIRI | ROLE TURN TENGAH (TEXT ONLY) | BOS KANAN   -->
     <!-- ===================================================================== -->
-    <header class="relative z-30 w-full max-w-6xl mx-auto px-3 pt-2.5 sm:px-6 sm:pt-3.5">
-        <div class="flex flex-row items-center justify-between gap-2 sm:gap-3">
+    <header class="relative z-30 w-full px-3 pt-2.5 sm:px-5 sm:pt-3.5">
+        <div class="flex flex-row items-start justify-between gap-2 sm:gap-4">
 
-            <!-- KIRI ATAS: HEALTH BAR TIM HERO -->
-            <div class="cartoon-box bg-[#fffbeb] px-2.5 sm:px-3.5 py-2 rounded-2xl w-[28%] max-w-[260px] flex items-center gap-2">
-                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-sky-200 border-[3px] border-zinc-900 flex items-center justify-center text-lg sm:text-xl shrink-0">
-                    🛡️
-                </div>
-                <div class="flex-1 min-w-0">
-                    <div class="flex items-center justify-between mb-1">
-                        <span class="font-game text-[11px] sm:text-sm text-sky-700 truncate">HP TIM HERO</span>
-                        <span id="hero-hp-text" class="font-mono-rpg text-[10px] sm:text-xs font-extrabold text-zinc-900">30 / 30</span>
-                    </div>
-                    <div class="w-full h-3 sm:h-3.5 bg-zinc-200 rounded-full border-2 border-zinc-900 overflow-hidden">
-                        <div id="hero-hp-bar" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-300" style="width: 100%;"></div>
+            <!-- KIRI ATAS: ROLE PLAY / NUMBER BOND (TRAPESIUM BESAR, NO ROUNDED) -->
+            <div class="flex flex-col items-start shrink-0">
+                <div id="equation-box" class="rpg-trapezoid-hud bg-amber-300 pl-3.5 pr-8 py-2.5 sm:pl-5 sm:pr-11 sm:py-3.5 flex flex-col items-start justify-center min-w-[195px] sm:min-w-[270px] transform transition-transform">
+                    <span id="equation-title" class="font-mono-rpg text-[10px] sm:text-xs font-extrabold text-zinc-900 uppercase tracking-wider mb-1">
+                        ⚔️ NUMBER BOND
+                    </span>
+                    <div class="flex items-center justify-start gap-2 sm:gap-3">
+                        <div id="slot-hero" class="bg-white border-[3px] border-zinc-900 px-3 sm:px-4 py-1 font-game text-2xl sm:text-4xl text-zinc-900 min-w-[44px] sm:min-w-[54px] text-center">7</div>
+                        <span class="font-game text-2xl sm:text-4xl text-zinc-900">+</span>
+                        <div id="slot-card" class="bg-white border-[3px] border-zinc-900 px-3 sm:px-4 py-1 font-game text-2xl sm:text-4xl text-amber-600 min-w-[44px] sm:min-w-[54px] text-center">?</div>
+                        <span class="font-game text-2xl sm:text-4xl text-zinc-900">=</span>
+                        <div id="target-number" class="bg-rose-600 border-[3px] border-zinc-900 text-white px-3.5 sm:px-4 py-1 font-game text-2xl sm:text-4xl min-w-[48px] sm:min-w-[58px] text-center">12</div>
                     </div>
                 </div>
             </div>
 
-            <!-- TENGAH ATAS: ROLE PLAY / NUMBER BOND EQUATION -->
-            <div class="flex-1 max-w-md flex flex-col items-center gap-1">
-                <div id="equation-box" class="cartoon-box bg-amber-300 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-2xl flex flex-col items-center justify-center w-full transform transition-transform">
-                    <div class="w-full flex items-center justify-between mb-1 px-1">
-                        <span id="equation-title" class="font-mono-rpg text-[10px] sm:text-xs font-extrabold text-zinc-900 uppercase">⚔️ ROLE 1/3</span>
-                        <span id="phase-badge" class="text-[10px] sm:text-xs font-extrabold bg-amber-400 border-2 border-zinc-900 px-2 py-0.5 rounded-full">⚔️ ATTACK (1/3)</span>
-                    </div>
-                    <div class="flex items-center justify-center gap-1.5 sm:gap-3">
-                        <div id="slot-hero" class="cartoon-box bg-white px-2.5 sm:px-3 py-0.5 rounded-xl font-game text-lg sm:text-2xl text-zinc-900 min-w-[38px] sm:min-w-[44px] text-center">7</div>
-                        <span class="font-game text-lg sm:text-2xl text-zinc-900">+</span>
-                        <div id="slot-card" class="cartoon-box bg-white px-2.5 sm:px-3 py-0.5 rounded-xl font-game text-lg sm:text-2xl text-amber-600 min-w-[38px] sm:min-w-[44px] text-center">?</div>
-                        <span class="font-game text-lg sm:text-2xl text-zinc-900">=</span>
-                        <div id="target-number" class="cartoon-box bg-rose-500 text-white px-3 sm:px-3.5 py-0.5 rounded-xl font-game text-xl sm:text-3xl min-w-[44px] sm:min-w-[50px] text-center">12</div>
-                    </div>
+            <!-- TENGAH ATAS: ROLE TURN (TEXT ONLY TANPA KOTAK) -->
+            <div class="flex-1 flex flex-col items-center justify-start pt-1 sm:pt-2 text-center pointer-events-none">
+                <div id="role-turn-text" class="font-game text-lg sm:text-3xl md:text-4xl text-amber-300 text-stroke-dark uppercase tracking-wide leading-tight">
+                    ⚔️ ROLE 1/3 • KUCING TURN
                 </div>
-                <div id="role-dots" class="flex items-center justify-center gap-1.5"></div>
+                <div id="role-sub-text" class="font-mono-rpg text-[10px] sm:text-xs font-extrabold text-white text-stroke-dark mt-0.5">
+                    FASE ATTACK (1/3)
+                </div>
             </div>
 
-            <!-- KANAN ATAS: HEALTH BAR BOSS + TOMBOL SUARA -->
-            <div class="flex items-center justify-end gap-1.5 sm:gap-2 w-[30%] max-w-[310px]">
-                <div class="cartoon-box bg-[#fffbeb] px-2.5 sm:px-3.5 py-2 rounded-2xl flex-1 min-w-0 flex items-center gap-2">
-                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-rose-200 border-[3px] border-zinc-900 flex items-center justify-center text-lg sm:text-xl shrink-0">
-                        👑
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <div class="flex items-center justify-between mb-1">
-                            <span id="boss-name-label" class="font-game text-[11px] sm:text-sm text-rose-600 truncate">🍦 KING CONE</span>
-                            <span id="boss-hp-text" class="font-mono-rpg text-[10px] sm:text-xs font-extrabold text-zinc-900">45 / 45</span>
-                        </div>
-                        <div class="w-full h-3 sm:h-3.5 bg-zinc-200 rounded-full border-2 border-zinc-900 overflow-hidden">
-                            <div id="boss-hp-bar" class="h-full bg-gradient-to-r from-rose-500 to-orange-400 transition-all duration-300" style="width: 100%;"></div>
-                        </div>
+            <!-- KANAN ATAS: JUMLAH BOS DIKALAHKAN + TOMBOL SUARA -->
+            <div class="flex items-center justify-end gap-2 shrink-0">
+                <div class="cartoon-box bg-[#fffbeb] px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl flex items-center gap-2">
+                    <span class="text-lg sm:text-2xl">👑</span>
+                    <div class="flex flex-col items-end">
+                        <span class="font-mono-rpg text-[9px] sm:text-[10px] font-extrabold text-zinc-500 uppercase leading-none">BOS KALAH</span>
+                        <span id="boss-defeated-count" class="font-game text-lg sm:text-2xl text-rose-600 leading-tight">0</span>
                     </div>
                 </div>
 
-                <div class="flex flex-col items-center gap-1 shrink-0">
-                    <button id="sound-btn" class="cartoon-box bg-amber-300 hover:bg-amber-200 active:translate-y-0.5 w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-base sm:text-lg cursor-pointer" title="Suara Efek">
-                        🔊
-                    </button>
-                    <span id="stage-label" class="font-mono-rpg text-[9px] sm:text-[10px] font-extrabold bg-zinc-900 text-amber-300 px-1.5 sm:px-2 py-0.5 rounded-full">BOS #1</span>
-                </div>
+                <button id="sound-btn" class="cartoon-box bg-amber-300 hover:bg-amber-200 active:translate-y-0.5 w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-base sm:text-lg cursor-pointer" title="Suara Efek">
+                    🔊
+                </button>
             </div>
 
         </div>
@@ -337,10 +341,21 @@
             <div id="hero-popup-anchor" class="pointer-events-none absolute bottom-[44vh] left-1/2 -translate-x-1/2 z-40"></div>
         </div>
 
-        <!-- AREA BOS DI KANAN (SEJAJAR DI AREA FLOOR, UKURAN 2X LEBIH BESAR) -->
+        <!-- AREA BOS DI KANAN (NAMA & HP BAR TRAPESIUM DI ATAS BOS) -->
         <div class="relative flex flex-col items-center justify-end w-2/5 sm:w-5/12 h-full pb-[26vh]">
-            <div id="boss-head-badge" class="cartoon-box bg-rose-500 text-white font-game text-base sm:text-xl px-4 py-1 rounded-full mb-3 z-20">
-                <span id="boss-head-hp">45 HP</span>
+            <!-- NAMA & HP BAR BOSS DI ATAS KEPALA BOSS -->
+            <div class="flex flex-col items-center mb-2 z-20">
+                <span id="boss-name-label" class="font-game text-sm sm:text-lg text-white text-stroke-dark uppercase tracking-wide mb-0.5">
+                    🍦 KING CONE
+                </span>
+                <div class="rpg-unit-hp-bar flex items-center px-2 py-1 min-w-[155px] sm:min-w-[205px]">
+                    <span id="boss-hp-text" class="unskew-content font-mono-rpg text-[10px] sm:text-xs font-extrabold text-amber-300 pr-2 whitespace-nowrap">
+                        HP 45/45
+                    </span>
+                    <div class="flex-1 h-2.5 sm:h-3 bg-zinc-700 overflow-hidden">
+                        <div id="boss-hp-bar" class="h-full bg-rose-500 transition-all duration-300" style="width: 100%;"></div>
+                    </div>
+                </div>
             </div>
 
             <div id="boss-container" class="relative animate-idle cursor-pointer pointer-events-auto" title="Kalahkan Bos dengan Number Bond!">
@@ -366,15 +381,6 @@
     <!-- DEK 5 KARTU ANGKA RANDOM DI BAGIAN BAWAH                              -->
     <!-- ===================================================================== -->
     <footer class="fixed inset-x-0 bottom-0 z-30 w-full max-w-5xl mx-auto pb-3 pt-1 px-3 sm:px-6 flex flex-col items-center pointer-events-none">
-        <div class="flex items-center justify-between w-full mb-2 px-1 gap-2">
-            <span id="turn-instruction" class="cartoon-box bg-pink-500 text-white font-game text-xs sm:text-sm px-3 py-0.5 rounded-full truncate">
-                ⚔️ PILIH KARTU UNTUK MENYERANG!
-            </span>
-            <span id="combo-streak-label" class="cartoon-box bg-sky-400 text-zinc-950 font-mono-rpg text-xs font-extrabold px-3 py-0.5 rounded-full shrink-0">
-                BOS KALAH: 0
-            </span>
-        </div>
-
         <div id="cards-hand" class="flex items-end justify-center w-full max-w-3xl h-[135px] sm:h-[160px] pt-3 pb-1 pointer-events-auto"></div>
     </footer>
 
@@ -413,7 +419,9 @@
         const HERO_PROFILES = [
             {
                 id: 0,
-                name: 'KUCING',
+                name: 'CAT NINJA',
+                lv: 26,
+                maxHp: 30,
                 moveType: 'JUMP',
                 moveLabel: '🐱 LOMPAT',
                 spriteUrl: 'https://kitoro-edu.github.io/rpg-number-bound/Cat.png',
@@ -427,6 +435,8 @@
             {
                 id: 1,
                 name: 'SHEEP WITCH',
+                lv: 26,
+                maxHp: 30,
                 moveType: 'UNDERGROUND_TELEPORT',
                 moveLabel: '🔮 TELEPORT BAWAH TANAH',
                 spriteUrl: 'https://kitoro-edu.github.io/rpg-number-bound/Sheep.png',
@@ -439,7 +449,9 @@
             },
             {
                 id: 2,
-                name: 'BULL',
+                name: 'BULL WARRIOR',
+                lv: 28,
+                maxHp: 40,
                 moveType: 'DASH',
                 moveLabel: '🐂 GIANT HAMMER SMASH',
                 spriteUrl: 'https://kitoro-edu.github.io/rpg-number-bound/Bull.png',
@@ -846,9 +858,77 @@ return;
         }
 
         let synth = null;
+        let bgmMelodySynth = null;
+        let bgmBassSynth = null;
+        let bgmLoop = null;
+        let bgmStarted = false;
+
+        // Musik Latar Retro RPG Chiptune (Loop Melodi & Bassline 8-Bit/16-Bit)
+        function initRetroRpgMusic() {
+            if (bgmStarted || !game.soundEnabled) return;
+            try {
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+
+                bgmMelodySynth = new Tone.Synth({
+                    oscillator: { type: 'square' },
+                    envelope: { attack: 0.015, decay: 0.14, sustain: 0.25, release: 0.12 },
+                    volume: -18
+                }).toDestination();
+
+                bgmBassSynth = new Tone.Synth({
+                    oscillator: { type: 'triangle' },
+                    envelope: { attack: 0.02, decay: 0.2, sustain: 0.4, release: 0.15 },
+                    volume: -15
+                }).toDestination();
+
+                // Pola melodi petualangan RPG ceria (16 langkah / 1 bar loop)
+                const melodyNotes = [
+                    'C5', 'E5', 'G5', 'E5',
+                    'A5', 'G5', 'E5', 'C5',
+                    'D5', 'F5', 'A5', 'F5',
+                    'G5', 'E5', 'D5', 'B4'
+                ];
+
+                const bassNotes = [
+                    'C3', null, 'G3', null,
+                    'A2', null, 'E3', null,
+                    'F2', null, 'C3', null,
+                    'G2', null, 'D3', null
+                ];
+
+                let step = 0;
+                Tone.Transport.bpm.value = 128;
+
+                bgmLoop = new Tone.Loop((time) => {
+                    if (!game.soundEnabled) return;
+                    const mel = melodyNotes[step % melodyNotes.length];
+                    const bass = bassNotes[step % bassNotes.length];
+
+                    if (mel && bgmMelodySynth) {
+                        bgmMelodySynth.triggerAttackRelease(mel, '8n', time);
+                    }
+                    if (bass && bgmBassSynth) {
+                        bgmBassSynth.triggerAttackRelease(bass, '4n', time);
+                    }
+                    step += 1;
+                }, '8n');
+
+                bgmLoop.start(0);
+                Tone.Transport.start();
+                bgmStarted = true;
+            } catch (e) {
+                console.warn('BGM Retro RPG belum dapat dimulai:', e);
+            }
+        }
+
         function playSfx(type) {
             if (!game.soundEnabled) return;
             try {
+                if (!bgmStarted) {
+                    initRetroRpgMusic();
+                }
                 if (!synth) {
                     synth = new Tone.PolySynth(Tone.Synth, {
                         oscillator: { type: 'triangle' },
@@ -879,7 +959,25 @@ return;
         document.getElementById('sound-btn').addEventListener('click', () => {
             game.soundEnabled = !game.soundEnabled;
             document.getElementById('sound-btn').textContent = game.soundEnabled ? '🔊' : '🔇';
+            if (game.soundEnabled) {
+                if (!bgmStarted) {
+                    initRetroRpgMusic();
+                } else if (Tone.Transport.state !== 'running') {
+                    Tone.Transport.start();
+                }
+            } else {
+                if (Tone.Transport.state === 'running') {
+                    Tone.Transport.pause();
+                }
+            }
         });
+
+        // Mulai musik latar pada interaksi pertama pengguna di layar
+        document.addEventListener('pointerdown', () => {
+            if (game.soundEnabled && !bgmStarted) {
+                initRetroRpgMusic();
+            }
+        }, { once: true });
 
         // =====================================================================
         // GENERATOR SOAL NUMBER BOND & 5 KARTU (PENJUMLAHAN HINGGA 20)
@@ -947,6 +1045,7 @@ return;
 
             game.heroes = HERO_PROFILES.map((profile) => ({
                 ...profile,
+                hp: profile.maxHp,
                 value: randInt(2, 9),
                 used: false
             }));
@@ -1089,6 +1188,9 @@ return;
                     }
                 });
                 game.heroHp = Math.max(0, game.heroHp - bossDamage);
+                game.heroes.forEach((h) => {
+                    h.hp = Math.max(0, h.hp - Math.ceil(bossDamage / 3));
+                });
                 showPopupAt('hero-popup-anchor', `Boss Balas! -${bossDamage} HP`, 'text-rose-400');
                 updateTopHealthBars();
             }, 260);
@@ -1170,6 +1272,9 @@ return;
                     }
                 });
                 game.heroHp = Math.max(0, game.heroHp - bossDamage);
+                game.heroes.forEach((h) => {
+                    h.hp = Math.max(0, h.hp - Math.ceil(bossDamage / 3));
+                });
                 showPopupAt('hero-popup-anchor', `Aduh! -${bossDamage} HP`, 'text-rose-400');
                 updateTopHealthBars();
             }, 260);
@@ -1220,7 +1325,7 @@ return;
 
         function showEndModal(isRetry, emoji, title, desc, btnText) {
             game.isGameOver = isRetry;
-            document.getElementById('combo-streak-label').textContent = `BOS KALAH: ${game.bossesDefeated}`;
+            document.getElementById('boss-defeated-count').textContent = `${game.bossesDefeated}`;
             document.getElementById('modal-emoji').textContent = emoji;
             document.getElementById('modal-title').textContent = title;
             document.getElementById('victory-desc').textContent = desc;
@@ -1242,54 +1347,50 @@ return;
         }
 
         // =====================================================================
-        // RENDER UI: TOP HEALTH BARS, FASE ATTACK/DEFENSE, BOSS, 3 HEROES, 5 CARDS
+        // RENDER UI: TOP HUD (KIRI TRAPESIUM, TENGAH TEXT ONLY, KANAN BOS) & HP BAR
         // =====================================================================
         function updateTopHealthBars() {
             const isAttack = game.phase === 'ATTACK';
+            const activeHero = game.heroes[game.activeHeroIdx] || HERO_PROFILES[0];
 
-            document.getElementById('hero-hp-text').textContent = `${game.heroHp} / ${game.heroMaxHp}`;
-            const heroPct = game.heroMaxHp > 0 ? (game.heroHp / game.heroMaxHp) * 100 : 0;
-            document.getElementById('hero-hp-bar').style.width = `${heroPct}%`;
-
+            // Update HP Bar di atas Boss
             document.getElementById('boss-name-label').textContent = game.bossName;
-            document.getElementById('boss-hp-text').textContent = `${game.bossHp} / ${game.bossMaxHp}`;
+            document.getElementById('boss-hp-text').textContent = `HP ${game.bossHp}/${game.bossMaxHp}`;
             const bossPct = game.bossMaxHp > 0 ? (game.bossHp / game.bossMaxHp) * 100 : 0;
             document.getElementById('boss-hp-bar').style.width = `${bossPct}%`;
 
-            const bossBadge = document.getElementById('boss-head-badge');
-            const bossHeadText = document.getElementById('boss-head-hp');
-            if (isAttack) {
-                bossBadge.className = 'cartoon-box bg-rose-500 text-white font-game text-base sm:text-xl px-4 py-1 rounded-full mb-3 z-20';
-                bossHeadText.textContent = `${game.bossHp} HP`;
-            } else {
-                bossBadge.className = 'cartoon-box bg-purple-600 text-amber-200 font-game text-base sm:text-xl px-4 py-1 rounded-full mb-3 z-20 animate-bounce';
-                bossHeadText.textContent = `💥 BOSS TURN: ${game.baseNumber}`;
-            }
+            // Update HP Bar masing-masing di atas tiap Hero
+            game.heroes.forEach((h) => {
+                const hpFillEl = document.getElementById(`hero-hp-fill-${h.id}`);
+                if (hpFillEl) {
+                    const pct = h.maxHp > 0 ? (h.hp / h.maxHp) * 100 : 0;
+                    hpFillEl.style.width = `${pct}%`;
+                }
+            });
 
+            // Update Kiri Atas: Role Play Trapesium (No Rounded, Lebih Besar)
             const eqBox = document.getElementById('equation-box');
             const eqTitle = document.getElementById('equation-title');
-            const phaseBadge = document.getElementById('phase-badge');
-            const turnInst = document.getElementById('turn-instruction');
+            const roleTurnText = document.getElementById('role-turn-text');
+            const roleSubText = document.getElementById('role-sub-text');
 
             if (isAttack) {
-                eqBox.className = 'cartoon-box bg-amber-300 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-2xl flex flex-col items-center justify-center w-full transform transition-transform';
-                eqTitle.textContent = `⚔️ ROLE ${game.attackRoleStep}/3 • ${game.heroes[game.activeHeroIdx].name}`;
-                phaseBadge.textContent = `⚔️ ATTACK (${game.attackRoleStep}/3)`;
-                phaseBadge.className = 'text-xs font-extrabold bg-amber-400 border-2 border-zinc-900 px-2.5 py-0.5 rounded-full';
-                turnInst.textContent = `⚔️ ROLE ${game.attackRoleStep}/3: ${game.baseNumber} + ? = ${game.targetNumber}`;
-                turnInst.className = 'cartoon-box bg-amber-400 text-zinc-950 font-game text-xs sm:text-sm px-3 py-0.5 rounded-full truncate';
+                eqBox.className = 'rpg-trapezoid-hud bg-amber-300 pl-3.5 pr-8 py-2.5 sm:pl-5 sm:pr-11 sm:py-3.5 flex flex-col items-start justify-center min-w-[195px] sm:min-w-[270px] transform transition-transform';
+                eqTitle.textContent = `⚔️ ROLE PLAY • ${activeHero.name}`;
+                roleTurnText.textContent = `⚔️ ROLE ${game.attackRoleStep}/3 • ${activeHero.name}`;
+                roleTurnText.className = 'font-game text-lg sm:text-3xl md:text-4xl text-amber-300 text-stroke-dark uppercase tracking-wide leading-tight';
+                roleSubText.textContent = `GILIRAN MENYERANG (${game.attackRoleStep}/3)`;
             } else {
-                eqBox.className = 'cartoon-box bg-sky-300 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-2xl flex flex-col items-center justify-center w-full transform transition-transform';
+                eqBox.className = 'rpg-trapezoid-hud bg-sky-300 pl-3.5 pr-8 py-2.5 sm:pl-5 sm:pr-11 sm:py-3.5 flex flex-col items-start justify-center min-w-[195px] sm:min-w-[270px] transform transition-transform';
                 eqTitle.textContent = '🛡️ TANGKIS SERANGAN BOSS';
-                phaseBadge.textContent = '🛡️ FASE DEFENSE';
-                phaseBadge.className = 'text-xs font-extrabold bg-sky-400 border-2 border-zinc-900 px-2.5 py-0.5 rounded-full';
-                turnInst.textContent = `🛡️ TANGKIS BOSS: ${game.baseNumber} + ? = ${game.targetNumber}`;
-                turnInst.className = 'cartoon-box bg-sky-400 text-zinc-950 font-game text-xs sm:text-sm px-3 py-0.5 rounded-full truncate';
+                roleTurnText.textContent = `💥 BOSS TURN • ${game.bossName}`;
+                roleTurnText.className = 'font-game text-lg sm:text-3xl md:text-4xl text-rose-400 text-stroke-dark uppercase tracking-wide leading-tight';
+                roleSubText.textContent = 'FASE DEFENSE • PILIH KARTU PERISAI!';
             }
 
             document.getElementById('slot-hero').textContent = game.baseNumber;
             document.getElementById('target-number').textContent = game.targetNumber;
-            document.getElementById('stage-label').textContent = `BOS #${game.bossCount}`;
+            document.getElementById('boss-defeated-count').textContent = `${game.bossesDefeated}`;
         }
 
         function renderRoleDots() {
@@ -1347,11 +1448,11 @@ return;
             const isAttackPhase = game.phase === 'ATTACK';
 
             // Posisi Relatif dari Bawah Layar (vh):
-            // 0 (Cat): bottom-[35vh] | 1 (Sheep Witch): bottom-[25vh] | 2 (Bull): bottom-[30vh]
+            // 0 (Cat): bottom-[35vh] | 1 (Sheep Witch): bottom-[15vh] | 2 (Bull): bottom-[25vh]
             const rpgFormations = [
                 'left-[4%] sm:left-[6%] bottom-[35vh] z-10',
-                'left-[4%] sm:left-[6%] bottom-[25vh] z-30',
-                'left-[38%] sm:left-[42%] bottom-[30vh] z-20'
+                'left-[4%] sm:left-[6%] bottom-[15vh] z-30',
+                'left-[38%] sm:left-[42%] bottom-[25vh] z-20'
             ];
 
             game.heroes.forEach((hero, idx) => {
@@ -1362,24 +1463,27 @@ return;
                 const wrapper = document.createElement('div');
                 wrapper.id = `hero-unit-${hero.id}`;
                 wrapper.className = `absolute ${posClass} flex flex-col items-center justify-end transition-all duration-300 ${
-                    isActiveAttacker ? 'brightness-105' : (isUsedInCombo ? 'opacity-70' : 'opacity-95')
+                    isActiveAttacker ? 'brightness-105' : (isUsedInCombo ? 'opacity-80' : 'opacity-95')
                 }`;
 
-                const numberBadgeHtml = isAttackPhase
-                    ? (isActiveAttacker
-                        ? `<div class="cartoon-box bg-amber-300 scale-110 text-zinc-950 font-game text-base sm:text-xl px-3 py-0.5 rounded-full mb-1 z-20">
-                             ⚔️ ${hero.value}
-                           </div>`
-                        : (isUsedInCombo
-                            ? `<div class="cartoon-box bg-emerald-200 text-emerald-900 font-game text-xs sm:text-sm px-2.5 py-0.5 rounded-full mb-1 z-20">
-                                 ✓ SELESAI
-                               </div>`
-                            : `<div class="cartoon-box bg-white/90 text-zinc-700 font-game text-xs sm:text-sm px-2.5 py-0.5 rounded-full mb-1 z-20">
-                                 ${hero.value}
-                               </div>`))
-                    : `<div class="cartoon-box bg-sky-300 text-sky-950 font-game text-xs sm:text-sm px-2.5 py-0.5 rounded-full mb-1 z-20">
-                         🛡️ SIAGA
-                       </div>`;
+                const hpPct = hero.maxHp > 0 ? (hero.hp / hero.maxHp) * 100 : 100;
+
+                // Nama Hero + HP Bar Trapesium di atas masing-masing Hero (tanpa angka attack)
+                const heroHeaderHtml = `
+                    <div class="flex flex-col items-center mb-1 z-20 pointer-events-none">
+                        <span class="font-game text-[11px] sm:text-sm ${isActiveAttacker ? 'text-amber-300' : 'text-white'} text-stroke-dark uppercase tracking-wide leading-none mb-0.5">
+                            ${hero.name}
+                        </span>
+                        <div class="rpg-unit-hp-bar flex items-center px-1.5 py-0.5 w-[104px] sm:w-[126px]">
+                            <span class="unskew-content font-mono-rpg text-[9px] sm:text-[10px] font-extrabold text-white pr-1.5 whitespace-nowrap leading-none">
+                                lv ${hero.lv}
+                            </span>
+                            <div class="flex-1 h-2 sm:h-2.5 bg-zinc-700 overflow-hidden">
+                                <div id="hero-hp-fill-${hero.id}" class="h-full bg-rose-500 transition-all duration-300" style="width: ${hpPct}%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
 
                 // Ukuran tinggi seluruh karakter seragam sama besar, tanpa border dashed maupun shadow di bawahnya
                 const visualSlotHtml = hero.spriteUrl
@@ -1387,7 +1491,7 @@ return;
                     : `<div class="w-36 h-36 sm:w-40 sm:h-40 md:w-44 md:h-44 rounded-2xl border-[3.5px] border-dashed ${hero.boxBorder} ${hero.boxBg} select-none"></div>`;
 
                 wrapper.innerHTML = `
-                    ${numberBadgeHtml}
+                    ${heroHeaderHtml}
                     <div class="relative flex flex-col items-center justify-center">
                         <div id="hero-mover-${hero.id}" class="relative flex items-center justify-center overflow-visible z-10">
                             ${visualSlotHtml}
@@ -1497,7 +1601,6 @@ return;
 
         function renderAll() {
             updateTopHealthBars();
-            renderRoleDots();
             renderBossSprite();
             renderHeroes();
             renderCards();
