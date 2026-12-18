@@ -60,25 +60,30 @@
       font-weight: 500;
     }
 
-    /* Full Viewport 2-Column Layout: 70% Left / 30% Right (No Right Icon Sidebar) */
+    /* Full Viewport 2-Column Layout: 70% Left / 30% Right (Fixed 100vh) */
     .app-shell {
       display: grid;
       grid-template-columns: 70% 30%;
       gap: 20px;
-      min-height: 100vh;
+      height: 100vh;
+      max-height: 100vh;
       width: 100%;
       padding: 20px;
       background: var(--bg-canvas);
+      overflow: hidden;
     }
 
     /* =====================================================================
-       LEFT PANEL (70%): Editorial Header, Filter Bar, 4-Column Product Grid
+       LEFT PANEL (70%): Editorial Header, Filter Bar, 3-Column Product Grid
        ===================================================================== */
     .menu-panel {
       display: flex;
       flex-direction: column;
       gap: 16px;
       min-width: 0;
+      height: 100%;
+      overflow-y: auto;
+      padding-right: 4px;
     }
 
     .editorial-header {
@@ -537,19 +542,16 @@
     .clear-cart-btn {
       background: none;
       border: none;
-      color: var(--text-muted);
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.7rem;
       font-weight: 600;
+      color: var(--text-muted);
       cursor: pointer;
-      padding: 2px 6px;
-      border-radius: 6px;
-      transition: all 0.15s ease;
     }
 
     .clear-cart-btn:hover {
-      background: var(--red-bg);
       color: var(--red-fg);
+      text-decoration: underline;
     }
 
     .cart-list {
@@ -557,8 +559,9 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       padding-right: 4px;
+      min-height: 0;
     }
 
     .cart-list::-webkit-scrollbar {
@@ -859,18 +862,29 @@
     }
 
     /* =====================================================================
-       MODAL OVERLAYS: 60% Calculator Payment Popup + Sudah Lunas Summary
+       RIGHT PANEL (30%): Fixed 100vh Stacked Struk / Receipt + Invoice
        ===================================================================== */
+    .order-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      height: 100%;
+      max-height: calc(100vh - 40px);
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    /* Modal Overlays (Calculator & Success) */
     .modal-overlay {
       position: fixed;
       inset: 0;
       background: rgba(17, 17, 17, 0.45);
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
-      z-index: 999;
-      padding: 16px;
+      padding: 20px;
+      z-index: 900;
     }
 
     .modal-overlay.show {
@@ -1181,12 +1195,22 @@
     @media (max-width: 900px) {
       .app-shell {
         grid-template-columns: 1fr;
+        height: auto;
+        max-height: none;
+        overflow: visible;
         padding: 14px;
+      }
+      .menu-panel {
+        height: auto;
+        overflow-y: visible;
+        padding-right: 0;
       }
       .order-panel {
         position: relative;
         top: 0;
         height: auto;
+        max-height: none;
+        overflow: visible;
       }
       .menu-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1436,38 +1460,38 @@
     { id: 42, name: "Bear Brand Kaleng", cat: "Susu & Yakult", price: 10500, desc: "Susu steril kaleng", type: "can", c1: "#f8fafc", c2: "#cbd5e1", label: "BEAR", img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/99/MTA-180148337/br-m036969-09820_bear-brand-susu-steril-189-ml-kaleng_full01-616bb51e.jpg" },
 
     // --- BISKUIT (12) ---
-    { id: 43, name: "Oreo Original", cat: "Biskuit", price: 9500, desc: "Biskuit krim vanila", type: "bar", c1: "#1d4ed8", c2: "#1e3a8a", label: "OREO" },
-    { id: 44, name: "Good Time Chocochips", cat: "Biskuit", price: 8500, desc: "Kukis tabur chocochips", type: "bar", c1: "#7f1d1d", c2: "#450a0a", label: "GOOD TIME" },
-    { id: 45, name: "Roma Kelapa", cat: "Biskuit", price: 11500, desc: "Biskuit kelapa renyah", type: "bar", c1: "#dc2626", c2: "#16a34a", label: "ROMA" },
-    { id: 46, name: "Malkist Abon", cat: "Biskuit", price: 7500, desc: "Krekers rasa abon gurih", type: "bar", c1: "#b91c1c", c2: "#f59e0b", label: "MALKIST" },
-    { id: 47, name: "Tango Wafer Cokelat", cat: "Biskuit", price: 8000, desc: "Wafer berlapis cokelat", type: "bar", c1: "#78350f", c2: "#dc2626", label: "TANGO" },
-    { id: 48, name: "Nabati Wafer Keju", cat: "Biskuit", price: 7000, desc: "Wafer krim keju tebal", type: "bar", c1: "#f59e0b", c2: "#d97706", label: "NABATI" },
-    { id: 49, name: "Beng-Beng Cokelat", cat: "Biskuit", price: 3000, desc: "Wafer karamel krispi", type: "bar", c1: "#dc2626", c2: "#78350f", label: "BENG-BENG" },
-    { id: 50, name: "SilverQueen Chunky", cat: "Biskuit", price: 22500, desc: "Cokelat mete tebal", type: "bar", c1: "#581c87", c2: "#eab308", label: "S-QUEEN" },
-    { id: 51, name: "KitKat 2 Finger", cat: "Biskuit", price: 7500, desc: "Wafer cokelat lembut", type: "bar", c1: "#dc2626", c2: "#991b1b", label: "KITKAT" },
-    { id: 52, name: "Pocky Chocolate", cat: "Biskuit", price: 8500, desc: "Stik biskuit celup cokelat", type: "box", c1: "#dc2626", c2: "#78350f", label: "POCKY" },
-    { id: 53, name: "Hello Panda Cokelat", cat: "Biskuit", price: 9000, desc: "Biskuit panda isi cokelat", type: "box", c1: "#ef4444", c2: "#b45309", label: "PANDA" },
-    { id: 54, name: "Nextar Brownies", cat: "Biskuit", price: 9500, desc: "Kukis lembut isi cokelat", type: "bar", c1: "#451a03", c2: "#d97706", label: "NEXTAR" },
+    { id: 43, name: "Oreo Original", cat: "Biskuit", price: 9500, desc: "Biskuit krim vanila", type: "bar", c1: "#1d4ed8", c2: "#1e3a8a", label: "OREO", img: "https://down-id.img.susercontent.com/file/id-11134207-81ztg-mu7uym1ki4ndf5" },
+    { id: 44, name: "Good Time Chocochips", cat: "Biskuit", price: 8500, desc: "Kukis tabur chocochips", type: "bar", c1: "#7f1d1d", c2: "#450a0a", label: "GOOD TIME", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbf1YjCMpzYcvhc7fs9QAzhHn7j1MjlUqCv8YkEHnPcagrovDtU4QqsVj2&s=10" },
+    { id: 45, name: "Roma Kelapa", cat: "Biskuit", price: 11500, desc: "Biskuit kelapa renyah", type: "bar", c1: "#dc2626", c2: "#16a34a", label: "ROMA", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSz7ZVwBjQHFag8EELBJ51HPMdlhf8VSo6xfPbuApt5Jw&s" },
+    { id: 46, name: "Malkist Abon", cat: "Biskuit", price: 7500, desc: "Krekers rasa abon gurih", type: "bar", c1: "#b91c1c", c2: "#f59e0b", label: "MALKIST", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTS90SEoLM0RRqlw4eUsbbQjL-XDMv5obNQyDsqPwR8Fetb70hOF4bog0sp&s=10" },
+    { id: 47, name: "Tango Wafer Cokelat", cat: "Biskuit", price: 8000, desc: "Wafer berlapis cokelat", type: "bar", c1: "#78350f", c2: "#dc2626", label: "TANGO", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaUwBsCG-rjIB0e6mwMYmvPkDOtJSy1SkA3zds22z0MeVDe8ywGDYuNBOP&s=10" },
+    { id: 48, name: "Nabati Wafer Keju", cat: "Biskuit", price: 7000, desc: "Wafer krim keju tebal", type: "bar", c1: "#f59e0b", c2: "#d97706", label: "NABATI", img: "https://id-test-11.slatic.net/p/74a1db61043d9eb97e8182f53742ea99.jpg" },
+    { id: 49, name: "Beng-Beng Cokelat", cat: "Biskuit", price: 3000, desc: "Wafer karamel krispi", type: "bar", c1: "#dc2626", c2: "#78350f", label: "BENG-BENG", img: "https://down-id.img.susercontent.com/file/db572b217ce298e397ea8fc452302f8a" },
+    { id: 50, name: "SilverQueen Chunky", cat: "Biskuit", price: 22500, desc: "Cokelat mete tebal", type: "bar", c1: "#581c87", c2: "#eab308", label: "S-QUEEN", img: "https://img.lazcdn.com/g/p/01846e019dcac622400b58cdceadc4b0.jpg_720x720q80.jpg" },
+    { id: 51, name: "KitKat 2 Finger", cat: "Biskuit", price: 7500, desc: "Wafer cokelat lembut", type: "bar", c1: "#dc2626", c2: "#991b1b", label: "KITKAT", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ22t6ZKl6EEKXYRiABRGAoExSs9_qkxYuXzq5Jptqn4g&s=10" },
+    { id: 52, name: "Pocky Chocolate", cat: "Biskuit", price: 8500, desc: "Stik biskuit celup cokelat", type: "box", c1: "#dc2626", c2: "#78350f", label: "POCKY", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQv6asnLb8bxCwDCJ7WyspOBg5xpRKypI7-vT3CnLSAPSeonmrt3FGnYzk&s=10" },
+    { id: 53, name: "Hello Panda Cokelat", cat: "Biskuit", price: 9000, desc: "Biskuit panda isi cokelat", type: "box", c1: "#ef4444", c2: "#b45309", label: "PANDA", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTe-EOM77i5geKzA-QWbeg9RFHsyVzlreFTdgSPnCg2C9dp2-NQJGaMt7zW&s=10" },
+    { id: 54, name: "Nextar Brownies", cat: "Biskuit", price: 9500, desc: "Kukis lembut isi cokelat", type: "bar", c1: "#451a03", c2: "#d97706", label: "NEXTAR", img: "https://down-id.img.susercontent.com/file/id-11134207-7rasd-m1ximyarguyhd5" },
 
     // --- COKELAT & PERMEN (8) ---
-    { id: 55, name: "Yupi Gummy Bear", cat: "Cokelat & Permen", price: 6500, desc: "Jeli beruang kenyal", type: "pouch", c1: "#ef4444", c2: "#f59e0b", label: "YUPI" },
-    { id: 56, name: "Yupi Burger", cat: "Cokelat & Permen", price: 3500, desc: "Permen kenyal bentuk burger", type: "pouch", c1: "#f97316", c2: "#16a34a", label: "BURGER" },
-    { id: 57, name: "Milkita Lollipop", cat: "Cokelat & Permen", price: 3000, desc: "Lolipop susu manis", type: "candy", c1: "#ec4899", c2: "#f472b6", label: "MILKITA" },
-    { id: 58, name: "Kopiko Permen", cat: "Cokelat & Permen", price: 7500, desc: "Permen kopi manis", type: "pouch", c1: "#451a03", c2: "#92400e", label: "KOPIKO" },
-    { id: 59, name: "Mentos Mint", cat: "Cokelat & Permen", price: 5000, desc: "Permen bulat rasa mint", type: "bar", c1: "#06b6d4", c2: "#0284c7", label: "MENTOS" },
-    { id: 60, name: "Relaxa Barley Mint", cat: "Cokelat & Permen", price: 6500, desc: "Permen wangi segar", type: "pouch", c1: "#0ea5e9", c2: "#0369a1", label: "RELAXA" },
-    { id: 61, name: "Inaco Mini Jelly", cat: "Cokelat & Permen", price: 5000, desc: "Jeli buah mini dingin", type: "cup", c1: "#f43f5e", c2: "#fb923c", label: "INACO" },
-    { id: 62, name: "Wong Coco Pudding", cat: "Cokelat & Permen", price: 8500, desc: "Puding mangga lembut", type: "cup", c1: "#f59e0b", c2: "#eab308", label: "PUDING" },
+    { id: 55, name: "Yupi Gummy Bear", cat: "Cokelat & Permen", price: 6500, desc: "Jeli beruang kenyal", type: "pouch", c1: "#ef4444", c2: "#f59e0b", label: "YUPI", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlEaXj-nd2n7uMCJdfs-_f0thYyT5Gg2CB6slN_cIpn1CjIWDSjBr-Qr50&s=10" },
+    { id: 56, name: "Yupi Burger", cat: "Cokelat & Permen", price: 3500, desc: "Permen kenyal bentuk burger", type: "pouch", c1: "#f97316", c2: "#16a34a", label: "BURGER", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRUoSZpmrKuTkQqpYvTBINyl9pEsS2XU1wf33MHY7X4qXGePu-PI5K73r0&s=10" },
+    { id: 57, name: "Milkita Lollipop", cat: "Cokelat & Permen", price: 3000, desc: "Lolipop susu manis", type: "candy", c1: "#ec4899", c2: "#f472b6", label: "MILKITA", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdu8Yy5pi1VXbj5iYgnmtFwauE5E0vbIE2Y8qwisq7yOs8KR-QJ6DD5Lg&s=10" },
+    { id: 58, name: "Kopiko Permen", cat: "Cokelat & Permen", price: 7500, desc: "Permen kopi manis", type: "pouch", c1: "#451a03", c2: "#92400e", label: "KOPIKO", img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/99/MTA-180358145/kopiko_permen-kopiko-classic-kopiko-capuccino-cofee-candy_full01.jpg" },
+    { id: 59, name: "Mentos Mint", cat: "Cokelat & Permen", price: 5000, desc: "Permen bulat rasa mint", type: "bar", c1: "#06b6d4", c2: "#0284c7", label: "MENTOS", img: "https://down-id.img.susercontent.com/file/a65d6da81081e5ab83651283cd1194fd" },
+    { id: 60, name: "Relaxa Barley Mint", cat: "Cokelat & Permen", price: 6500, desc: "Permen wangi segar", type: "pouch", c1: "#0ea5e9", c2: "#0369a1", label: "RELAXA", img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/MTA-21637119/relaxa_full01_s92jbtp8.webp" },
+    { id: 61, name: "Inaco Mini Jelly", cat: "Cokelat & Permen", price: 5000, desc: "Jeli buah mini dingin", type: "cup", c1: "#f43f5e", c2: "#fb923c", label: "INACO", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSxRW9CfO42yGBQ5DZCsX7qG8VTRqWltVV2yqEhSXIDg&s=10" },
+    { id: 62, name: "Wong Coco Pudding", cat: "Cokelat & Permen", price: 8500, desc: "Puding mangga lembut", type: "cup", c1: "#f59e0b", c2: "#eab308", label: "PUDING", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdSooL2Nms-z7pLuML2pSv_D31CxfLPWvz2fgONg9hwg&s=10" },
 
     // --- ROTI & MIE (8) ---
-    { id: 63, name: "Sari Roti Tawar Kupas", cat: "Roti & Mie", price: 16000, desc: "Roti tawar lembut", type: "bread", c1: "#2563eb", c2: "#dbeafe", label: "SARI ROTI" },
-    { id: 64, name: "Sari Roti Cokelat", cat: "Roti & Mie", price: 5500, desc: "Roti manis krim cokelat", type: "bread", c1: "#78350f", c2: "#fef3c7", label: "SARI ROTI" },
-    { id: 65, name: "Sari Roti Keju", cat: "Roti & Mie", price: 5500, desc: "Roti empuk krim keju", type: "bread", c1: "#eab308", c2: "#fef9c3", label: "SARI ROTI" },
-    { id: 66, name: "Sari Roti Dorayaki", cat: "Roti & Mie", price: 6500, desc: "Kue dorayaki manis", type: "bread", c1: "#d97706", c2: "#92400e", label: "DORAYAKI" },
-    { id: 67, name: "Roti'O Bun", cat: "Roti & Mie", price: 13000, desc: "Roti kopi mentega wangi", type: "bread", c1: "#92400e", c2: "#f59e0b", label: "ROTI'O" },
-    { id: 68, name: "Mr. Bread Cokelat", cat: "Roti & Mie", price: 5000, desc: "Roti manis praktis", type: "bread", c1: "#16a34a", c2: "#78350f", label: "MR BREAD" },
-    { id: 69, name: "Aoka Roti Panggang", cat: "Roti & Mie", price: 3500, desc: "Roti panggang isi cokelat", type: "bread", c1: "#b45309", c2: "#451a03", label: "AOKA" },
-    { id: 70, name: "Padimas Kue Cokelat", cat: "Roti & Mie", price: 3000, desc: "Kue bolu lapis cokelat", type: "bread", c1: "#dc2626", c2: "#78350f", label: "PADIMAS" },
+    { id: 63, name: "Sari Roti Tawar Kupas", cat: "Roti & Mie", price: 16000, desc: "Roti tawar lembut", type: "bread", c1: "#2563eb", c2: "#dbeafe", label: "SARI ROTI", img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/100/MTA-182599111/brd-15181_sari-roti-tawar-spesial-jumbo-500gr_full01-272cf6b0.jpg" },
+    { id: 64, name: "Sari Roti Cokelat", cat: "Roti & Mie", price: 5500, desc: "Roti manis krim cokelat", type: "bread", c1: "#78350f", c2: "#fef3c7", label: "SARI ROTI", img: "https://image.astronauts.cloud/product-images/2026/7/AL7012f6a5e2cb0d4_810b576c-49a4-4224-ad5f-d4048fb503f0_900x900.png" },
+    { id: 65, name: "Sari Roti Keju", cat: "Roti & Mie", price: 5500, desc: "Roti empuk krim keju", type: "bread", c1: "#eab308", c2: "#fef9c3", label: "SARI ROTI", img: "https://image.astronauts.cloud/product-images/2026/7/AL71f469cf27bac84_0fd430ce-8175-4f58-b083-6473cb182c60_900x900.png" },
+    { id: 66, name: "Sari Roti Dorayaki", cat: "Roti & Mie", price: 6500, desc: "Kue dorayaki manis", type: "bread", c1: "#d97706", c2: "#92400e", label: "DORAYAKI", img: "https://image.astronauts.cloud/product-images/2026/7/AL20260615T173925744_098e4a09-ebb3-4a52-bd50-1a57ce755358_900x900.jpg" },
+    { id: 67, name: "Roti'O Bun", cat: "Roti & Mie", price: 13000, desc: "Roti kopi mentega wangi", type: "bread", c1: "#92400e", c2: "#f59e0b", label: "ROTI'O", img: "https://dineout.grab.com/_next/image?url=%2Fapi%2Fimage-proxy%3Furl%3Dhttps%253A%252F%252Ffood-cms.grab.com%252Fcompressed_webp%252Fitems%252FIDITE202605011040341001610%252Fphoto%252F0218f75b39fd4eadbb1c265ca1f0821d_1785659889639302317.webp&w=3840&q=75" },
+    { id: 68, name: "Mr. Bread Cokelat", cat: "Roti & Mie", price: 5000, desc: "Roti manis praktis", type: "bread", c1: "#16a34a", c2: "#78350f", label: "MR BREAD", img: "https://down-id.img.susercontent.com/file/id-11134201-7qul1-lgludodb9upaf7" },
+    { id: 69, name: "Aoka Roti Panggang", cat: "Roti & Mie", price: 3500, desc: "Roti panggang isi cokelat", type: "bread", c1: "#b45309", c2: "#451a03", label: "AOKA", img: "https://down-id.img.susercontent.com/file/sg-11134201-7rdyu-ly0jrvlzcg20af" },
+    { id: 70, name: "Padimas Kue Cokelat", cat: "Roti & Mie", price: 3000, desc: "Kue bolu lapis cokelat", type: "bread", c1: "#dc2626", c2: "#78350f", label: "PADIMAS", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLN5TtoClEr_GsFQXl57HDVsrD-VP9dgNPqDz3qtsibb1WZQUlKPaCmj0&s=10" },
   ];
 
   const CATEGORIES = ["Semua", "Snack", "Biskuit", "Cokelat & Permen", "Minuman Dingin", "Susu & Yakult", "Roti & Mie"];
