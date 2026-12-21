@@ -1914,6 +1914,77 @@
       padding: 0 16px 6px;
     }
 
+
+    /* === EXTRA BIG WORD + PHONETIC HELPER TEXT === */
+    .drop-slot {
+      min-width: 124px;
+      height: 106px;
+    }
+
+    .word-block {
+      min-width: 110px;
+      height: 102px;
+      padding: 8px 26px;
+      font-size: 40px;
+      line-height: 1.02;
+      gap: 6px;
+      border: 5px solid #FFFFFF;
+    }
+
+    .word-block.hide-phonetic {
+      height: 82px;
+    }
+
+    .word-phonetic {
+      font-family: 'Plus Jakarta Sans', sans-serif !important;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: 0.25px;
+      padding: 2px 11px;
+      line-height: 1.2;
+    }
+
+    /* Larger expressive sticker fonts */
+    .fnt-0 .word-text { font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 40px; letter-spacing: 0.5px; }
+    .fnt-1 .word-text { font-family: 'Chewy', cursive; font-weight: 400; font-size: 42px; letter-spacing: 0.6px; }
+    .fnt-2 .word-text { font-family: 'Bungee', sans-serif; font-weight: 400; font-size: 31px; letter-spacing: 0.4px; }
+    .fnt-3 .word-text { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 41px; }
+    .fnt-4 .word-text { font-family: 'Righteous', sans-serif; font-weight: 400; font-size: 36px; letter-spacing: 0.4px; }
+    .fnt-5 .word-text { font-family: 'Patrick Hand', cursive; font-weight: 400; font-size: 45px; letter-spacing: 0.3px; }
+
+    /* Also make the clue phonetic readout bigger */
+    .clue-phonetic-line {
+      font-size: 16px;
+    }
+
+    .celebrate-ph {
+      font-size: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .drop-slot {
+        min-width: 92px;
+        height: 86px;
+      }
+      .word-block {
+        min-width: 86px;
+        height: 84px;
+        padding: 5px 16px;
+        font-size: 30px;
+        gap: 4px;
+      }
+      .word-phonetic {
+        font-size: 13.5px;
+        padding: 1px 8px;
+      }
+      .fnt-0 .word-text { font-size: 30px; }
+      .fnt-1 .word-text { font-size: 32px; }
+      .fnt-2 .word-text { font-size: 23px; }
+      .fnt-3 .word-text { font-size: 30px; }
+      .fnt-4 .word-text { font-size: 27px; }
+      .fnt-5 .word-text { font-size: 35px; }
+    }
+
   </style>
 </head>
 <body>
@@ -2379,7 +2450,9 @@
         streak: 0,
         perfectCount: 0,
         soundEnabled: true,
-        showPhonetics: true
+        showPhonetics: true,
+        solvedIds: [],
+        currentQuestionId: null
       };
 
       // DOM References
@@ -2481,7 +2554,7 @@
           window.speechSynthesis.cancel();
           const utter = new SpeechSynthesisUtterance(text);
           utter.lang = 'en-US';
-          utter.rate = 0.85;
+          utter.rate = 0.58;
           utter.pitch = 1.05;
           window.speechSynthesis.speak(utter);
         } catch (e) {
@@ -2524,10 +2597,37 @@
         }, 3400);
       }
 
+      const PROGRESS_KEY = 'sd1_wordgame_progress_v1';
+
       function savePrefs() {
         try {
           localStorage.setItem('sd1_wordgame_sound', state.soundEnabled ? '1' : '0');
           localStorage.setItem('sd1_wordgame_phonetics', state.showPhonetics ? '1' : '0');
+        } catch (e) {}
+      }
+
+      function saveProgress() {
+        try {
+          const payload = {
+            solvedIds: state.solvedIds,
+            stars: state.stars,
+            streak: state.streak,
+            perfectCount: state.perfectCount,
+            levelFilter: state.levelFilter,
+            currentQuestionId: state.currentQuestionId
+          };
+          localStorage.setItem(PROGRESS_KEY, JSON.stringify(payload));
+        } catch (e) {}
+      }
+
+      function clearProgress() {
+        state.solvedIds = [];
+        state.stars = 0;
+        state.streak = 0;
+        state.perfectCount = 0;
+        state.currentQuestionId = null;
+        try {
+          localStorage.removeItem(PROGRESS_KEY);
         } catch (e) {}
       }
 
@@ -2537,7 +2637,57 @@
           if (s === '0') state.soundEnabled = false;
           const p = localStorage.getItem('sd1_wordgame_phonetics');
           if (p === '0') state.showPhonetics = false;
+          const raw = localStorage.getItem(PROGRESS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.solvedIds)) {
+              state.solvedIds = parsed.solvedIds.filter(id => ALL_SENTENCES.some(q => q.id === id));
+            }
+            if (typeof parsed.stars === 'number') state.stars = parsed.stars;
+            if (typeof parsed.streak === 'number') state.streak = parsed.streak;
+            if (typeof parsed.perfectCount === 'number') state.perfectCount = parsed.perfectCount;
+            if (['all', 'easy', 'medium', 'hard'].includes(parsed.levelFilter)) {
+              state.levelFilter = parsed.levelFilter;
+            }
+            if (typeof parsed.currentQuestionId === 'number') {
+              state.currentQuestionId = parsed.currentQuestionId;
+            }
+          }
         } catch (e) {}
+      }
+
+      function getLevelPool(level) {
+        return level === 'all'
+          ? ALL_SENTENCES
+          : ALL_SENTENCES.filter(item => item.level === level);
+      }
+
+      function getRemainingForLevel(level) {
+        const solvedSet = new Set(state.solvedIds);
+        return getLevelPool(level).filter(item => !solvedSet.has(item.id));
+      }
+
+      function updateTabCounts() {
+        const labels = {
+          all: 'Semua',
+          easy: 'Mudah',
+          medium: 'Sedang',
+          hard: 'Jagoan'
+        };
+        el.levelTabs.forEach(btn => {
+          const lvl = btn.dataset.level;
+          const total = getLevelPool(lvl).length;
+          const rem = getRemainingForLevel(lvl).length;
+          const done = total - rem;
+          btn.textContent = `${labels[lvl]} (${done}/${total})`;
+        });
+        document.querySelectorAll('[data-home-level]').forEach(card => {
+          const lvl = card.dataset.homeLevel;
+          const total = getLevelPool(lvl).length;
+          const rem = getRemainingForLevel(lvl).length;
+          const h3 = card.querySelector('h3');
+          if (h3) h3.textContent = `${labels[lvl]} (${total - rem}/${total})`;
+        });
       }
 
       // Game Setup
@@ -2550,20 +2700,23 @@
         return copy;
       }
 
-      function buildDeck(level) {
-        const list = level === 'all'
-          ? [...ALL_SENTENCES]
-          : ALL_SENTENCES.filter(item => item.level === level);
-        return shuffleArray(list);
+      function buildDeck(level, preserveCurrentId = null) {
+        const remaining = getRemainingForLevel(level);
+        const shuffled = shuffleArray(remaining);
+        if (preserveCurrentId !== null) {
+          const foundIdx = shuffled.findIndex(q => q.id === preserveCurrentId);
+          if (foundIdx > 0) {
+            const [pinned] = shuffled.splice(foundIdx, 1);
+            shuffled.unshift(pinned);
+          }
+        }
+        return shuffled;
       }
 
-      function startLevel(level) {
+      function startLevel(level, preserveCurrentId = null) {
         state.levelFilter = level;
-        state.deck = buildDeck(level);
+        state.deck = buildDeck(level, preserveCurrentId);
         state.currentIndex = 0;
-        state.stars = 0;
-        state.streak = 0;
-        state.perfectCount = 0;
         el.summaryModal.classList.remove('show');
         el.celebrateModal.classList.remove('show');
         el.homeOverlay.classList.remove('show');
@@ -2572,6 +2725,20 @@
           btn.classList.toggle('active', btn.dataset.level === level);
         });
 
+        updateTabCounts();
+
+        if (state.deck.length === 0) {
+          // If this level is done, check if ALL 100 are done
+          if (state.solvedIds.length >= ALL_SENTENCES.length) {
+            showSummaryModal(true);
+          } else {
+            showSummaryModal(false);
+          }
+          return;
+        }
+
+        state.currentQuestionId = state.deck[0].id;
+        saveProgress();
         loadCurrentQuestion();
       }
 
@@ -2579,6 +2746,8 @@
         const q = state.deck[state.currentIndex];
         if (!q) return;
 
+        state.currentQuestionId = q.id;
+        saveProgress();
         state.isSolved = false;
         state.attempts = 0;
         state.hintsUsed = 0;
@@ -2630,10 +2799,12 @@
         el.soundIconOff.style.display = state.soundEnabled ? 'none' : 'block';
         el.soundToggleBtn.classList.toggle('muted', !state.soundEnabled);
 
-        const total = state.deck.length || 1;
-        const step = state.currentIndex + 1;
-        el.progressLabel.textContent = `${step} / ${total}`;
-        el.progressFill.style.width = `${Math.round((step / total) * 100)}%`;
+        const totalPool = getLevelPool(state.levelFilter).length || 1;
+        const solvedInLevel = totalPool - getRemainingForLevel(state.levelFilter).length;
+        const displayNum = Math.min(totalPool, solvedInLevel + (state.isSolved ? 0 : 1));
+        el.progressLabel.textContent = `${solvedInLevel} / ${totalPool}`;
+        el.progressFill.style.width = `${Math.round((solvedInLevel / totalPool) * 100)}%`;
+        updateTabCounts();
       }
 
       function renderClue() {
@@ -2958,12 +3129,16 @@
 
         if (allCorrect) {
           state.isSolved = true;
+          if (!state.solvedIds.includes(q.id)) {
+            state.solvedIds.push(q.id);
+          }
           const earned = state.hintsUsed === 0 ? 3 : (state.hintsUsed === 1 ? 2 : 1);
           state.stars += earned;
           state.streak += 1;
           if (state.attempts === 1 && state.hintsUsed === 0) {
             state.perfectCount += 1;
           }
+          saveProgress();
 
           sfxSuccess();
           launchConfetti();
@@ -3071,29 +3246,37 @@
       function nextOrSummary() {
         sfxClick();
         el.celebrateModal.classList.remove('show');
-        if (state.currentIndex < state.deck.length - 1) {
-          state.currentIndex += 1;
+        const nextRemaining = getRemainingForLevel(state.levelFilter);
+        if (nextRemaining.length > 0) {
+          state.deck = shuffleArray(nextRemaining);
+          state.currentIndex = 0;
           loadCurrentQuestion();
         } else {
-          showSummaryModal();
+          const allDone = state.solvedIds.length >= ALL_SENTENCES.length;
+          showSummaryModal(allDone);
         }
       }
 
-      function showSummaryModal() {
-        const total = state.deck.length;
-        const maxStars = total * 3;
+      function showSummaryModal(allComplete = false) {
+        const totalAll = ALL_SENTENCES.length;
+        const solvedAll = state.solvedIds.length;
+        const maxStars = totalAll * 3;
         el.modalStars.textContent = `${state.stars} / ${maxStars}`;
-        el.modalSolved.textContent = `${total} / ${total}`;
+        el.modalSolved.textContent = `${solvedAll} / ${totalAll}`;
         el.modalPerfect.textContent = String(state.perfectCount);
 
-        if (state.stars >= maxStars * 0.85) {
+        if (allComplete) {
           el.modalEmoji.textContent = '🏆';
-          el.modalTitle.textContent = 'Juara Bahasa Inggris!';
-          el.modalDesc.textContent = 'Luar biasa! Kamu menyusun hampir semua kalimat dengan tepat dan cepat.';
+          el.modalTitle.textContent = '100 Soal Selesai!';
+          el.modalDesc.textContent = 'Luar biasa! Semua 100 kalimat sudah berhasil kamu susun. Tekan Reset & Main Lagi untuk mengulang dari awal.';
+          el.playAgainBtn.innerHTML = '<span>🔄</span><span>Reset &amp; Main Lagi (100 Soal)</span>';
+          el.playAgainBtn.dataset.mode = 'reset';
         } else {
           el.modalEmoji.textContent = '🌟';
-          el.modalTitle.textContent = 'Kerja Bagus!';
-          el.modalDesc.textContent = 'Semua kalimat selesai! Yuk main lagi untuk mengumpulkan bintang maksimal.';
+          el.modalTitle.textContent = 'Level Ini Selesai!';
+          el.modalDesc.textContent = `Hebat! Semua soal di level ini selesai. Masih ada ${totalAll - solvedAll} soal lagi di level lain.`;
+          el.playAgainBtn.innerHTML = '<span>➡️</span><span>Lanjut ke Semua Soal Tersisa</span>';
+          el.playAgainBtn.dataset.mode = 'continue';
         }
 
         el.summaryModal.classList.add('show');
@@ -3154,7 +3337,12 @@
 
       el.playAgainBtn.addEventListener('click', () => {
         sfxClick();
-        startLevel(state.levelFilter);
+        if (el.playAgainBtn.dataset.mode === 'reset') {
+          clearProgress();
+          startLevel('all');
+        } else {
+          startLevel('all');
+        }
       });
 
       el.backHomeBtn.addEventListener('click', () => {
@@ -3170,9 +3358,9 @@
         });
       });
 
-      // Boot
+      // Boot: resume saved progress & current question seamlessly
       loadPrefs();
-      startLevel('all');
+      startLevel(state.levelFilter || 'all', state.currentQuestionId);
     })();
   </script>
 </body>
