@@ -1,0 +1,3158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Susun Kata Bahasa Inggris – Kelas 1 SD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Bungee&family=Chewy&family=Fredoka:wght@500;600;700&family=Lilita+One&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Righteous&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFC91B;
+      --bg-soft: #FFE066;
+      --card: #FFFFFF;
+      --card-warm: #FFF8E1;
+      --ink: #3B2D1F;
+      --ink-soft: #7E6B56;
+      --primary: #1898F0;
+      --primary-hover: #0F86DA;
+      --orange: #F47B1E;
+      --orange-soft: #FFF0E3;
+      --green: #58C138;
+      --green-dark: #2B7A18;
+      --green-soft: #E8F9E2;
+      --purple: #9C6FF5;
+      --purple-soft: #F3ECFF;
+      --pink: #FF6B9D;
+      --pink-soft: #FFEBF2;
+      --coral: #F25757;
+      --coral-dark: #B42323;
+      --coral-soft: #FFE9E9;
+      --slot-bg: #F6F8FB;
+      --slot-border: #D8E2EE;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(255, 255, 255, 0.22) 0, rgba(255, 255, 255, 0.22) 70px, transparent 71px),
+        radial-gradient(circle at 92% 88%, rgba(244, 123, 30, 0.14) 0, rgba(244, 123, 30, 0.14) 95px, transparent 96px);
+      color: var(--ink);
+      font-family: 'Fredoka', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 14px 32px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header Bar - flat friendly pill */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      border: none;
+      border-radius: 26px;
+      padding: 10px 16px;
+      box-shadow: 0 2px 10px rgba(120, 78, 0, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      background: var(--primary);
+      border: none;
+      box-shadow: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFF;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .brand-text span {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    .stats-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: none;
+      background: #FFF3C4;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #8A5300;
+      box-shadow: none;
+    }
+
+    .stat-pill.streak {
+      background: var(--orange-soft);
+      color: #C2510A;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      border: none;
+      background: #F1F5F9;
+      box-shadow: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--ink);
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .icon-btn.muted {
+      background: var(--coral-soft);
+      color: var(--coral-dark);
+    }
+
+    /* Level Tabs + Progress */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .level-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .level-tab {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.72);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: none;
+      color: var(--ink);
+      transition: transform 0.1s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .level-tab:hover {
+      background: #FFFFFF;
+    }
+
+    .level-tab:active {
+      transform: scale(0.96);
+    }
+
+    .level-tab.active {
+      background: var(--orange);
+      color: #FFFFFF;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 140px;
+      justify-content: flex-end;
+    }
+
+    .progress-track {
+      flex: 1;
+      max-width: 160px;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.65);
+      border: none;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      background: var(--green);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .progress-label {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Main Game Stage - clean soft white rounded card */
+    .game-card {
+      background: var(--card);
+      border: none;
+      border-radius: 30px;
+      padding: 20px;
+      box-shadow: 0 4px 18px rgba(120, 78, 0, 0.09);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      overflow: visible;
+    }
+
+    /* Clue Header - cheerful blue bubble like mascot area */
+    .clue-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #E8F5FE;
+      border: none;
+      border-radius: 22px;
+      padding: 13px 16px;
+      flex-wrap: wrap;
+    }
+
+    .clue-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .clue-emoji {
+      width: 60px;
+      height: 60px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      border: none;
+      box-shadow: 0 2px 6px rgba(24, 152, 240, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 33px;
+      flex-shrink: 0;
+    }
+
+    .clue-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .clue-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .diff-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      border: none;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .diff-easy { background: var(--green); color: #FFFFFF; }
+    .diff-medium { background: var(--orange); color: #FFFFFF; }
+    .diff-hard { background: var(--purple); color: #FFFFFF; }
+
+    .clue-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #4678A2;
+    }
+
+    .clue-meaning {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .clue-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .phonetic-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      border: none;
+      background: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(24, 152, 240, 0.12);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .phonetic-toggle-btn:active {
+      transform: scale(0.95);
+    }
+
+    .phonetic-toggle-btn.off {
+      background: #E2ECF5;
+      color: #6B8299;
+      box-shadow: none;
+    }
+
+    .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 16px;
+      border: none;
+      background: var(--primary);
+      box-shadow: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .speak-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .speak-btn:active {
+      transform: scale(0.95);
+    }
+
+    .clue-phonetic-line {
+      margin-top: 2px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0E70B8;
+      display: none;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .clue-phonetic-line.show {
+      display: inline-flex;
+    }
+
+    /* Section Zones */
+    .zone-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .zone-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .zone-tip {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    /* Answer Drop Slots - soft flat tray */
+    .answer-zone {
+      background: var(--slot-bg);
+      border: 2px solid #E6EDF5;
+      border-radius: 24px;
+      padding: 18px 14px;
+      min-height: 112px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .answer-zone.bank-over {
+      background: #E8F5FE;
+      border-color: var(--primary);
+    }
+
+    .answer-zone.shake {
+      animation: shakeX 0.42s ease;
+    }
+
+    .drop-slot {
+      min-width: 88px;
+      height: 68px;
+      padding: 2px;
+      border-radius: 18px;
+      border: 2.5px dashed var(--slot-border);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+
+    .drop-slot .slot-num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: #C4D0DF;
+      pointer-events: none;
+    }
+
+    .drop-slot.hovered {
+      border-color: var(--orange);
+      border-style: solid;
+      background: var(--orange-soft);
+      transform: scale(1.05);
+    }
+
+    .drop-slot.filled {
+      border-style: solid;
+      border-color: transparent;
+      background: transparent;
+      padding: 0;
+    }
+
+    .period-dot {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: #C4D0DF;
+      line-height: 1;
+      margin-left: -2px;
+      margin-top: 16px;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .period-dot.done {
+      color: var(--green);
+      transform: scale(1.18);
+    }
+
+    /* Word Bank - warm pastel flat area */
+    .bank-zone {
+      background: var(--card-warm);
+      border: 2px dashed #F3DC96;
+      border-radius: 24px;
+      padding: 18px 14px;
+      min-height: 104px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .bank-zone.hovered {
+      background: #E8F5FE;
+      border-color: var(--primary);
+      border-style: solid;
+    }
+
+    .bank-empty-msg {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: #A69274;
+      text-align: center;
+    }
+
+    /* Flat Playful Word Blocks (NO heavy shadows, NO thick black outlines) */
+    .word-block {
+      min-width: 72px;
+      height: 64px;
+      padding: 4px 18px;
+      border-radius: 18px;
+      border: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: #FFFFFF;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.08;
+      gap: 2px;
+      cursor: grab;
+      touch-action: none;
+      position: relative;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease, background 0.2s ease;
+      box-shadow: 0 2px 6px rgba(60, 45, 30, 0.08);
+    }
+
+    .word-block:hover {
+      transform: translateY(-2px);
+    }
+
+    .word-block:active {
+      cursor: grabbing;
+      transform: scale(0.96);
+    }
+
+    .word-block.dragging-origin {
+      opacity: 0.25;
+      transform: scale(0.94);
+    }
+
+    .word-text {
+      display: block;
+      line-height: 1.05;
+    }
+
+    .word-phonetic {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.96);
+      background: rgba(0, 0, 0, 0.14);
+      padding: 1px 7px;
+      border-radius: 999px;
+      line-height: 1.25;
+      letter-spacing: 0.2px;
+    }
+
+    .word-block.hide-phonetic {
+      height: 54px;
+      justify-content: center;
+    }
+
+    .word-block.hide-phonetic .word-phonetic {
+      display: none;
+    }
+
+    /* Reference-inspired cheerful flat solid color palette */
+    .clr-0 { background: #1898F0; } /* Sky Blue */
+    .clr-1 { background: #F47B1E; } /* Warm Orange */
+    .clr-2 { background: #58C138; } /* Fresh Green */
+    .clr-3 { background: #9C6FF5; } /* Playful Purple */
+    .clr-4 { background: #FF6B9D; } /* Sweet Pink */
+    .clr-5 { background: #00B4A2; } /* Bright Teal */
+
+    .word-block.status-correct {
+      background: #48C74A !important;
+      color: #FFFFFF !important;
+      animation: popBounce 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .word-block.status-correct .word-phonetic {
+      background: rgba(255, 255, 255, 0.26);
+      color: #FFFFFF;
+    }
+
+    .word-block.status-wrong {
+      background: #F25757 !important;
+      color: #FFFFFF !important;
+    }
+
+    .word-block.status-wrong .word-phonetic {
+      background: rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+    }
+
+    .word-block.hinted {
+      animation: hintGlow 0.9s ease-in-out 2;
+    }
+
+    /* Floating Clone While Dragging - subtle soft lift */
+    .drag-ghost {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      margin: 0;
+      transform: translate(-50%, -50%) scale(1.08) rotate(-2deg);
+      box-shadow: 0 8px 20px rgba(60, 45, 30, 0.18);
+      transition: none !important;
+    }
+
+    /* Feedback Banner */
+    .feedback-bar {
+      min-height: 46px;
+      border-radius: 18px;
+      padding: 11px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .feedback-bar.show {
+      display: flex;
+      animation: slideUp 0.24s ease;
+    }
+
+    .feedback-bar.success {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .feedback-bar.error {
+      background: var(--coral-soft);
+      color: var(--coral-dark);
+    }
+
+    .feedback-bar.info {
+      background: var(--orange-soft);
+      color: #B45309;
+    }
+
+    /* Action Buttons - flat bubbly pills */
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .actions-secondary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink);
+      background: #F1F5F9;
+      box-shadow: none;
+      transition: transform 0.1s ease, filter 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      filter: brightness(0.97);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 13px 26px;
+      font-size: 16px;
+    }
+
+    .btn-success {
+      background: var(--green);
+      color: #FFFFFF;
+      padding: 13px 26px;
+      font-size: 16px;
+    }
+
+    .btn-amber {
+      background: #FFE58F;
+      color: #874D00;
+    }
+
+    .btn-soft {
+      background: #F1F5F9;
+      color: #475569;
+      font-size: 14px;
+      padding: 11px 16px;
+    }
+
+    /* Confetti Layer */
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9000;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      border-radius: 4px;
+      animation: confettiFall linear forwards;
+    }
+
+    /* Summary Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(59, 45, 31, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 10000;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: none;
+      border-radius: 32px;
+      padding: 28px 22px;
+      box-shadow: 0 12px 32px rgba(60, 45, 30, 0.16);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      animation: popBounce 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .trophy-badge {
+      width: 84px;
+      height: 84px;
+      border-radius: 26px;
+      background: #FFE58F;
+      border: none;
+      box-shadow: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+    }
+
+    .modal-card h2 {
+      margin: 0;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .modal-card p {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .modal-stats {
+      width: 100%;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .modal-stat-box {
+      flex: 1;
+      background: #FFF8E1;
+      border: none;
+      border-radius: 20px;
+      padding: 12px 8px;
+    }
+
+    .modal-stat-box .val {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--orange);
+    }
+
+    .modal-stat-box .lbl {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    /* Footer note */
+    .footer-tip {
+      text-align: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(59, 45, 31, 0.72);
+      margin-top: 2px;
+    }
+
+    /* Animations */
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    @keyframes popBounce {
+      0% { transform: scale(0.9); }
+      60% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes hintGlow {
+      0%, 100% { transform: scale(1); }
+      50% { box-shadow: 0 0 0 6px rgba(255, 201, 27, 0.65); transform: scale(1.06); }
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0.2; }
+    }
+
+    /* Celebration Success Popup (Reference: image_f8fed8.jpg) */
+    .celebrate-overlay {
+      position: fixed;
+      inset: 0;
+      background: #557DF2;
+      background-image:
+        radial-gradient(circle at 50% 46%, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.04) 48%, transparent 68%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.045) 0 18px, transparent 18px 54px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      z-index: 9500;
+      overflow: hidden;
+    }
+
+    .celebrate-overlay.show {
+      display: flex;
+      animation: fadeInBg 0.25s ease;
+    }
+
+    .celebrate-rays {
+      position: absolute;
+      width: 140vmax;
+      height: 140vmax;
+      left: 50%;
+      top: 45%;
+      transform: translate(-50%, -50%);
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 255, 255, 0.09) 0deg 14deg,
+        transparent 14deg 30deg
+      );
+      pointer-events: none;
+      animation: slowSpin 38s linear infinite;
+    }
+
+    .celebrate-bg-gems {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.2;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%23ffffff' stroke-width='2'%3E%3Cpolygon points='28,22 40,22 46,31 34,44 22,31'/%3E%3Cpolyline points='22,31 46,31'/%3E%3Cpolygon points='88,72 100,72 106,81 94,94 82,81'/%3E%3Cpolyline points='82,81 106,81'/%3E%3C/svg%3E");
+      background-size: 120px 120px;
+    }
+
+    .celebrate-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      animation: popBounce 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .celebrate-title {
+      margin: 0;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 0.4px;
+      line-height: 1.1;
+    }
+
+    .celebrate-stage {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin: 2px 0;
+    }
+
+    .celebrate-svg {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      display: block;
+    }
+
+    .diamond-float {
+      animation: floatY 2.2s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .celebrate-reward-badge {
+      position: absolute;
+      top: 16%;
+      right: 22%;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #1C2E5E;
+      color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: popBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .celebrate-reward-badge::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 10px;
+      width: 12px;
+      height: 12px;
+      background: #1C2E5E;
+      transform: rotate(35deg);
+      border-radius: 2px;
+    }
+
+    .celebrate-sentence-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      padding: 12px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      width: 100%;
+      max-width: 420px;
+      backdrop-filter: blur(2px);
+    }
+
+    .celebrate-en {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+
+    .celebrate-ph {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #DCEBFF;
+    }
+
+    .celebrate-id {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .celebrate-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 420px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .celebrate-btn-speak {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 14px 20px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .celebrate-btn-speak:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .celebrate-btn-speak:active {
+      transform: scale(0.95);
+    }
+
+    .celebrate-btn-next {
+      flex: 1;
+      min-width: 190px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 28px;
+      border-radius: 999px;
+      border: none;
+      background: #FFD426;
+      color: #3B2D1F;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .celebrate-btn-next:hover {
+      filter: brightness(0.97);
+    }
+
+    .celebrate-btn-next:active {
+      transform: scale(0.96);
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes slowSpin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    @keyframes fadeInBg {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 560px) {
+      .game-card {
+        padding: 14px;
+        border-radius: 24px;
+      }
+      .clue-meaning {
+        font-size: 18px;
+      }
+      .word-block {
+        height: 58px;
+        padding: 3px 14px;
+        font-size: 18px;
+        border-radius: 15px;
+      }
+      .word-phonetic {
+        font-size: 10px;
+      }
+      .drop-slot {
+        min-width: 72px;
+        height: 62px;
+        border-radius: 15px;
+      }
+      .actions-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .actions-secondary {
+        justify-content: space-between;
+      }
+      .btn-primary, .btn-success {
+        width: 100%;
+      }
+      .speak-btn span.txt {
+        display: none;
+      }
+      .celebrate-title {
+        font-size: 32px;
+      }
+      .celebrate-reward-badge {
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+        right: 16%;
+      }
+    }
+
+    /* === LAYOUT OVERHAUL: Full Viewport + Back Home + Sticker Clue + Transparent Zones === */
+    html, body {
+      width: 100%;
+      height: 100%;
+      min-height: 100vh;
+    }
+
+    body {
+      padding: 0;
+      margin: 0;
+      align-items: stretch;
+      justify-content: flex-start;
+      background-color: #FFC91B;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%23E5A800' stroke-width='2.2' opacity='0.22'%3E%3Cpolygon points='26,18 36,18 42,26 31,38 20,26'/%3E%3Crect x='76' y='22' width='20' height='20' rx='5' transform='rotate(15 86 32)'/%3E%3Ccircle cx='34' cy='86' r='11'/%3E%3Cpath d='M78 88l8-16 8 16z'/%3E%3C/svg%3E");
+      background-size: 132px 132px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: none;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      padding: 0;
+    }
+
+    /* Full-width Edge-to-Edge Top Bar with Back Home Pill on Top-Left */
+    .top-bar {
+      width: 100%;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      padding: 12px 16px 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-left-cluster {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Reference-inspired top-left corner Back Home pill */
+    .back-home-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 62px;
+      height: 44px;
+      border-radius: 0 999px 999px 0;
+      border: none;
+      background: #2C2E33;
+      color: #FFD426;
+      cursor: pointer;
+      padding-right: 6px;
+      flex-shrink: 0;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .back-home-btn:hover {
+      background: #1E2024;
+    }
+
+    .back-home-btn:active {
+      transform: scale(0.95);
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #FFFFFF;
+    }
+
+    .brand-text h1 {
+      font-size: 20px;
+      color: #2C2318;
+    }
+
+    .brand-text span {
+      color: rgba(44, 35, 24, 0.72);
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.92);
+      color: #2C2318;
+      padding: 7px 14px;
+    }
+
+    .stat-pill.streak {
+      background: rgba(255, 255, 255, 0.92);
+      color: #C2510A;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    /* Level Tabs & Progress Strip */
+    .controls-row {
+      width: 100%;
+      padding: 4px 18px 10px;
+    }
+
+    .level-tab {
+      background: rgba(255, 255, 255, 0.8);
+      padding: 6px 13px;
+    }
+
+    .level-tab.active {
+      background: #2C2E33;
+      color: #FFD426;
+    }
+
+    .progress-track {
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .progress-label {
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Main Stage fills remaining width & height seamlessly */
+    .game-card {
+      flex: 1;
+      width: 100%;
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
+      padding: 8px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    /* Sticker WA Style Clue Card: Bigger, Crisp Border, NO Rounded Corners */
+    .clue-panel {
+      width: 100%;
+      background: #FFFFFF;
+      border: 4px solid #2C2318;
+      border-radius: 0;
+      padding: 18px 22px;
+      box-shadow: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .clue-emoji {
+      width: 72px;
+      height: 72px;
+      border-radius: 0;
+      background: #FFF8E1;
+      border: 3px solid #2C2318;
+      box-shadow: none;
+      font-size: 40px;
+    }
+
+    .clue-label {
+      color: #7E6B56;
+      font-size: 13px;
+    }
+
+    /* WA Sticker Bold Outlined Question Text */
+    .clue-meaning {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(24px, 3.8vw, 36px);
+      font-weight: 700;
+      color: #1898F0;
+      -webkit-text-stroke: 6px #FFFFFF;
+      paint-order: stroke fill;
+      letter-spacing: 0.4px;
+      line-height: 1.2;
+      filter: drop-shadow(0 2px 0 rgba(44, 35, 24, 0.16));
+    }
+
+    .diff-badge {
+      border-radius: 0;
+      border: 2px solid #2C2318;
+      padding: 3px 10px;
+    }
+
+    .phonetic-toggle-btn {
+      border-radius: 0;
+      border: 2.5px solid #2C2318;
+      background: #FFF8E1;
+      color: #2C2318;
+      box-shadow: none;
+    }
+
+    .phonetic-toggle-btn.off {
+      background: #F1F5F9;
+      color: #64748B;
+    }
+
+    .speak-btn {
+      border-radius: 0;
+      border: 2.5px solid #2C2318;
+      background: #1898F0;
+      color: #FFFFFF;
+      box-shadow: none;
+    }
+
+    /* Transparent Answer & Word Bank Areas */
+    .zone-header {
+      padding: 0 4px;
+      margin-bottom: 6px;
+    }
+
+    .zone-title {
+      color: #2C2318;
+      font-size: 16px;
+    }
+
+    .zone-tip {
+      color: rgba(44, 35, 24, 0.72);
+    }
+
+    .answer-zone {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 16px 8px;
+      min-height: 120px;
+      gap: 12px;
+    }
+
+    .answer-zone.bank-over {
+      background: rgba(255, 255, 255, 0.25);
+      border: 2.5px dashed #FFFFFF;
+    }
+
+    .drop-slot {
+      min-width: 98px;
+      height: 76px;
+      border-radius: 16px;
+      border: 3px dashed rgba(44, 35, 24, 0.32);
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .drop-slot .slot-num {
+      color: rgba(44, 35, 24, 0.4);
+      font-size: 22px;
+    }
+
+    .drop-slot.hovered {
+      border-color: #FFFFFF;
+      border-style: solid;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .drop-slot.filled {
+      border: none;
+      background: transparent;
+    }
+
+    .period-dot {
+      color: rgba(44, 35, 24, 0.45);
+      font-size: 46px;
+    }
+
+    .period-dot.done {
+      color: #2B7A18;
+    }
+
+    .bank-zone {
+      background: transparent;
+      border: none;
+      border-top: 2.5px dashed rgba(44, 35, 24, 0.22);
+      border-radius: 0;
+      padding: 20px 8px 12px;
+      min-height: 112px;
+      gap: 12px;
+    }
+
+    .bank-zone.hovered {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: #FFFFFF;
+    }
+
+    .bank-empty-msg {
+      color: #2C2318;
+      opacity: 0.72;
+    }
+
+    /* Bigger Word Blocks */
+    .word-block {
+      min-width: 82px;
+      height: 72px;
+      padding: 6px 22px;
+      font-size: 24px;
+      border-radius: 18px;
+      box-shadow: none;
+    }
+
+    .word-phonetic {
+      font-size: 12px;
+    }
+
+    .actions-row {
+      padding-top: 4px;
+    }
+
+    .btn-amber {
+      background: #FFFFFF;
+      color: #2C2318;
+    }
+
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.78);
+      color: #2C2318;
+    }
+
+    .footer-tip {
+      padding: 0 16px 12px;
+      color: rgba(44, 35, 24, 0.68);
+    }
+
+    /* Home Screen Overlay (when clicking Back Home) */
+    .home-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: #FFC91B;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%23E5A800' stroke-width='2.2' opacity='0.22'%3E%3Cpolygon points='26,18 36,18 42,26 31,38 20,26'/%3E%3Crect x='76' y='22' width='20' height='20' rx='5' transform='rotate(15 86 32)'/%3E%3Ccircle cx='34' cy='86' r='11'/%3E%3Cpath d='M78 88l8-16 8 16z'/%3E%3C/svg%3E");
+      background-size: 132px 132px;
+      z-index: 8000;
+      display: none;
+      flex-direction: column;
+      padding: 24px 20px;
+      overflow-y: auto;
+    }
+
+    .home-overlay.show {
+      display: flex;
+      animation: fadeInBg 0.2s ease;
+    }
+
+    .home-inner {
+      width: 100%;
+      max-width: 900px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .home-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 700;
+      color: #1898F0;
+      -webkit-text-stroke: 8px #FFFFFF;
+      paint-order: stroke fill;
+      margin: 0;
+    }
+
+    .home-sub {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #3B2D1F;
+    }
+
+    .home-grid {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    .home-card {
+      flex: 1 1 200px;
+      max-width: 280px;
+      background: #FFFFFF;
+      border: 4px solid #2C2318;
+      border-radius: 0;
+      padding: 22px 18px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.12s ease;
+    }
+
+    .home-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .home-card:active {
+      transform: scale(0.97);
+    }
+
+    .home-card-icon {
+      width: 68px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      color: #FFFFFF;
+    }
+
+    .hc-all { background: #1898F0; }
+    .hc-easy { background: #58C138; }
+    .hc-medium { background: #F47B1E; }
+    .hc-hard { background: #9C6FF5; }
+
+    .home-card h3 {
+      margin: 4px 0 0;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #2C2318;
+    }
+
+    .home-card span {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #7E6B56;
+    }
+
+    @media (max-width: 640px) {
+      .clue-panel {
+        padding: 14px;
+      }
+      .clue-emoji {
+        width: 58px;
+        height: 58px;
+        font-size: 32px;
+      }
+      .word-block {
+        min-width: 68px;
+        height: 62px;
+        padding: 4px 14px;
+        font-size: 19px;
+      }
+      .drop-slot {
+        min-width: 78px;
+        height: 64px;
+      }
+      .game-card {
+        padding: 6px 12px 14px;
+      }
+    }
+
+
+    /* === STICKER COLLAGE POLISH (image_17b72b.jpg) === */
+
+    /* Clue card: crisp die-cut sticker block (white border, slight playful tilt, NO rounded corners on the sticker itself) */
+    .clue-panel {
+      background: #FFFFFF;
+      border: 5px solid #FFFFFF;
+      border-radius: 0;
+      padding: 16px 22px;
+      box-shadow: 0 3px 0 rgba(44, 35, 24, 0.14);
+      position: relative;
+    }
+
+    .clue-emoji {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: #FFF8E1;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 0 rgba(44, 35, 24, 0.12);
+      transform: rotate(-3deg);
+      font-size: 38px;
+    }
+
+    /* Bold clean cut-out sticker question text (inspired by image_17b72b.jpg) */
+    .clue-meaning {
+      display: inline-block;
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(22px, 3.2vw, 31px);
+      font-weight: 700;
+      color: #2C2318;
+      -webkit-text-stroke: 0;
+      paint-order: normal;
+      filter: none;
+      letter-spacing: 0.2px;
+      line-height: 1.2;
+      background: #FFF3B0;
+      padding: 4px 14px;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 2px 0 rgba(44, 35, 24, 0.14);
+      transform: rotate(-0.7deg);
+    }
+
+    /* Top clue pills & hint controls stay ROUNDED like all other buttons */
+    .diff-badge {
+      border-radius: 999px;
+      border: none;
+      padding: 4px 12px;
+    }
+
+    .phonetic-toggle-btn {
+      border-radius: 999px;
+      border: none;
+      background: #E8F5FE;
+      color: #1898F0;
+      padding: 10px 15px;
+      box-shadow: none;
+    }
+
+    .phonetic-toggle-btn.off {
+      background: #F1F5F9;
+      color: #64748B;
+    }
+
+    .speak-btn {
+      border-radius: 999px;
+      border: none;
+      background: #1898F0;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      box-shadow: none;
+    }
+
+    /* Answer slots keep clear, friendly number silhouettes (1, 2, 3...) */
+    .drop-slot {
+      min-width: 102px;
+      height: 78px;
+      border-radius: 14px;
+      border: 2.5px dashed rgba(44, 35, 24, 0.28);
+      background: rgba(255, 255, 255, 0.30);
+    }
+
+    .drop-slot .slot-num {
+      color: rgba(44, 35, 24, 0.38);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    /* REMOVE the dashed divider line above/around word bank */
+    .bank-zone {
+      background: transparent;
+      border: none;
+      border-top: none;
+      border-radius: 0;
+      padding: 14px 8px 12px;
+      min-height: 112px;
+      gap: 14px;
+    }
+
+    .bank-zone.hovered {
+      background: rgba(255, 255, 255, 0.22);
+      border: 2.5px dashed rgba(255, 255, 255, 0.9);
+      border-radius: 18px;
+    }
+
+    /* Die-Cut Paper Sticker Word Blocks (like image_17b72b.jpg: thick white cut-out border + slight tilt + crisp typography) */
+    .word-block {
+      min-width: 86px;
+      height: 74px;
+      padding: 6px 22px;
+      font-size: 23px;
+      border-radius: 4px;
+      border: 4.5px solid #FFFFFF;
+      box-shadow: 0 3px 0 rgba(44, 35, 24, 0.16);
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease, background 0.2s ease;
+    }
+
+    /* Subtle collage tilt in the word bank */
+    .bank-zone .word-block:nth-child(odd) {
+      transform: rotate(-2.2deg);
+    }
+    .bank-zone .word-block:nth-child(even) {
+      transform: rotate(2deg);
+    }
+    .bank-zone .word-block:nth-child(3n) {
+      transform: rotate(-1.1deg);
+    }
+
+    /* Straighten neatly when placed inside top answer slots or hovering */
+    .drop-slot .word-block {
+      transform: rotate(0deg);
+    }
+
+    .word-block:hover {
+      transform: scale(1.06) rotate(0deg) !important;
+    }
+
+    .word-block:active {
+      transform: scale(0.96) rotate(0deg) !important;
+    }
+
+    /* Sticker-collage palette inspired by image_17b72b.jpg */
+    .clr-0 { background: #F45D01; color: #FFFFFF; } /* Bold Orange */
+    .clr-1 { background: #1898F0; color: #FFFFFF; } /* Vibrant Blue */
+    .clr-2 { background: #8B5CF6; color: #FFFFFF; } /* Purple */
+    .clr-3 { background: #B8DC43; color: #2C2318; } /* Lime Sticker */
+    .clr-4 { background: #F472B6; color: #FFFFFF; } /* Pink Sticker */
+    .clr-5 { background: #2C2318; color: #FFF3B0; } /* Dark Charcoal Sticker */
+
+    .clr-3 .word-phonetic {
+      background: rgba(44, 35, 24, 0.14);
+      color: #2C2318;
+    }
+
+    .clr-5 .word-phonetic {
+      background: rgba(255, 243, 176, 0.2);
+      color: #FFF3B0;
+    }
+
+
+    /* === BIGGER MULTI-FONT STICKER TEXT === */
+    .clue-meaning {
+      font-family: 'Lilita One', 'Fredoka', sans-serif;
+      font-size: clamp(26px, 4.2vw, 38px);
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      padding: 6px 18px;
+      line-height: 1.18;
+    }
+
+    .drop-slot {
+      min-width: 112px;
+      height: 88px;
+    }
+
+    .word-block {
+      min-width: 96px;
+      height: 84px;
+      padding: 6px 24px;
+      font-size: 32px;
+      line-height: 1.02;
+      gap: 3px;
+      border: 5px solid #FFFFFF;
+    }
+
+    .word-block.hide-phonetic {
+      height: 70px;
+    }
+
+    .word-text {
+      display: block;
+      line-height: 1.02;
+    }
+
+    .word-phonetic {
+      font-family: 'Plus Jakarta Sans', sans-serif !important;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      padding: 1px 8px;
+    }
+
+    /* Different expressive sticker fonts */
+    .fnt-0 .word-text { font-family: 'Lilita One', sans-serif; font-weight: 400; letter-spacing: 0.5px; }
+    .fnt-1 .word-text { font-family: 'Chewy', cursive; font-weight: 400; font-size: 34px; letter-spacing: 0.6px; }
+    .fnt-2 .word-text { font-family: 'Bungee', sans-serif; font-weight: 400; font-size: 25px; letter-spacing: 0.4px; }
+    .fnt-3 .word-text { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 33px; }
+    .fnt-4 .word-text { font-family: 'Righteous', sans-serif; font-weight: 400; font-size: 29px; letter-spacing: 0.4px; }
+    .fnt-5 .word-text { font-family: 'Patrick Hand', cursive; font-weight: 400; font-size: 37px; letter-spacing: 0.3px; }
+
+    @media (max-width: 640px) {
+      .clue-meaning {
+        font-size: 24px;
+        padding: 5px 14px;
+      }
+      .word-block {
+        min-width: 78px;
+        height: 72px;
+        padding: 4px 16px;
+        font-size: 26px;
+      }
+      .fnt-1 .word-text { font-size: 28px; }
+      .fnt-2 .word-text { font-size: 20px; }
+      .fnt-3 .word-text { font-size: 26px; }
+      .fnt-4 .word-text { font-size: 23px; }
+      .fnt-5 .word-text { font-size: 30px; }
+      .drop-slot {
+        min-width: 88px;
+        height: 74px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="confetti-layer" id="confettiLayer"></div>
+
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="top-left-cluster">
+        <button class="back-home-btn" id="backHomeBtn" type="button" title="Kembali ke Beranda" aria-label="Kembali ke Beranda">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+        <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 64 64" fill="none">
+            <circle cx="17" cy="17" r="9" fill="#FFFFFF"/>
+            <circle cx="47" cy="17" r="9" fill="#FFFFFF"/>
+            <ellipse cx="32" cy="36" rx="22" ry="19" fill="#FFFFFF"/>
+            <circle cx="19" cy="39" r="6" fill="#CBEAFF"/>
+            <circle cx="45" cy="39" r="6" fill="#CBEAFF"/>
+            <circle cx="25" cy="32" r="2.8" fill="#3B2D1F"/>
+            <path d="M36 30.5L41 32.5L36 34.5" stroke="#3B2D1F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <ellipse cx="32" cy="37" rx="3.8" ry="2.6" fill="#3B2D1F"/>
+            <path d="M27.5 41.5C29 45 35 45 36.5 41.5" stroke="#3B2D1F" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Susun Kata Inggris</h1>
+          <span>Game Drag &amp; Drop · Kelas 1 SD</span>
+        </div>
+      </div>
+      </div>
+
+      <div class="stats-group">
+        <div class="stat-pill" title="Total bintang">
+          <span>⭐</span>
+          <span id="starsCount">0</span>
+        </div>
+        <div class="stat-pill streak" title="Benar berturut-turut">
+          <span>🔥</span>
+          <span id="streakCount">0</span>
+        </div>
+        <button class="icon-btn" id="soundToggleBtn" type="button" title="Suara aktif" aria-label="Toggle suara">
+          <svg id="soundIconOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="soundIconOff" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Level Selector & Progress -->
+    <div class="controls-row">
+      <div class="level-tabs" role="tablist" aria-label="Pilih level kesulitan">
+        <button class="level-tab active" data-level="all" type="button">Semua (100)</button>
+        <button class="level-tab" data-level="easy" type="button">Mudah (35)</button>
+        <button class="level-tab" data-level="medium" type="button">Sedang (35)</button>
+        <button class="level-tab" data-level="hard" type="button">Jagoan (30)</button>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-label" id="progressLabel">1 / 12</span>
+      </div>
+    </div>
+
+    <!-- Main Game Card -->
+    <main class="game-card">
+      <!-- Clue Panel -->
+      <section class="clue-panel">
+        <div class="clue-left">
+          <div class="clue-emoji" id="clueEmoji" aria-hidden="true">🏫</div>
+          <div class="clue-info">
+            <div class="clue-badge-row">
+              <span class="diff-badge diff-easy" id="diffBadge">Mudah</span>
+              <span class="clue-label">Susun kalimat untuk arti ini:</span>
+            </div>
+            <div class="clue-meaning" id="clueMeaning">Aku pergi ke sekolah.</div>
+            <div class="clue-phonetic-line" id="cluePhoneticLine">🗣️ Cara baca: <span id="cluePhoneticText"></span></div>
+          </div>
+        </div>
+
+        <div class="clue-actions">
+          <button class="phonetic-toggle-btn" id="phoneticToggleBtn" type="button" title="Tampilkan atau sembunyikan cara baca">
+            <span>🗣️</span>
+            <span>Bacaan: ON</span>
+          </button>
+          <button class="speak-btn" id="speakBtn" type="button" title="Dengar pengucapan bahasa Inggris">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <span class="txt">Dengar</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Top Answer Area -->
+      <section>
+        <div class="zone-header">
+          <div class="zone-title">
+            <span>🎯</span>
+            <span>Area Susun Kalimat (Urutkan dari Kiri ke Kanan)</span>
+          </div>
+          <span class="zone-tip" id="slotCounter">0 / 4 kata</span>
+        </div>
+        <div class="answer-zone" id="answerZone" aria-label="Area menaruh kata"></div>
+      </section>
+
+      <!-- Bottom Word Bank -->
+      <section>
+        <div class="zone-header">
+          <div class="zone-title">
+            <span>🧩</span>
+            <span>Balok Kata Acak</span>
+          </div>
+          <span class="zone-tip">Seret ke atas atau klik katanya!</span>
+        </div>
+        <div class="bank-zone" id="bankZone" aria-label="Daftar kata acak"></div>
+      </section>
+
+      <!-- Feedback Banner -->
+      <div class="feedback-bar" id="feedbackBar" role="status" aria-live="polite">
+        <span id="feedbackText"></span>
+        <span id="feedbackStars"></span>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions-row">
+        <div class="actions-secondary">
+          <button class="btn btn-amber" id="hintBtn" type="button">
+            <span>💡</span>
+            <span>Petunjuk</span>
+          </button>
+          <button class="btn btn-soft" id="shuffleBtn" type="button">
+            <span>🔀</span>
+            <span>Acak Ulang</span>
+          </button>
+          <button class="btn btn-soft" id="resetBtn" type="button">
+            <span>↩️</span>
+            <span>Reset</span>
+          </button>
+        </div>
+
+        <button class="btn btn-primary" id="mainActionBtn" type="button">
+          <span>✅</span>
+          <span>Cek Jawaban</span>
+        </button>
+      </div>
+    </main>
+
+    <div class="footer-tip">
+      Tips: Tarik balok ke kotak di atas, tukar posisinya, atau cukup ketuk balok untuk langsung mengisi kotak kosong.
+    </div>
+  </div>
+
+  <!-- Home Menu Overlay -->
+  <div class="home-overlay" id="homeOverlay" role="dialog" aria-modal="true" aria-labelledby="homeTitle">
+    <div class="home-inner">
+      <h2 class="home-title" id="homeTitle">Susun Kata Inggris</h2>
+      <p class="home-sub">Pilih level bermain — urutan soal selalu diacak seru setiap mulai!</p>
+      <div class="home-grid">
+        <button class="home-card" type="button" data-home-level="all">
+          <div class="home-card-icon hc-all">🌟</div>
+          <h3>Semua (100)</h3>
+          <span>Gabungan semua level acak</span>
+        </button>
+        <button class="home-card" type="button" data-home-level="easy">
+          <div class="home-card-icon hc-easy">🐣</div>
+          <h3>Mudah (35)</h3>
+          <span>3–4 kata simpel</span>
+        </button>
+        <button class="home-card" type="button" data-home-level="medium">
+          <div class="home-card-icon hc-medium">🚀</div>
+          <h3>Sedang (35)</h3>
+          <span>4–5 kata harian</span>
+        </button>
+        <button class="home-card" type="button" data-home-level="hard">
+          <div class="home-card-icon hc-hard">🏆</div>
+          <h3>Jagoan (30)</h3>
+          <span>5–6 kata lengkap</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Celebration Success Popup -->
+  <div class="celebrate-overlay" id="celebrateModal" role="dialog" aria-modal="true" aria-labelledby="celebrateTitle">
+    <div class="celebrate-rays" aria-hidden="true"></div>
+    <div class="celebrate-bg-gems" aria-hidden="true"></div>
+    <div class="celebrate-content">
+      <h2 class="celebrate-title" id="celebrateTitle">Hebat Sekali!</h2>
+
+      <div class="celebrate-stage">
+        <svg class="celebrate-svg" viewBox="0 0 380 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Sparkles -->
+          <g fill="#FFFFFF">
+            <path d="M126 52l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8z" opacity="0.9"/>
+            <path d="M254 44l2.2 6 6 2.2-6 2.2-2.2 6-2.2-6-6-2.2 6-2.2 2.2-6z" opacity="0.85"/>
+            <circle cx="142" cy="84" r="3" opacity="0.7"/>
+            <circle cx="242" cy="96" r="2.8" opacity="0.75"/>
+          </g>
+
+          <!-- Treasure Chest Open Lid -->
+          <rect x="143" y="102" width="94" height="32" rx="10" fill="#E89D24"/>
+          <rect x="147" y="106" width="86" height="24" rx="7" fill="#FBC13A"/>
+          <rect x="155" y="114" width="70" height="8" rx="4" fill="#9E5E0E" opacity="0.28"/>
+
+          <!-- Floating Diamond -->
+          <g class="diamond-float">
+            <polygon points="154,54 226,54 246,80 190,136 134,80" fill="#63E5F2"/>
+            <polygon points="154,54 190,54 176,80 134,80" fill="#9FF2FB"/>
+            <polygon points="190,54 226,54 246,80 204,80" fill="#46CEDF"/>
+            <polygon points="176,80 204,80 190,136" fill="#4DD9E8"/>
+            <polygon points="134,80 176,80 190,136" fill="#7CEAF6"/>
+            <polygon points="204,80 246,80 190,136" fill="#31BBD0"/>
+            <polygon points="154,54 190,54 176,80" fill="#C9FAFF" opacity="0.75"/>
+          </g>
+
+          <!-- Treasure Chest Front Base -->
+          <rect x="142" y="128" width="96" height="60" rx="12" fill="#F6B232"/>
+          <rect x="142" y="138" width="96" height="6" fill="#E0941B"/>
+          <rect x="142" y="156" width="96" height="5" fill="#E0941B"/>
+          <rect x="142" y="172" width="96" height="6" fill="#E0941B"/>
+          <rect x="142" y="128" width="12" height="60" rx="4" fill="#E49A1F"/>
+          <rect x="226" y="128" width="12" height="60" rx="4" fill="#E49A1F"/>
+          <!-- Chest Lock -->
+          <rect x="176" y="136" width="28" height="28" rx="9" fill="#FFDC62"/>
+          <circle cx="190" cy="147" r="4.5" fill="#9E5E0E"/>
+          <rect x="187.5" y="149" width="5" height="8" rx="2.5" fill="#9E5E0E"/>
+
+          <!-- Left Character: Happy Blue Panda with Trumpet -->
+          <g transform="translate(18, 92)">
+            <!-- Feet -->
+            <ellipse cx="42" cy="91" rx="8" ry="5" fill="#1D3557"/>
+            <ellipse cx="62" cy="91" rx="8" ry="5" fill="#1D3557"/>
+            <!-- Body -->
+            <ellipse cx="52" cy="74" rx="19" ry="18" fill="#1C7CE8"/>
+            <ellipse cx="54" cy="75" rx="12" ry="12" fill="#FFFFFF"/>
+            <!-- Ears -->
+            <circle cx="28" cy="24" r="10" fill="#1C3D7A"/>
+            <circle cx="72" cy="24" r="10" fill="#1C3D7A"/>
+            <!-- Head -->
+            <ellipse cx="50" cy="44" rx="28" ry="23" fill="#1C7CE8"/>
+            <ellipse cx="53" cy="48" rx="22" ry="17" fill="#FFFFFF"/>
+            <!-- Happy Eyes -->
+            <path d="M40 43L46 46L40 49" stroke="#1C2E5E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M64 43L58 46L64 49" stroke="#1C2E5E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Blush -->
+            <circle cx="38" cy="53" r="4" fill="#B8DEFF"/>
+            <circle cx="67" cy="53" r="4" fill="#B8DEFF"/>
+            <!-- Trumpet -->
+            <polygon points="62,55 98,42 98,66" fill="#FFD13B"/>
+            <ellipse cx="98" cy="54" rx="5" ry="12" fill="#F2AA1B"/>
+            <circle cx="59" cy="56" r="5" fill="#1C7CE8"/>
+          </g>
+
+          <!-- Right Character: Happy Yellow Bee holding Mini Diamond -->
+          <g transform="translate(268, 96)">
+            <!-- Wings -->
+            <ellipse cx="38" cy="22" rx="12" ry="7" transform="rotate(-25 38 22)" fill="#E3F6FF" opacity="0.9"/>
+            <ellipse cx="56" cy="22" rx="12" ry="7" transform="rotate(25 56 22)" fill="#E3F6FF" opacity="0.9"/>
+            <!-- Body -->
+            <ellipse cx="47" cy="64" rx="16" ry="12" fill="#FFD13B"/>
+            <rect x="33" y="59" width="28" height="4.5" rx="2" fill="#3B2D1F"/>
+            <rect x="35" y="67" width="24" height="4.5" rx="2" fill="#3B2D1F"/>
+            <!-- Head -->
+            <circle cx="47" cy="40" r="21" fill="#FFD13B"/>
+            <circle cx="47" cy="42" r="16.5" fill="#FFF8E1"/>
+            <!-- Happy Eyes -->
+            <path d="M36 37L41 40L36 43" stroke="#3B2D1F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M58 37L53 40L58 43" stroke="#3B2D1F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Smile -->
+            <path d="M43 46C45 49 49 49 51 46" stroke="#F47B1E" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Mini Diamond -->
+            <polygon points="10,48 26,48 32,56 18,70 4,56" fill="#63E5F2"/>
+            <polygon points="10,48 26,48 18,56" fill="#C9FAFF"/>
+          </g>
+        </svg>
+        <div class="celebrate-reward-badge" id="celebrateRewardBadge">+3</div>
+      </div>
+
+      <div class="celebrate-sentence-pill">
+        <div class="celebrate-en" id="celebrateSentenceEn">I go to school.</div>
+        <div class="celebrate-ph" id="celebrateSentencePh">Dibaca: ai go tu skul</div>
+        <div class="celebrate-id" id="celebrateSentenceId">Aku pergi ke sekolah.</div>
+      </div>
+
+      <div class="celebrate-actions">
+        <button class="celebrate-btn-speak" id="celebrateSpeakBtn" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <span>Dengar</span>
+        </button>
+        <button class="celebrate-btn-next" id="celebrateNextBtn" type="button">
+          <span>Lanjutkan</span>
+          <span>➜</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Completion Modal -->
+  <div class="modal-overlay" id="summaryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="trophy-badge" id="modalEmoji">🏆</div>
+      <h2 id="modalTitle">Hebat Sekali!</h2>
+      <p id="modalDesc">Kamu sudah menyelesaikan semua kalimat bahasa Inggris di level ini.</p>
+      <div class="modal-stats">
+        <div class="modal-stat-box">
+          <div class="val" id="modalStars">0</div>
+          <div class="lbl">Total Bintang</div>
+        </div>
+        <div class="modal-stat-box">
+          <div class="val" id="modalSolved">0/0</div>
+          <div class="lbl">Kalimat Benar</div>
+        </div>
+        <div class="modal-stat-box">
+          <div class="val" id="modalPerfect">0</div>
+          <div class="lbl">Sekali Coba</div>
+        </div>
+      </div>
+      <button class="btn btn-success" id="playAgainBtn" type="button" style="width:100%;">
+        <span>🚀</span>
+        <span>Main Lagi</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Grounded Grade 1 SD English sentence bank
+      const ALL_SENTENCES = [
+        {"id": 1, "level": "easy", "levelLabel": "Mudah", "emoji": "🏫", "words": ["I", "go", "to", "school"], "phonetics": ["ai", "go", "tu", "skul"], "meaning": "Aku pergi ke sekolah."},
+        {"id": 2, "level": "easy", "levelLabel": "Mudah", "emoji": "🐱", "words": ["I", "have", "a", "cat"], "phonetics": ["ai", "hev", "e", "ket"], "meaning": "Aku punya seekor kucing."},
+        {"id": 3, "level": "easy", "levelLabel": "Mudah", "emoji": "📚", "words": ["This", "is", "my", "book"], "phonetics": ["dis", "is", "mai", "buk"], "meaning": "Ini adalah buku saya."},
+        {"id": 4, "level": "easy", "levelLabel": "Mudah", "emoji": "🍎", "words": ["She", "likes", "red", "apples"], "phonetics": ["syi", "laiks", "red", "e-pels"], "meaning": "Dia suka apel merah."},
+        {"id": 5, "level": "easy", "levelLabel": "Mudah", "emoji": "🐶", "words": ["The", "dog", "is", "big"], "phonetics": ["de", "dog", "is", "big"], "meaning": "Anjing itu besar."},
+        {"id": 6, "level": "easy", "levelLabel": "Mudah", "emoji": "😊", "words": ["I", "am", "very", "happy"], "phonetics": ["ai", "em", "ve-ri", "he-pi"], "meaning": "Aku sangat senang."},
+        {"id": 7, "level": "easy", "levelLabel": "Mudah", "emoji": "🥛", "words": ["I", "like", "white", "milk"], "phonetics": ["ai", "laik", "wait", "milk"], "meaning": "Aku suka susu putih."},
+        {"id": 8, "level": "easy", "levelLabel": "Mudah", "emoji": "🍌", "words": ["This", "is", "a", "banana"], "phonetics": ["dis", "is", "e", "be-na-na"], "meaning": "Ini adalah sebuah pisang."},
+        {"id": 9, "level": "easy", "levelLabel": "Mudah", "emoji": "☀️", "words": ["The", "sun", "is", "hot"], "phonetics": ["de", "san", "is", "hot"], "meaning": "Matahari itu panas."},
+        {"id": 10, "level": "easy", "levelLabel": "Mudah", "emoji": "🐟", "words": ["Fish", "swim", "in", "water"], "phonetics": ["fisy", "swim", "in", "wo-ter"], "meaning": "Ikan berenang di air."},
+        {"id": 11, "level": "easy", "levelLabel": "Mudah", "emoji": "✏️", "words": ["I", "have", "two", "pencils"], "phonetics": ["ai", "hev", "tu", "pen-sils"], "meaning": "Aku punya dua pensil."},
+        {"id": 12, "level": "easy", "levelLabel": "Mudah", "emoji": "🌸", "words": ["The", "flower", "is", "pink"], "phonetics": ["de", "flau-er", "is", "pink"], "meaning": "Bunga itu berwarna merah muda."},
+        {"id": 13, "level": "easy", "levelLabel": "Mudah", "emoji": "👋", "words": ["Good", "morning", "my", "friend"], "phonetics": ["gud", "mor-ning", "mai", "frend"], "meaning": "Selamat pagi temanku."},
+        {"id": 14, "level": "easy", "levelLabel": "Mudah", "emoji": "🚗", "words": ["Dad", "drives", "a", "car"], "phonetics": ["ded", "draivs", "e", "kar"], "meaning": "Ayah mengendarai sebuah mobil."},
+        {"id": 15, "level": "easy", "levelLabel": "Mudah", "emoji": "🛏️", "words": ["I", "sleep", "at", "night"], "phonetics": ["ai", "slip", "et", "nait"], "meaning": "Aku tidur di malam hari."},
+        {"id": 16, "level": "easy", "levelLabel": "Mudah", "emoji": "🎈", "words": ["The", "balloon", "is", "blue"], "phonetics": ["de", "be-lun", "is", "blu"], "meaning": "Balon itu berwarna biru."},
+        {"id": 17, "level": "easy", "levelLabel": "Mudah", "emoji": "🍊", "words": ["I", "eat", "an", "orange"], "phonetics": ["ai", "it", "en", "o-renj"], "meaning": "Aku makan sebuah jeruk."},
+        {"id": 18, "level": "easy", "levelLabel": "Mudah", "emoji": "🦆", "words": ["The", "duck", "is", "yellow"], "phonetics": ["de", "dak", "is", "ye-lo"], "meaning": "Bebek itu berwarna kuning."},
+        {"id": 19, "level": "easy", "levelLabel": "Mudah", "emoji": "👩", "words": ["She", "is", "my", "mom"], "phonetics": ["syi", "is", "mai", "mam"], "meaning": "Dia adalah ibuku."},
+        {"id": 20, "level": "easy", "levelLabel": "Mudah", "emoji": "👨", "words": ["He", "is", "my", "dad"], "phonetics": ["hi", "is", "mai", "ded"], "meaning": "Dia adalah ayahku."},
+        {"id": 21, "level": "easy", "levelLabel": "Mudah", "emoji": "💧", "words": ["I", "drink", "clean", "water"], "phonetics": ["ai", "drink", "klin", "wo-ter"], "meaning": "Aku minum air bersih."},
+        {"id": 22, "level": "easy", "levelLabel": "Mudah", "emoji": "🐸", "words": ["The", "frog", "is", "green"], "phonetics": ["de", "frog", "is", "grin"], "meaning": "Katak itu berwarna hijau."},
+        {"id": 23, "level": "easy", "levelLabel": "Mudah", "emoji": "🎒", "words": ["My", "bag", "is", "heavy"], "phonetics": ["mai", "beg", "is", "he-vi"], "meaning": "Tasku berat."},
+        {"id": 24, "level": "easy", "levelLabel": "Mudah", "emoji": "🐰", "words": ["Rabbits", "like", "eating", "carrots"], "phonetics": ["re-bits", "laik", "i-ting", "ke-rots"], "meaning": "Kelinci suka makan wortel."},
+        {"id": 25, "level": "easy", "levelLabel": "Mudah", "emoji": "🌙", "words": ["I", "see", "the", "moon"], "phonetics": ["ai", "si", "de", "mun"], "meaning": "Aku melihat bulan."},
+        {"id": 26, "level": "easy", "levelLabel": "Mudah", "emoji": "⭐", "words": ["The", "star", "is", "pretty"], "phonetics": ["de", "star", "is", "pri-ti"], "meaning": "Bintang itu cantik."},
+        {"id": 27, "level": "easy", "levelLabel": "Mudah", "emoji": "🍞", "words": ["We", "eat", "fresh", "bread"], "phonetics": ["wi", "it", "fresy", "bred"], "meaning": "Kami makan roti segar."},
+        {"id": 28, "level": "easy", "levelLabel": "Mudah", "emoji": "⚽", "words": ["I", "kick", "the", "ball"], "phonetics": ["ai", "kik", "de", "bol"], "meaning": "Aku menendang bola."},
+        {"id": 29, "level": "easy", "levelLabel": "Mudah", "emoji": "🪑", "words": ["Please", "sit", "down", "here"], "phonetics": ["plis", "sit", "daun", "hir"], "meaning": "Silakan duduk di sini."},
+        {"id": 30, "level": "easy", "levelLabel": "Mudah", "emoji": "🚪", "words": ["Open", "the", "front", "door"], "phonetics": ["o-pen", "de", "frant", "dor"], "meaning": "Buka pintu depan."},
+        {"id": 31, "level": "easy", "levelLabel": "Mudah", "emoji": "👏", "words": ["Clap", "your", "hands", "now"], "phonetics": ["klep", "yor", "hends", "nau"], "meaning": "Tepuk tanganmu sekarang."},
+        {"id": 32, "level": "easy", "levelLabel": "Mudah", "emoji": "👀", "words": ["I", "have", "two", "eyes"], "phonetics": ["ai", "hev", "tu", "ais"], "meaning": "Aku punya dua mata."},
+        {"id": 33, "level": "easy", "levelLabel": "Mudah", "emoji": "👃", "words": ["I", "have", "one", "nose"], "phonetics": ["ai", "hev", "wan", "nos"], "meaning": "Aku punya satu hidung."},
+        {"id": 34, "level": "easy", "levelLabel": "Mudah", "emoji": "🧼", "words": ["Wash", "your", "dirty", "hands"], "phonetics": ["wosy", "yor", "der-ti", "hends"], "meaning": "Cuci tanganmu yang kotor."},
+        {"id": 35, "level": "easy", "levelLabel": "Mudah", "emoji": "😊", "words": ["You", "are", "very", "kind"], "phonetics": ["yu", "ar", "ve-ri", "kaind"], "meaning": "Kamu sangat baik."},
+        {"id": 36, "level": "medium", "levelLabel": "Sedang", "emoji": "☀️", "words": ["The", "sun", "is", "very", "bright"], "phonetics": ["de", "san", "is", "ve-ri", "brait"], "meaning": "Matahari sangat terang."},
+        {"id": 37, "level": "medium", "levelLabel": "Sedang", "emoji": "🥛", "words": ["I", "drink", "milk", "every", "day"], "phonetics": ["ai", "drink", "milk", "ev-ri", "dei"], "meaning": "Aku minum susu setiap hari."},
+        {"id": 38, "level": "medium", "levelLabel": "Sedang", "emoji": "⚽", "words": ["He", "plays", "with", "a", "ball"], "phonetics": ["hi", "pleis", "wit", "e", "bol"], "meaning": "Dia bermain dengan bola."},
+        {"id": 39, "level": "medium", "levelLabel": "Sedang", "emoji": "🪑", "words": ["We", "sit", "on", "the", "chair"], "phonetics": ["wi", "sit", "on", "de", "cer"], "meaning": "Kami duduk di atas kursi."},
+        {"id": 40, "level": "medium", "levelLabel": "Sedang", "emoji": "🍚", "words": ["I", "eat", "rice", "every", "morning"], "phonetics": ["ai", "it", "rais", "ev-ri", "mor-ning"], "meaning": "Aku makan nasi setiap pagi."},
+        {"id": 41, "level": "medium", "levelLabel": "Sedang", "emoji": "🐱", "words": ["The", "cat", "sleeps", "under", "tables"], "phonetics": ["de", "ket", "slips", "an-der", "tei-bels"], "meaning": "Kucing itu tidur di bawah meja."},
+        {"id": 42, "level": "medium", "levelLabel": "Sedang", "emoji": "📚", "words": ["She", "reads", "a", "nice", "story"], "phonetics": ["syi", "rids", "e", "nais", "sto-ri"], "meaning": "Dia membaca cerita yang bagus."},
+        {"id": 43, "level": "medium", "levelLabel": "Sedang", "emoji": "🎨", "words": ["I", "can", "draw", "a", "house"], "phonetics": ["ai", "ken", "dro", "e", "haus"], "meaning": "Aku bisa menggambar sebuah rumah."},
+        {"id": 44, "level": "medium", "levelLabel": "Sedang", "emoji": "🎵", "words": ["We", "sing", "a", "happy", "song"], "phonetics": ["wi", "sing", "e", "he-pi", "song"], "meaning": "Kami menyanyikan lagu yang gembira."},
+        {"id": 45, "level": "medium", "levelLabel": "Sedang", "emoji": "🌳", "words": ["The", "big", "tree", "is", "tall"], "phonetics": ["de", "big", "tri", "is", "tol"], "meaning": "Pohon besar itu tinggi."},
+        {"id": 46, "level": "medium", "levelLabel": "Sedang", "emoji": "🚲", "words": ["I", "ride", "my", "new", "bike"], "phonetics": ["ai", "raid", "mai", "nyu", "baik"], "meaning": "Aku naik sepeda baruku."},
+        {"id": 47, "level": "medium", "levelLabel": "Sedang", "emoji": "🖌️", "words": ["They", "paint", "with", "bright", "colors"], "phonetics": ["dei", "peint", "wit", "brait", "ka-lers"], "meaning": "Mereka melukis dengan warna cerah."},
+        {"id": 48, "level": "medium", "levelLabel": "Sedang", "emoji": "🌧️", "words": ["It", "is", "raining", "outside", "now"], "phonetics": ["it", "is", "rei-ning", "aut-said", "nau"], "meaning": "Sekarang sedang hujan di luar."},
+        {"id": 49, "level": "medium", "levelLabel": "Sedang", "emoji": "☂️", "words": ["I", "bring", "a", "red", "umbrella"], "phonetics": ["ai", "bring", "e", "red", "am-bre-la"], "meaning": "Aku membawa payung merah."},
+        {"id": 50, "level": "medium", "levelLabel": "Sedang", "emoji": "👟", "words": ["My", "shoes", "are", "very", "clean"], "phonetics": ["mai", "syus", "ar", "ve-ri", "klin"], "meaning": "Sepatuku sangat bersih."},
+        {"id": 51, "level": "medium", "levelLabel": "Sedang", "emoji": "🐦", "words": ["The", "bird", "sits", "on", "trees"], "phonetics": ["de", "berd", "sits", "on", "tris"], "meaning": "Burung itu hinggap di pohon."},
+        {"id": 52, "level": "medium", "levelLabel": "Sedang", "emoji": "🛏️", "words": ["Please", "clean", "your", "small", "room"], "phonetics": ["plis", "klin", "yor", "smol", "rum"], "meaning": "Tolong bersihkan kamarmu yang kecil."},
+        {"id": 53, "level": "medium", "levelLabel": "Sedang", "emoji": "🦷", "words": ["I", "brush", "my", "white", "teeth"], "phonetics": ["ai", "brasy", "mai", "wait", "tit"], "meaning": "Aku menyikat gigiku yang putih."},
+        {"id": 54, "level": "medium", "levelLabel": "Sedang", "emoji": "👩‍🏫", "words": ["My", "teacher", "is", "very", "nice"], "phonetics": ["mai", "ti-cer", "is", "ve-ri", "nais"], "meaning": "Guruku sangat ramah."},
+        {"id": 55, "level": "medium", "levelLabel": "Sedang", "emoji": "🎂", "words": ["Today", "is", "my", "happy", "birthday"], "phonetics": ["tu-dei", "is", "mai", "he-pi", "bert-dei"], "meaning": "Hari ini adalah hari ulang tahunku."},
+        {"id": 56, "level": "medium", "levelLabel": "Sedang", "emoji": "🏃", "words": ["The", "boys", "run", "very", "fast"], "phonetics": ["de", "bois", "ran", "ve-ri", "fest"], "meaning": "Anak-anak laki-laki itu berlari sangat cepat."},
+        {"id": 57, "level": "medium", "levelLabel": "Sedang", "emoji": "🦋", "words": ["A", "butterfly", "flies", "near", "flowers"], "phonetics": ["e", "ba-ter-flai", "flais", "nir", "flau-ers"], "meaning": "Seekor kupu-kupu terbang di dekat bunga."},
+        {"id": 58, "level": "medium", "levelLabel": "Sedang", "emoji": "🍦", "words": ["I", "want", "sweet", "ice", "cream"], "phonetics": ["ai", "wont", "swit", "ais", "krim"], "meaning": "Aku mau es krim yang manis."},
+        {"id": 59, "level": "medium", "levelLabel": "Sedang", "emoji": "✏️", "words": ["She", "writes", "in", "her", "book"], "phonetics": ["syi", "raits", "in", "her", "buk"], "meaning": "Dia menulis di bukunya."},
+        {"id": 60, "level": "medium", "levelLabel": "Sedang", "emoji": "⏰", "words": ["I", "wake", "up", "very", "early"], "phonetics": ["ai", "weik", "ap", "ve-ri", "er-li"], "meaning": "Aku bangun sangat pagi."},
+        {"id": 61, "level": "medium", "levelLabel": "Sedang", "emoji": "🏊", "words": ["He", "can", "swim", "very", "well"], "phonetics": ["hi", "ken", "swim", "ve-ri", "wel"], "meaning": "Dia bisa berenang dengan sangat baik."},
+        {"id": 62, "level": "medium", "levelLabel": "Sedang", "emoji": "🥤", "words": ["The", "orange", "juice", "is", "cold"], "phonetics": ["de", "o-renj", "jus", "is", "kold"], "meaning": "Jus jeruk itu dingin."},
+        {"id": 63, "level": "medium", "levelLabel": "Sedang", "emoji": "🐘", "words": ["An", "elephant", "has", "big", "ears"], "phonetics": ["en", "e-le-fant", "hes", "big", "irs"], "meaning": "Gajah punya telinga yang besar."},
+        {"id": 64, "level": "medium", "levelLabel": "Sedang", "emoji": "🦒", "words": ["The", "giraffe", "has", "long", "legs"], "phonetics": ["de", "ji-raf", "hes", "long", "legs"], "meaning": "Jerapah punya kaki yang panjang."},
+        {"id": 65, "level": "medium", "levelLabel": "Sedang", "emoji": "🐻", "words": ["I", "love", "my", "brown", "teddy"], "phonetics": ["ai", "lav", "mai", "braun", "te-di"], "meaning": "Aku sayang boneka beruang cokelatku."},
+        {"id": 66, "level": "medium", "levelLabel": "Sedang", "emoji": "🎒", "words": ["Put", "your", "book", "in", "bags"], "phonetics": ["put", "yor", "buk", "in", "begs"], "meaning": "Masukkan bukumu ke dalam tas."},
+        {"id": 67, "level": "medium", "levelLabel": "Sedang", "emoji": "🤝", "words": ["We", "help", "our", "good", "friends"], "phonetics": ["wi", "help", "au-er", "gud", "frends"], "meaning": "Kami membantu teman-teman baik kami."},
+        {"id": 68, "level": "medium", "levelLabel": "Sedang", "emoji": "🍎", "words": ["Two", "apples", "are", "on", "plates"], "phonetics": ["tu", "e-pels", "ar", "on", "pleits"], "meaning": "Dua apel ada di atas piring."},
+        {"id": 69, "level": "medium", "levelLabel": "Sedang", "emoji": "🌈", "words": ["Look", "at", "the", "pretty", "rainbow"], "phonetics": ["luk", "et", "de", "pri-ti", "rein-bo"], "meaning": "Lihatlah pelangi yang cantik itu."},
+        {"id": 70, "level": "medium", "levelLabel": "Sedang", "emoji": "🎉", "words": ["Let", "us", "play", "a", "game"], "phonetics": ["let", "as", "plei", "e", "geim"], "meaning": "Ayo kita bermain sebuah permainan."},
+        {"id": 71, "level": "hard", "levelLabel": "Jagoan", "emoji": "🍚", "words": ["My", "mom", "cooks", "rice", "for", "lunch"], "phonetics": ["mai", "mam", "kuks", "rais", "for", "lanc"], "meaning": "Ibuku memasak nasi untuk makan siang."},
+        {"id": 72, "level": "hard", "levelLabel": "Jagoan", "emoji": "🐦", "words": ["The", "little", "bird", "can", "fly", "high"], "phonetics": ["de", "li-tel", "berd", "ken", "flai", "hai"], "meaning": "Burung kecil itu bisa terbang tinggi."},
+        {"id": 73, "level": "hard", "levelLabel": "Jagoan", "emoji": "🧼", "words": ["I", "wash", "my", "hands", "before", "eating"], "phonetics": ["ai", "wosy", "mai", "hends", "bi-for", "i-ting"], "meaning": "Aku mencuci tangan sebelum makan."},
+        {"id": 74, "level": "hard", "levelLabel": "Jagoan", "emoji": "🏡", "words": ["They", "read", "a", "book", "at", "home"], "phonetics": ["dei", "rid", "e", "buk", "et", "hom"], "meaning": "Mereka membaca buku di rumah."},
+        {"id": 75, "level": "hard", "levelLabel": "Jagoan", "emoji": "🏫", "words": ["I", "walk", "to", "school", "with", "friends"], "phonetics": ["ai", "wok", "tu", "skul", "wit", "frends"], "meaning": "Aku berjalan ke sekolah bersama teman."},
+        {"id": 76, "level": "hard", "levelLabel": "Jagoan", "emoji": "🐶", "words": ["The", "happy", "dog", "runs", "very", "fast"], "phonetics": ["de", "he-pi", "dog", "rans", "ve-ri", "fest"], "meaning": "Anjing yang senang itu berlari cepat."},
+        {"id": 77, "level": "hard", "levelLabel": "Jagoan", "emoji": "🍳", "words": ["We", "eat", "eggs", "for", "our", "breakfast"], "phonetics": ["wi", "it", "egs", "for", "au-er", "brek-fest"], "meaning": "Kami makan telur untuk sarapan kami."},
+        {"id": 78, "level": "hard", "levelLabel": "Jagoan", "emoji": "🐱", "words": ["My", "cute", "cat", "loves", "drinking", "milk"], "phonetics": ["mai", "kyut", "ket", "lavs", "drin-king", "milk"], "meaning": "Kucing lucuku suka minum susu."},
+        {"id": 79, "level": "hard", "levelLabel": "Jagoan", "emoji": "📚", "words": ["She", "puts", "her", "books", "in", "order"], "phonetics": ["syi", "puts", "her", "buks", "in", "or-der"], "meaning": "Dia merapikan buku-bukunya dengan teratur."},
+        {"id": 80, "level": "hard", "levelLabel": "Jagoan", "emoji": "🌻", "words": ["We", "water", "the", "flowers", "every", "morning"], "phonetics": ["wi", "wo-ter", "de", "flau-ers", "ev-ri", "mor-ning"], "meaning": "Kami menyiram bunga setiap pagi."},
+        {"id": 81, "level": "hard", "levelLabel": "Jagoan", "emoji": "⚽", "words": ["The", "children", "play", "soccer", "in", "parks"], "phonetics": ["de", "cil-dren", "plei", "so-ker", "in", "parks"], "meaning": "Anak-anak bermain sepak bola di taman."},
+        {"id": 82, "level": "hard", "levelLabel": "Jagoan", "emoji": "✏️", "words": ["I", "draw", "a", "big", "blue", "whale"], "phonetics": ["ai", "dro", "e", "big", "blu", "weil"], "meaning": "Aku menggambar paus biru yang besar."},
+        {"id": 83, "level": "hard", "levelLabel": "Jagoan", "emoji": "👨‍👩‍👧", "words": ["I", "love", "my", "dad", "and", "mom"], "phonetics": ["ai", "lav", "mai", "ded", "en", "mam"], "meaning": "Aku sayang ayah dan ibuku."},
+        {"id": 84, "level": "hard", "levelLabel": "Jagoan", "emoji": "🌙", "words": ["The", "moon", "shines", "in", "the", "sky"], "phonetics": ["de", "mun", "syains", "in", "de", "skai"], "meaning": "Bulan bersinar di langit."},
+        {"id": 85, "level": "hard", "levelLabel": "Jagoan", "emoji": "🐟", "words": ["Five", "little", "fish", "swim", "very", "fast"], "phonetics": ["faiv", "li-tel", "fisy", "swim", "ve-ri", "fest"], "meaning": "Lima ikan kecil berenang sangat cepat."},
+        {"id": 86, "level": "hard", "levelLabel": "Jagoan", "emoji": "🍌", "words": ["A", "yellow", "banana", "is", "very", "sweet"], "phonetics": ["e", "ye-lo", "be-na-na", "is", "ve-ri", "swit"], "meaning": "Sebuah pisang kuning rasanya sangat manis."},
+        {"id": 87, "level": "hard", "levelLabel": "Jagoan", "emoji": "🧹", "words": ["He", "helps", "his", "mom", "sweep", "floors"], "phonetics": ["hi", "helps", "his", "mam", "swip", "flors"], "meaning": "Dia membantu ibunya menyapu lantai."},
+        {"id": 88, "level": "hard", "levelLabel": "Jagoan", "emoji": "🧸", "words": ["My", "little", "sister", "plays", "with", "dolls"], "phonetics": ["mai", "li-tel", "sis-ter", "pleis", "wit", "dols"], "meaning": "Adik perempuanku bermain dengan boneka."},
+        {"id": 89, "level": "hard", "levelLabel": "Jagoan", "emoji": "🚗", "words": ["Dad", "washes", "his", "car", "on", "Sunday"], "phonetics": ["ded", "wo-syis", "his", "kar", "on", "san-dei"], "meaning": "Ayah mencuci mobilnya pada hari Minggu."},
+        {"id": 90, "level": "hard", "levelLabel": "Jagoan", "emoji": "📖", "words": ["They", "listen", "to", "a", "fun", "story"], "phonetics": ["dei", "li-sen", "tu", "e", "fan", "sto-ri"], "meaning": "Mereka mendengarkan cerita yang seru."},
+        {"id": 91, "level": "hard", "levelLabel": "Jagoan", "emoji": "🎵", "words": ["She", "sings", "a", "song", "with", "smiles"], "phonetics": ["syi", "sings", "e", "song", "wit", "smails"], "meaning": "Dia bernyanyi sambil tersenyum."},
+        {"id": 92, "level": "hard", "levelLabel": "Jagoan", "emoji": "🛌", "words": ["I", "go", "to", "bed", "at", "nine"], "phonetics": ["ai", "go", "tu", "bed", "et", "nain"], "meaning": "Aku pergi tidur jam sembilan."},
+        {"id": 93, "level": "hard", "levelLabel": "Jagoan", "emoji": "🍎", "words": ["We", "buy", "red", "apples", "at", "markets"], "phonetics": ["wi", "bai", "red", "e-pels", "et", "mar-kets"], "meaning": "Kami membeli apel merah di pasar."},
+        {"id": 94, "level": "hard", "levelLabel": "Jagoan", "emoji": "🐰", "words": ["The", "white", "rabbit", "jumps", "so", "high"], "phonetics": ["de", "wait", "re-bit", "jamps", "so", "hai"], "meaning": "Kelinci putih itu melompat sangat tinggi."},
+        {"id": 95, "level": "hard", "levelLabel": "Jagoan", "emoji": "🖥️", "words": ["My", "brother", "learns", "English", "at", "home"], "phonetics": ["mai", "bra-der", "lerns", "ing-glisy", "et", "hom"], "meaning": "Kakak laki-lakiku belajar bahasa Inggris di rumah."},
+        {"id": 96, "level": "hard", "levelLabel": "Jagoan", "emoji": "🌈", "words": ["There", "are", "many", "colors", "in", "rainbows"], "phonetics": ["der", "ar", "me-ni", "ka-lers", "in", "rein-bos"], "meaning": "Ada banyak warna di dalam pelangi."},
+        {"id": 97, "level": "hard", "levelLabel": "Jagoan", "emoji": "🚲", "words": ["We", "ride", "our", "bikes", "every", "evening"], "phonetics": ["wi", "raid", "au-er", "baiks", "ev-ri", "iv-ning"], "meaning": "Kami bersepeda setiap sore."},
+        {"id": 98, "level": "hard", "levelLabel": "Jagoan", "emoji": "🎨", "words": ["Anna", "likes", "to", "draw", "cute", "animals"], "phonetics": ["a-na", "laiks", "tu", "dro", "kyut", "e-ni-mels"], "meaning": "Anna suka menggambar hewan yang lucu."},
+        {"id": 99, "level": "hard", "levelLabel": "Jagoan", "emoji": "🥛", "words": ["Do", "you", "want", "a", "cold", "drink"], "phonetics": ["du", "yu", "wont", "e", "kold", "drink"], "meaning": "Apakah kamu mau minuman dingin?"},
+        {"id": 100, "level": "hard", "levelLabel": "Jagoan", "emoji": "⭐", "words": ["I", "am", "proud", "of", "my", "work"], "phonetics": ["ai", "em", "praud", "ov", "mai", "werk"], "meaning": "Aku bangga dengan hasil kerjaku."}
+      ];
+
+      // App State
+      const state = {
+        levelFilter: 'all',
+        deck: [],
+        currentIndex: 0,
+        slots: [],       // Array of tileId or null
+        bank: [],        // Array of tileId
+        tiles: {},       // tileId -> { id, text, colorIdx, status }
+        isSolved: false,
+        attempts: 0,
+        hintsUsed: 0,
+        stars: 0,
+        streak: 0,
+        perfectCount: 0,
+        soundEnabled: true,
+        showPhonetics: true
+      };
+
+      // DOM References
+      const el = {
+        backHomeBtn: document.getElementById('backHomeBtn'),
+        homeOverlay: document.getElementById('homeOverlay'),
+        starsCount: document.getElementById('starsCount'),
+        streakCount: document.getElementById('streakCount'),
+        soundToggleBtn: document.getElementById('soundToggleBtn'),
+        soundIconOn: document.getElementById('soundIconOn'),
+        soundIconOff: document.getElementById('soundIconOff'),
+        levelTabs: document.querySelectorAll('.level-tab'),
+        progressFill: document.getElementById('progressFill'),
+        progressLabel: document.getElementById('progressLabel'),
+        clueEmoji: document.getElementById('clueEmoji'),
+        diffBadge: document.getElementById('diffBadge'),
+        clueMeaning: document.getElementById('clueMeaning'),
+        cluePhoneticLine: document.getElementById('cluePhoneticLine'),
+        cluePhoneticText: document.getElementById('cluePhoneticText'),
+        phoneticToggleBtn: document.getElementById('phoneticToggleBtn'),
+        speakBtn: document.getElementById('speakBtn'),
+        slotCounter: document.getElementById('slotCounter'),
+        answerZone: document.getElementById('answerZone'),
+        bankZone: document.getElementById('bankZone'),
+        feedbackBar: document.getElementById('feedbackBar'),
+        feedbackText: document.getElementById('feedbackText'),
+        feedbackStars: document.getElementById('feedbackStars'),
+        hintBtn: document.getElementById('hintBtn'),
+        shuffleBtn: document.getElementById('shuffleBtn'),
+        resetBtn: document.getElementById('resetBtn'),
+        mainActionBtn: document.getElementById('mainActionBtn'),
+        confettiLayer: document.getElementById('confettiLayer'),
+        celebrateModal: document.getElementById('celebrateModal'),
+        celebrateTitle: document.getElementById('celebrateTitle'),
+        celebrateRewardBadge: document.getElementById('celebrateRewardBadge'),
+        celebrateSentenceEn: document.getElementById('celebrateSentenceEn'),
+        celebrateSentencePh: document.getElementById('celebrateSentencePh'),
+        celebrateSentenceId: document.getElementById('celebrateSentenceId'),
+        celebrateSpeakBtn: document.getElementById('celebrateSpeakBtn'),
+        celebrateNextBtn: document.getElementById('celebrateNextBtn'),
+        summaryModal: document.getElementById('summaryModal'),
+        modalEmoji: document.getElementById('modalEmoji'),
+        modalTitle: document.getElementById('modalTitle'),
+        modalDesc: document.getElementById('modalDesc'),
+        modalStars: document.getElementById('modalStars'),
+        modalSolved: document.getElementById('modalSolved'),
+        modalPerfect: document.getElementById('modalPerfect'),
+        playAgainBtn: document.getElementById('playAgainBtn')
+      };
+
+      // Web Audio Synthesizer (zero external sound files)
+      let audioCtx = null;
+      function getAudioCtx() {
+        if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, duration, type = 'sine', gainVal = 0.14, delay = 0) {
+        if (!state.soundEnabled) return;
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const start = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(gainVal, start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + duration + 0.02);
+      }
+
+      function sfxPick() { playTone(460, 0.09, 'triangle', 0.12); }
+      function sfxDrop() { playTone(340, 0.08, 'sine', 0.12); playTone(520, 0.09, 'triangle', 0.1, 0.04); }
+      function sfxClick() { playTone(580, 0.06, 'sine', 0.09); }
+      function sfxWrong() {
+        playTone(230, 0.16, 'sawtooth', 0.09, 0);
+        playTone(185, 0.22, 'sawtooth', 0.08, 0.12);
+      }
+      function sfxSuccess() {
+        playTone(523.25, 0.14, 'triangle', 0.16, 0);
+        playTone(659.25, 0.14, 'triangle', 0.16, 0.1);
+        playTone(783.99, 0.16, 'triangle', 0.18, 0.2);
+        playTone(1046.5, 0.34, 'triangle', 0.2, 0.32);
+      }
+
+      function speakSentence(text) {
+        if (!state.soundEnabled) return;
+        if (!('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'en-US';
+          utter.rate = 0.85;
+          utter.pitch = 1.05;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          // Ignore speech synthesis errors on restricted devices
+        }
+      }
+
+      // Utility: Shuffle ensuring order != target order when length > 1
+      function shuffleNotEqual(arr, targetWords) {
+        const copy = [...arr];
+        if (copy.length <= 1) return copy;
+        for (let tries = 0; tries < 15; tries++) {
+          for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+          }
+          const same = copy.every((id, idx) => state.tiles[id].text === targetWords[idx]);
+          if (!same) break;
+        }
+        return copy;
+      }
+
+      function launchConfetti() {
+        const colors = ['#38BDF8', '#4ADE80', '#FDE047', '#FB7185', '#A78BFA', '#FB923C'];
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < 42; i++) {
+          const piece = document.createElement('div');
+          piece.className = 'confetti-piece';
+          piece.style.left = Math.random() * 100 + 'vw';
+          piece.style.top = (-10 - Math.random() * 20) + 'px';
+          piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+          piece.style.animationDuration = (1.6 + Math.random() * 1.4) + 's';
+          piece.style.animationDelay = (Math.random() * 0.25) + 's';
+          piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+          frag.appendChild(piece);
+        }
+        el.confettiLayer.appendChild(frag);
+        setTimeout(() => {
+          el.confettiLayer.innerHTML = '';
+        }, 3400);
+      }
+
+      function savePrefs() {
+        try {
+          localStorage.setItem('sd1_wordgame_sound', state.soundEnabled ? '1' : '0');
+          localStorage.setItem('sd1_wordgame_phonetics', state.showPhonetics ? '1' : '0');
+        } catch (e) {}
+      }
+
+      function loadPrefs() {
+        try {
+          const s = localStorage.getItem('sd1_wordgame_sound');
+          if (s === '0') state.soundEnabled = false;
+          const p = localStorage.getItem('sd1_wordgame_phonetics');
+          if (p === '0') state.showPhonetics = false;
+        } catch (e) {}
+      }
+
+      // Game Setup
+      function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function buildDeck(level) {
+        const list = level === 'all'
+          ? [...ALL_SENTENCES]
+          : ALL_SENTENCES.filter(item => item.level === level);
+        return shuffleArray(list);
+      }
+
+      function startLevel(level) {
+        state.levelFilter = level;
+        state.deck = buildDeck(level);
+        state.currentIndex = 0;
+        state.stars = 0;
+        state.streak = 0;
+        state.perfectCount = 0;
+        el.summaryModal.classList.remove('show');
+        el.celebrateModal.classList.remove('show');
+        el.homeOverlay.classList.remove('show');
+
+        el.levelTabs.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.level === level);
+        });
+
+        loadCurrentQuestion();
+      }
+
+      function loadCurrentQuestion() {
+        const q = state.deck[state.currentIndex];
+        if (!q) return;
+
+        state.isSolved = false;
+        state.attempts = 0;
+        state.hintsUsed = 0;
+        state.tiles = {};
+
+        const ids = q.words.map((word, idx) => {
+          const id = `t_${q.id}_${idx}`;
+          state.tiles[id] = {
+            id,
+            text: word,
+            phonetic: q.phonetics ? q.phonetics[idx] : '',
+            colorIdx: idx % 6,
+            status: 'neutral'
+          };
+          return id;
+        });
+
+        state.slots = new Array(q.words.length).fill(null);
+        state.bank = shuffleNotEqual(ids, q.words);
+
+        el.celebrateModal.classList.remove('show');
+        hideFeedback();
+        renderAll();
+      }
+
+      function clearStatuses() {
+        Object.values(state.tiles).forEach(t => {
+          t.status = 'neutral';
+        });
+      }
+
+      function showFeedback(type, message, rightLabel = '') {
+        el.feedbackBar.className = `feedback-bar show ${type}`;
+        el.feedbackText.textContent = message;
+        el.feedbackStars.textContent = rightLabel;
+      }
+
+      function hideFeedback() {
+        el.feedbackBar.className = 'feedback-bar';
+        el.feedbackText.textContent = '';
+        el.feedbackStars.textContent = '';
+      }
+
+      // Render UI
+      function renderHeader() {
+        el.starsCount.textContent = String(state.stars);
+        el.streakCount.textContent = String(state.streak);
+        el.soundIconOn.style.display = state.soundEnabled ? 'block' : 'none';
+        el.soundIconOff.style.display = state.soundEnabled ? 'none' : 'block';
+        el.soundToggleBtn.classList.toggle('muted', !state.soundEnabled);
+
+        const total = state.deck.length || 1;
+        const step = state.currentIndex + 1;
+        el.progressLabel.textContent = `${step} / ${total}`;
+        el.progressFill.style.width = `${Math.round((step / total) * 100)}%`;
+      }
+
+      function renderClue() {
+        const q = state.deck[state.currentIndex];
+        el.clueEmoji.textContent = q.emoji;
+        el.clueMeaning.textContent = q.meaning;
+        el.diffBadge.textContent = q.levelLabel;
+        el.diffBadge.className = `diff-badge diff-${q.level}`;
+        el.phoneticToggleBtn.classList.toggle('off', !state.showPhonetics);
+        el.phoneticToggleBtn.innerHTML = state.showPhonetics
+          ? '<span>🗣️</span><span>Bacaan: ON</span>'
+          : '<span>🗣️</span><span>Bacaan: OFF</span>';
+        if (state.isSolved && state.showPhonetics && q.phonetics) {
+          el.cluePhoneticText.textContent = `"${q.phonetics.join(' ')}"`;
+          el.cluePhoneticLine.classList.add('show');
+        } else {
+          el.cluePhoneticLine.classList.remove('show');
+        }
+      }
+
+      function createWordBlockEl(tile, sourceInfo) {
+        const div = document.createElement('div');
+        let cls = `word-block clr-${tile.colorIdx} fnt-${(tile.colorIdx + tile.text.length) % 6}`;
+        if (tile.status === 'correct') cls += ' status-correct';
+        if (tile.status === 'wrong') cls += ' status-wrong';
+        if (tile.status === 'hinted') cls += ' hinted';
+        if (!state.showPhonetics) cls += ' hide-phonetic';
+        div.className = cls;
+        const wordSpan = document.createElement('span');
+        wordSpan.className = 'word-text';
+        wordSpan.textContent = tile.text;
+        div.appendChild(wordSpan);
+        if (tile.phonetic) {
+          const phSpan = document.createElement('span');
+          phSpan.className = 'word-phonetic';
+          phSpan.textContent = tile.phonetic;
+          div.appendChild(phSpan);
+        }
+        div.dataset.tileId = tile.id;
+        div.dataset.sourceType = sourceInfo.type;
+        if (sourceInfo.slotIndex !== undefined) {
+          div.dataset.slotIndex = String(sourceInfo.slotIndex);
+        }
+        div.addEventListener('pointerdown', onTilePointerDown);
+        return div;
+      }
+
+      function renderBoard() {
+        const q = state.deck[state.currentIndex];
+        const filledCount = state.slots.filter(Boolean).length;
+        el.slotCounter.textContent = `${filledCount} / ${q.words.length} kata`;
+
+        // Render Answer Slots
+        el.answerZone.innerHTML = '';
+        state.slots.forEach((tileId, idx) => {
+          const slot = document.createElement('div');
+          slot.className = tileId ? 'drop-slot filled' : 'drop-slot';
+          slot.dataset.slotIndex = String(idx);
+
+          if (tileId) {
+            const tile = state.tiles[tileId];
+            slot.appendChild(createWordBlockEl(tile, { type: 'slot', slotIndex: idx }));
+          } else {
+            const num = document.createElement('span');
+            num.className = 'slot-num';
+            num.textContent = String(idx + 1);
+            slot.appendChild(num);
+          }
+          el.answerZone.appendChild(slot);
+        });
+
+        const dot = document.createElement('span');
+        dot.className = state.isSolved ? 'period-dot done' : 'period-dot';
+        dot.textContent = '.';
+        el.answerZone.appendChild(dot);
+
+        // Render Bank Zone
+        el.bankZone.innerHTML = '';
+        if (state.bank.length === 0) {
+          const empty = document.createElement('span');
+          empty.className = 'bank-empty-msg';
+          empty.textContent = state.isSolved
+            ? 'Sempurna! Semua kata sudah tersusun rapi 🎉'
+            : 'Semua balok sudah diletakkan di atas. Klik Cek Jawaban!';
+          el.bankZone.appendChild(empty);
+        } else {
+          state.bank.forEach(tileId => {
+            const tile = state.tiles[tileId];
+            el.bankZone.appendChild(createWordBlockEl(tile, { type: 'bank' }));
+          });
+        }
+
+        // Main button & controls state
+        if (state.isSolved) {
+          el.mainActionBtn.className = 'btn btn-success';
+          const isLast = state.currentIndex === state.deck.length - 1;
+          el.mainActionBtn.innerHTML = isLast
+            ? '<span>🏆</span><span>Lihat Hasil</span>'
+            : '<span>➡️</span><span>Soal Berikutnya</span>';
+          el.hintBtn.disabled = true;
+          el.shuffleBtn.disabled = true;
+          el.resetBtn.disabled = true;
+        } else {
+          el.mainActionBtn.className = 'btn btn-primary';
+          el.mainActionBtn.innerHTML = '<span>✅</span><span>Cek Jawaban</span>';
+          el.hintBtn.disabled = false;
+          el.shuffleBtn.disabled = state.bank.length < 2;
+          el.resetBtn.disabled = filledCount === 0;
+        }
+      }
+
+      function renderAll() {
+        renderHeader();
+        renderClue();
+        renderBoard();
+      }
+
+      // Pointer Drag & Drop + Tap-to-Place Engine
+      let dragState = null;
+
+      function onTilePointerDown(e) {
+        if (state.isSolved) return;
+        if (e.button !== undefined && e.button !== 0) return;
+
+        const target = e.currentTarget;
+        const tileId = target.dataset.tileId;
+        const sourceType = target.dataset.sourceType;
+        const sourceSlotIndex = target.dataset.slotIndex !== undefined ? Number(target.dataset.slotIndex) : null;
+
+        getAudioCtx();
+        sfxPick();
+
+        dragState = {
+          pointerId: e.pointerId,
+          tileId,
+          sourceType,
+          sourceSlotIndex,
+          originEl: target,
+          ghostEl: null,
+          startX: e.clientX,
+          startY: e.clientY,
+          hasMoved: false,
+          hoveredSlotIndex: null,
+          hoveredBank: false
+        };
+
+        window.addEventListener('pointermove', onPointerMove, { passive: false });
+        window.addEventListener('pointerup', onPointerUp);
+        window.addEventListener('pointercancel', onPointerUp);
+      }
+
+      function startGhostDrag(x, y) {
+        const origin = dragState.originEl;
+        const rect = origin.getBoundingClientRect();
+        const ghost = origin.cloneNode(true);
+        ghost.classList.remove('status-wrong', 'status-correct', 'hinted');
+        ghost.classList.add('drag-ghost');
+        ghost.style.width = rect.width + 'px';
+        ghost.style.height = rect.height + 'px';
+        ghost.style.left = x + 'px';
+        ghost.style.top = y + 'px';
+        document.body.appendChild(ghost);
+        dragState.ghostEl = ghost;
+        origin.classList.add('dragging-origin');
+      }
+
+      function clearHoverHighlights() {
+        el.answerZone.querySelectorAll('.drop-slot.hovered').forEach(s => s.classList.remove('hovered'));
+        el.bankZone.classList.remove('hovered');
+      }
+
+      function findDropTarget(x, y) {
+        const slots = Array.from(el.answerZone.querySelectorAll('.drop-slot'));
+        for (const slot of slots) {
+          const r = slot.getBoundingClientRect();
+          const pad = 8;
+          if (x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad) {
+            return { type: 'slot', slotIndex: Number(slot.dataset.slotIndex), el: slot };
+          }
+        }
+        const br = el.bankZone.getBoundingClientRect();
+        if (x >= br.left - 8 && x <= br.right + 8 && y >= br.top - 8 && y <= br.bottom + 8) {
+          return { type: 'bank', el: el.bankZone };
+        }
+        const ar = el.answerZone.getBoundingClientRect();
+        if (x >= ar.left && x <= ar.right && y >= ar.top && y <= ar.bottom) {
+          const firstEmpty = state.slots.findIndex(s => s === null);
+          if (firstEmpty !== -1) {
+            return { type: 'slot', slotIndex: firstEmpty, el: slots[firstEmpty] };
+          }
+        }
+        return null;
+      }
+
+      function onPointerMove(e) {
+        if (!dragState || e.pointerId !== dragState.pointerId) return;
+        const dx = e.clientX - dragState.startX;
+        const dy = e.clientY - dragState.startY;
+        const dist = Math.hypot(dx, dy);
+
+        if (!dragState.hasMoved && dist > 6) {
+          dragState.hasMoved = true;
+          startGhostDrag(e.clientX, e.clientY);
+        }
+
+        if (dragState.hasMoved && dragState.ghostEl) {
+          e.preventDefault();
+          dragState.ghostEl.style.left = e.clientX + 'px';
+          dragState.ghostEl.style.top = e.clientY + 'px';
+
+          clearHoverHighlights();
+          const target = findDropTarget(e.clientX, e.clientY);
+          dragState.hoveredSlotIndex = null;
+          dragState.hoveredBank = false;
+
+          if (target && target.type === 'slot') {
+            target.el.classList.add('hovered');
+            dragState.hoveredSlotIndex = target.slotIndex;
+          } else if (target && target.type === 'bank') {
+            el.bankZone.classList.add('hovered');
+            dragState.hoveredBank = true;
+          }
+        }
+      }
+
+      function onPointerUp(e) {
+        if (!dragState || e.pointerId !== dragState.pointerId) return;
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('pointerup', onPointerUp);
+        window.removeEventListener('pointercancel', onPointerUp);
+
+        const d = dragState;
+        dragState = null;
+
+        clearHoverHighlights();
+        if (d.ghostEl) d.ghostEl.remove();
+        d.originEl.classList.remove('dragging-origin');
+
+        clearStatuses();
+        hideFeedback();
+
+        if (!d.hasMoved) {
+          // Single tap / click convenience
+          handleTileTap(d.tileId, d.sourceType, d.sourceSlotIndex);
+        } else {
+          // Completed drag
+          if (d.hoveredSlotIndex !== null) {
+            moveTileToSlot(d.tileId, d.sourceType, d.sourceSlotIndex, d.hoveredSlotIndex);
+            sfxDrop();
+          } else if (d.hoveredBank) {
+            moveTileToBank(d.tileId, d.sourceType, d.sourceSlotIndex);
+            sfxDrop();
+          }
+        }
+
+        renderBoard();
+      }
+
+      function handleTileTap(tileId, sourceType, sourceSlotIndex) {
+        if (sourceType === 'bank') {
+          const emptyIdx = state.slots.findIndex(s => s === null);
+          if (emptyIdx !== -1) {
+            moveTileToSlot(tileId, 'bank', null, emptyIdx);
+            sfxDrop();
+          }
+        } else {
+          moveTileToBank(tileId, 'slot', sourceSlotIndex);
+          sfxDrop();
+        }
+      }
+
+      function moveTileToSlot(tileId, sourceType, sourceSlotIndex, targetSlotIndex) {
+        const existingInTarget = state.slots[targetSlotIndex];
+
+        if (sourceType === 'bank') {
+          state.bank = state.bank.filter(id => id !== tileId);
+          state.slots[targetSlotIndex] = tileId;
+          if (existingInTarget) {
+            state.bank.push(existingInTarget);
+          }
+        } else if (sourceType === 'slot' && sourceSlotIndex !== targetSlotIndex) {
+          state.slots[targetSlotIndex] = tileId;
+          state.slots[sourceSlotIndex] = existingInTarget || null;
+        }
+      }
+
+      function moveTileToBank(tileId, sourceType, sourceSlotIndex) {
+        if (sourceType === 'slot' && sourceSlotIndex !== null) {
+          state.slots[sourceSlotIndex] = null;
+          if (!state.bank.includes(tileId)) {
+            state.bank.push(tileId);
+          }
+        }
+      }
+
+      // Game Actions
+      function checkAnswer() {
+        const q = state.deck[state.currentIndex];
+        const emptyIdx = state.slots.findIndex(s => s === null);
+
+        if (emptyIdx !== -1) {
+          sfxWrong();
+          showFeedback('info', 'Lengkapi semua kotak kata di atas dulu ya! 😊');
+          el.answerZone.classList.remove('shake');
+          void el.answerZone.offsetWidth;
+          el.answerZone.classList.add('shake');
+          return;
+        }
+
+        state.attempts += 1;
+        let allCorrect = true;
+
+        state.slots.forEach((tileId, idx) => {
+          const tile = state.tiles[tileId];
+          if (tile.text.toLowerCase() === q.words[idx].toLowerCase()) {
+            tile.status = 'correct';
+          } else {
+            tile.status = 'wrong';
+            allCorrect = false;
+          }
+        });
+
+        if (allCorrect) {
+          state.isSolved = true;
+          const earned = state.hintsUsed === 0 ? 3 : (state.hintsUsed === 1 ? 2 : 1);
+          state.stars += earned;
+          state.streak += 1;
+          if (state.attempts === 1 && state.hintsUsed === 0) {
+            state.perfectCount += 1;
+          }
+
+          sfxSuccess();
+          launchConfetti();
+          const starIcons = '⭐'.repeat(earned);
+          const phLine = q.phonetics ? ` (dibaca: ${q.phonetics.join(' ')})` : '';
+          showFeedback('success', `Benar! "${q.words.join(' ')}."${phLine} 🎉`, `+${earned} ${starIcons}`);
+          renderAll();
+
+          const praiseList = ['Hebat Sekali!', 'Pintar Banget!', 'Keren!', 'Mantap!'];
+          el.celebrateTitle.textContent = praiseList[q.id % praiseList.length];
+          el.celebrateRewardBadge.textContent = `+${earned}`;
+          el.celebrateSentenceEn.textContent = `${q.words.join(' ')}.`;
+          el.celebrateSentencePh.textContent = q.phonetics ? `Dibaca: ${q.phonetics.join(' ')}` : '';
+          el.celebrateSentenceId.textContent = q.meaning;
+          const isLastQ = state.currentIndex === state.deck.length - 1;
+          el.celebrateNextBtn.innerHTML = isLastQ
+            ? '<span>Lihat Hasil</span><span>🏆</span>'
+            : '<span>Lanjutkan</span><span>➜</span>';
+
+          setTimeout(() => {
+            el.celebrateModal.classList.add('show');
+          }, 360);
+
+          setTimeout(() => {
+            speakSentence(q.words.join(' '));
+          }, 420);
+        } else {
+          state.streak = 0;
+          sfxWrong();
+          showFeedback('error', 'Hampir benar! Kata yang merah masih tertukar posisinya. Yuk geser lagi!');
+          el.answerZone.classList.remove('shake');
+          void el.answerZone.offsetWidth;
+          el.answerZone.classList.add('shake');
+          renderAll();
+        }
+      }
+
+      function useHint() {
+        if (state.isSolved) return;
+        const q = state.deck[state.currentIndex];
+        clearStatuses();
+
+        // Find first slot that is empty or wrong
+        let targetIdx = -1;
+        for (let i = 0; i < q.words.length; i++) {
+          const tid = state.slots[i];
+          if (!tid || state.tiles[tid].text.toLowerCase() !== q.words[i].toLowerCase()) {
+            targetIdx = i;
+            break;
+          }
+        }
+        if (targetIdx === -1) return;
+
+        const neededWord = q.words[targetIdx].toLowerCase();
+
+        // Find a matching tile in bank first, otherwise in wrong slots
+        let foundId = state.bank.find(id => state.tiles[id].text.toLowerCase() === neededWord);
+        let foundSource = 'bank';
+        let foundSlotIdx = null;
+
+        if (!foundId) {
+          for (let j = targetIdx + 1; j < state.slots.length; j++) {
+            const tid = state.slots[j];
+            if (tid && state.tiles[tid].text.toLowerCase() === neededWord) {
+              foundId = tid;
+              foundSource = 'slot';
+              foundSlotIdx = j;
+              break;
+            }
+          }
+        }
+
+        if (foundId) {
+          state.hintsUsed += 1;
+          moveTileToSlot(foundId, foundSource, foundSlotIdx, targetIdx);
+          state.tiles[foundId].status = 'hinted';
+          sfxDrop();
+          showFeedback('info', `Petunjuk: kata ke-${targetIdx + 1} adalah "${state.tiles[foundId].text}" 💡`);
+          renderBoard();
+        }
+      }
+
+      function reshuffleBank() {
+        if (state.isSolved || state.bank.length < 2) return;
+        sfxClick();
+        const q = state.deck[state.currentIndex];
+        state.bank = shuffleNotEqual(state.bank, q.words);
+        clearStatuses();
+        hideFeedback();
+        renderBoard();
+      }
+
+      function resetCurrent() {
+        if (state.isSolved) return;
+        sfxClick();
+        const q = state.deck[state.currentIndex];
+        const allIds = Object.keys(state.tiles);
+        state.slots = new Array(q.words.length).fill(null);
+        state.bank = shuffleNotEqual(allIds, q.words);
+        clearStatuses();
+        hideFeedback();
+        renderBoard();
+      }
+
+      function nextOrSummary() {
+        sfxClick();
+        el.celebrateModal.classList.remove('show');
+        if (state.currentIndex < state.deck.length - 1) {
+          state.currentIndex += 1;
+          loadCurrentQuestion();
+        } else {
+          showSummaryModal();
+        }
+      }
+
+      function showSummaryModal() {
+        const total = state.deck.length;
+        const maxStars = total * 3;
+        el.modalStars.textContent = `${state.stars} / ${maxStars}`;
+        el.modalSolved.textContent = `${total} / ${total}`;
+        el.modalPerfect.textContent = String(state.perfectCount);
+
+        if (state.stars >= maxStars * 0.85) {
+          el.modalEmoji.textContent = '🏆';
+          el.modalTitle.textContent = 'Juara Bahasa Inggris!';
+          el.modalDesc.textContent = 'Luar biasa! Kamu menyusun hampir semua kalimat dengan tepat dan cepat.';
+        } else {
+          el.modalEmoji.textContent = '🌟';
+          el.modalTitle.textContent = 'Kerja Bagus!';
+          el.modalDesc.textContent = 'Semua kalimat selesai! Yuk main lagi untuk mengumpulkan bintang maksimal.';
+        }
+
+        el.summaryModal.classList.add('show');
+        sfxSuccess();
+        launchConfetti();
+      }
+
+      // Wire Controls
+      el.levelTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          sfxClick();
+          startLevel(tab.dataset.level);
+        });
+      });
+
+      el.soundToggleBtn.addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        savePrefs();
+        renderHeader();
+        if (state.soundEnabled) sfxClick();
+      });
+
+      el.phoneticToggleBtn.addEventListener('click', () => {
+        sfxClick();
+        state.showPhonetics = !state.showPhonetics;
+        savePrefs();
+        renderClue();
+        renderBoard();
+      });
+
+      el.speakBtn.addEventListener('click', () => {
+        const q = state.deck[state.currentIndex];
+        getAudioCtx();
+        speakSentence(q.words.join(' '));
+      });
+
+      el.hintBtn.addEventListener('click', useHint);
+      el.shuffleBtn.addEventListener('click', reshuffleBank);
+      el.resetBtn.addEventListener('click', resetCurrent);
+
+      el.mainActionBtn.addEventListener('click', () => {
+        if (state.isSolved) {
+          nextOrSummary();
+        } else {
+          checkAnswer();
+        }
+      });
+
+      el.celebrateSpeakBtn.addEventListener('click', () => {
+        const q = state.deck[state.currentIndex];
+        getAudioCtx();
+        speakSentence(q.words.join(' '));
+      });
+
+      el.celebrateNextBtn.addEventListener('click', () => {
+        nextOrSummary();
+      });
+
+      el.playAgainBtn.addEventListener('click', () => {
+        sfxClick();
+        startLevel(state.levelFilter);
+      });
+
+      el.backHomeBtn.addEventListener('click', () => {
+        sfxClick();
+        el.celebrateModal.classList.remove('show');
+        el.homeOverlay.classList.add('show');
+      });
+
+      document.querySelectorAll('[data-home-level]').forEach(card => {
+        card.addEventListener('click', () => {
+          sfxClick();
+          startLevel(card.dataset.homeLevel);
+        });
+      });
+
+      // Boot
+      loadPrefs();
+      startLevel('all');
+    })();
+  </script>
+</body>
+</html>
