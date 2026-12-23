@@ -1,1606 +1,1924 @@
 <!DOCTYPE html>
 <html lang="id">
-<head>
+  <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kalkulator Visual Blok Anak - Retro Game UI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Kitoro Kids — Kalkulator Ajaib</title>
+    <meta name="theme-color" content="#ffffff">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Fredoka, Lilita One, dan JetBrains Mono -->
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@600;700;800&family=Lilita+One&display=swap" rel="stylesheet">
     <!-- Tone.js untuk efek suara retro -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-    
     <style>
-        body {
-            font-family: 'Fredoka', sans-serif;
-            user-select: none;
-            overflow-x: hidden;
-            background-color: #ffffff;
-        }
+      body {
+        font-family: 'Fredoka', sans-serif;
+        user-select: none;
+        overflow-x: hidden;
+        background-color: #ffffff;
+      }
 
-        .font-game {
-            font-family: 'Lilita One', cursive;
-            letter-spacing: 0.04em;
-        }
+      .font-game {
+        font-family: 'Lilita One', cursive;
+        letter-spacing: 0.04em;
+      }
 
-        .font-mono-quest {
-            font-family: 'JetBrains Mono', monospace;
-        }
+      .font-mono-quest {
+        font-family: 'JetBrains Mono', monospace;
+      }
 
-        /* Latar Belakang Putih dengan Doodle Halus + Grid Kotak Lurus (Vertikal-Horizontal) */
-        .bg-retro-board {
-            background-color: #ffffff;
-            background-image: 
-                url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23e2e8f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='35' cy='35' r='14'/%3E%3Cpath d='M30 35h10M35 30v10'/%3E%3Cpolygon points='135,20 142,34 157,36 146,47 149,62 135,55 121,62 124,47 113,36 128,34'/%3E%3Crect x='25' y='125' width='24' height='24' rx='6' transform='rotate(-12 37 137)'/%3E%3Cpath d='M125 125 L145 125 L135 145 Z'/%3E%3Cpath d='M85 80 Q95 65 105 80 T125 80'/%3E%3Ccircle cx='90' cy='150' r='6'/%3E%3C/g%3E%3C/svg%3E"),
-                linear-gradient(to right, rgba(203, 213, 225, 0.55) 1.5px, transparent 1.5px),
-                linear-gradient(to bottom, rgba(203, 213, 225, 0.55) 1.5px, transparent 1.5px);
+      /* Latar Belakang Putih dengan Doodle Halus + Grid Kotak Lurus (Vertikal-Horizontal) */
+      .bg-retro-board {
+        background-color: #ffffff;
+        background-image:
+          url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180'
+xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'stroke='%23e2e8f0'stroke-width='2'stroke-linecap='round'stroke-linejoin='round'%3E%3Ccircle cx='35'cy='35'r='14'/%3E%3Cpath d='M30 35h10M35 30v10'/%3E%3Cpolygon points='135,20 142,34 157,36 146,47 149,62 135,55 121,62 124,47 113,36 128,34'/%3E%3Crect x='25'y='125'width='24'height='24'rx='6'transform='rotate(-12 37 137)'/%3E%3Cpath d='M125 125 L145 125 L135 145 Z'/%3E%3Cpath d='M85 80 Q95 65 105 80 T125 80'/%3E%3Ccircle cx='90'cy='150'r='6'/%3E%3C/g%3E%3C/svg%3E"),
+linear-gradient(to right, rgba(203, 213, 225, 0.55) 1.5px, transparent 1.5px),
+            linear-gradient(to bottom, rgba(203, 213, 225, 0.55) 1.5px, transparent 1.5px);
             background-size: 180px 180px, 34px 34px, 34px 34px;
         }
 
         /* Gaya Blok 3D Retro Kartun: Saling menempel (stick each other) tanpa outer boundary */
         .retro-block {
-            border: 3px solid #18181b;
-            border-radius: 9px;
-            position: relative;
-            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
-            animation: blockDrop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+          border: 3px solid #18181b;
+          border-radius: 9px;
+          position: relative;
+          transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+          animation: blockDrop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
         }
 
         /* Inner bevel highlight pada blok */
         .retro-block::after {
-            content: '';
-            position: absolute;
-            inset: 2px;
-            border-radius: 5px;
-            border-top: 2.5px solid rgba(255, 255, 255, 0.48);
-            pointer-events: none;
+          content: '';
+          position: absolute;
+          inset: 2px;
+          border-radius: 5px;
+          border-top: 2.5px solid rgba(255, 255, 255, 0.48);
+          pointer-events: none;
         }
 
         /* Varian Warna Blok 3D Retro (Tanpa Drop-Shadow Kabur Luar) */
         .block-blue {
-            background-color: #2b8cee;
-            box-shadow: inset 0 -4px 0 #1659a8;
+          background-color: #2b8cee;
+          box-shadow: inset 0 -4px 0 #1659a8;
         }
+
         .block-pink {
-            background-color: #f43f5e;
-            box-shadow: inset 0 -4px 0 #be123c;
+          background-color: #f43f5e;
+          box-shadow: inset 0 -4px 0 #be123c;
         }
+
         .block-purple {
-            background-color: #a855f7;
-            box-shadow: inset 0 -4px 0 #7e22ce;
+          background-color: #a855f7;
+          box-shadow: inset 0 -4px 0 #7e22ce;
         }
+
         .block-orange {
-            background-color: #fb923c;
-            box-shadow: inset 0 -4px 0 #c2410c;
+          background-color: #fb923c;
+          box-shadow: inset 0 -4px 0 #c2410c;
         }
+
         .block-cyan {
-            background-color: #22d3ee;
-            box-shadow: inset 0 -4px 0 #0e7490;
+          background-color: #22d3ee;
+          box-shadow: inset 0 -4px 0 #0e7490;
         }
 
         @keyframes blockDrop {
-            0% { transform: scale(0.4); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
+          0% {
+            transform: scale(0.4); opacity: 0;
+          }
+
+          100% {
+            transform: scale(1); opacity: 1;
+          }
         }
 
         /* Kelompok Blok yang Bisa Digeser (Draggable Group) */
         .draggable-group {
-            cursor: grab;
-            touch-action: none;
-            user-select: none;
-            position: relative;
-            z-index: 10;
+          cursor: grab;
+          touch-action: none;
+          user-select: none;
+          position: relative;
+          z-index: 10;
         }
+
         .draggable-group:active {
-            cursor: grabbing;
-            z-index: 30;
+          cursor: grabbing;
+          z-index: 30;
         }
 
         /* Tooltip Retro saat Hover Grup Blok Penjumlahan & Pengurangan */
         .group-tooltip {
-            position: absolute;
-            bottom: calc(100% + 10px);
-            left: 50%;
-            transform: translateX(-50%) translateY(6px) scale(0.92);
-            background-color: #fef08a;
-            color: #18181b;
-            border: 3px solid #18181b;
-            border-radius: 14px;
-            padding: 4px 12px;
-            font-family: 'Lilita One', cursive;
-            font-size: 0.95rem;
-            letter-spacing: 0.03em;
-            white-space: nowrap;
-            box-shadow: 0 4px 0 #d97706, 0 6px 0 #18181b;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
-            z-index: 40;
+          position: absolute;
+          bottom: calc(100% + 10px);
+          left: 50%;
+          transform: translateX(-50%) translateY(6px) scale(0.92);
+          background-color: #fef08a;
+          color: #18181b;
+          border: 3px solid #18181b;
+          border-radius: 14px;
+          padding: 4px 12px;
+          font-family: 'Lilita One', cursive;
+          font-size: 0.95rem;
+          letter-spacing: 0.03em;
+          white-space: nowrap;
+          box-shadow: 0 4px 0 #d97706, 0 6px 0 #18181b;
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+          z-index: 40;
         }
+
         .group-tooltip::after {
-            content: '';
-            position: absolute;
-            top: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-            border-width: 6px;
-            border-style: solid;
-            border-color: #18181b transparent transparent transparent;
+          content: '';
+          position: absolute;
+          top: 100%;
+          left: 50%;
+          transform: translateX(-50%);
+          border-width: 6px;
+          border-style: solid;
+          border-color: #18181b transparent transparent transparent;
         }
+
         .draggable-group:hover .group-tooltip {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0) scale(1);
+          opacity: 1;
+          transform: translateX(-50%) translateY(0) scale(1);
         }
 
         /* Gaya Tombol Game Retro 3D (Ditingkatkan: Lebih Tebal, Tinggi & Empuk) */
         .retro-btn {
-            border: 2.5px solid #271a0c;
-            border-radius: 15px;
-            position: relative;
-            font-weight: 800;
-            transition: transform 0.08s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.08s ease;
+          border: 2.5px solid #271a0c;
+          border-radius: 15px;
+          position: relative;
+          font-weight: 800;
+          transition: transform 0.08s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.08s ease;
         }
+
         .retro-btn::before {
-            content: '';
-            position: absolute;
-            top: 2px;
-            left: 12%;
-            right: 12%;
-            height: 30%;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 100%);
-            border-radius: 999px;
-            pointer-events: none;
+          content: '';
+          position: absolute;
+          top: 2px;
+          left: 12%;
+          right: 12%;
+          height: 30%;
+          background: linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 100%);
+          border-radius: 999px;
+          pointer-events: none;
         }
+
         .retro-btn:active {
-            transform: translateY(6px);
+          transform: translateY(6px);
         }
 
         /* ========================================================== */
         /* GAYA KALKULATOR 3D TACTILE TOY KEYBOARD (LEBIH TINGGI & RAPAT) */
         /* ========================================================== */
         .toy-calc-body {
-            background: linear-gradient(180deg, #ffb829 0%, #f59414 100%);
-            border: 3px solid #d97706;
-            border-radius: 26px;
-            box-shadow:
-                inset 0 3px 4px rgba(255, 243, 196, 0.85),
-                inset 0 -6px 6px rgba(180, 83, 9, 0.5),
-                0 10px 0 #b45309,
-                0 16px 26px rgba(0, 0, 0, 0.22);
+          background: linear-gradient(180deg, #ffb829 0%, #f59414 100%);
+          border: 3px solid #d97706;
+          border-radius: 26px;
+          box-shadow: inset 0 3px 4px rgba(255, 243, 196, 0.85),
+          inset 0 -6px 6px rgba(180, 83, 9, 0.5),
+          0 10px 0 #b45309,
+          0 16px 26px rgba(0, 0, 0, 0.22);
         }
 
         .toy-screen-well {
-            background: linear-gradient(180deg, #fde8b4 0%, #fff6dd 100%);
-            border: 2.5px solid #d98218;
-            border-radius: 18px;
-            box-shadow:
-                inset 0 4px 7px rgba(180, 83, 9, 0.28),
-                0 2px 0 rgba(255, 255, 255, 0.6);
+          background: linear-gradient(180deg, #fde8b4 0%, #fff6dd 100%);
+          border: 2.5px solid #d98218;
+          border-radius: 18px;
+          box-shadow: inset 0 4px 7px rgba(180, 83, 9, 0.28),
+          0 2px 0 rgba(255, 255, 255, 0.6);
         }
 
         .toy-key-well {
-            background-color: #c96806;
-            border-radius: 20px;
-            padding: 5px 5px 10px 5px;
-            box-shadow: inset 0 4px 7px rgba(92, 38, 8, 0.55);
+          background-color: #c96806;
+          border-radius: 20px;
+          padding: 5px 5px 10px 5px;
+          box-shadow: inset 0 4px 7px rgba(92, 38, 8, 0.55);
         }
 
         .toy-key {
-            border-radius: 14px;
-            border: none;
-            position: relative;
-            font-family: 'Fredoka', sans-serif;
-            font-weight: 800;
-            transition: transform 0.08s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.08s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            user-select: none;
+          border-radius: 14px;
+          border: none;
+          position: relative;
+          font-family: 'Fredoka', sans-serif;
+          font-weight: 800;
+          transition: transform 0.08s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.08s ease;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          user-select: none;
         }
 
         /* Glossy soft highlight di bagian atas tuts */
         .toy-key::before {
-            content: '';
-            position: absolute;
-            top: 3px;
-            left: 14%;
-            right: 14%;
-            height: 28%;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 100%);
-            border-radius: 999px;
-            pointer-events: none;
+          content: '';
+          position: absolute;
+          top: 3px;
+          left: 14%;
+          right: 14%;
+          height: 28%;
+          background: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 100%);
+          border-radius: 999px;
+          pointer-events: none;
         }
 
         /* Teks tebal bergaya stiker / outline gelap */
         .toy-key-label {
-            color: #ffffff;
-            text-shadow:
-                -1.4px -1.4px 0 #3f2305,
-                 1.4px -1.4px 0 #3f2305,
-                -1.4px  1.4px 0 #3f2305,
-                 1.4px  1.4px 0 #3f2305,
-                 0px    2.4px 0 #3f2305;
-            letter-spacing: 0.02em;
+          color: #ffffff;
+          text-shadow: -1.4px -1.4px 0 #3f2305,
+          1.4px -1.4px 0 #3f2305,
+          -1.4px 1.4px 0 #3f2305,
+          1.4px 1.4px 0 #3f2305,
+          0px 2.4px 0 #3f2305;
+          letter-spacing: 0.02em;
         }
 
         .toy-key:active {
-            transform: translateY(6px);
+          transform: translateY(6px);
         }
 
         /* Varian Tuts Putih Krem (Ketebalan 3D Tinggi 8px) */
         .toy-key-white {
-            background: linear-gradient(180deg, #ffffff 0%, #f1eff4 76%, #dfdbe6 100%);
-            box-shadow:
-                inset 0 2px 2px #ffffff,
-                0 8px 0 #b8b3c2,
-                0 10px 8px rgba(92, 38, 8, 0.42);
+          background: linear-gradient(180deg, #ffffff 0%, #f1eff4 76%, #dfdbe6 100%);
+          box-shadow: inset 0 2px 2px #ffffff,
+          0 8px 0 #b8b3c2,
+          0 10px 8px rgba(92, 38, 8, 0.42);
         }
+
         .toy-key-white:active {
-            box-shadow:
-                inset 0 2px 2px #ffffff,
-                0 2px 0 #b8b3c2,
-                0 3px 4px rgba(92, 38, 8, 0.35);
+          box-shadow: inset 0 2px 2px #ffffff,
+          0 2px 0 #b8b3c2,
+          0 3px 4px rgba(92, 38, 8, 0.35);
         }
 
         /* Varian Tuts Kuning-Oranye (Ketebalan 3D Tinggi 8px) */
         .toy-key-yellow {
-            background: linear-gradient(180deg, #ffd44d 0%, #fbb217 76%, #e68f05 100%);
-            box-shadow:
-                inset 0 2px 2px #fff0a6,
-                0 8px 0 #b86903,
-                0 10px 8px rgba(92, 38, 8, 0.42);
+          background: linear-gradient(180deg, #ffd44d 0%, #fbb217 76%, #e68f05 100%);
+          box-shadow: inset 0 2px 2px #fff0a6,
+          0 8px 0 #b86903,
+          0 10px 8px rgba(92, 38, 8, 0.42);
         }
+
         .toy-key-yellow:active {
-            box-shadow:
-                inset 0 2px 2px #fff0a6,
-                0 2px 0 #b86903,
-                0 3px 4px rgba(92, 38, 8, 0.35);
+          box-shadow: inset 0 2px 2px #fff0a6,
+          0 2px 0 #b86903,
+          0 3px 4px rgba(92, 38, 8, 0.35);
         }
 
         /* Varian Tuts Biru Langit (Ketebalan 3D Tinggi 8px) */
         .toy-key-blue {
-            background: linear-gradient(180deg, #42d2ff 0%, #17b0f7 76%, #0b8ed4 100%);
-            box-shadow:
-                inset 0 2px 2px #b5ecff,
-                0 8px 0 #076396,
-                0 10px 8px rgba(92, 38, 8, 0.42);
+          background: linear-gradient(180deg, #42d2ff 0%, #17b0f7 76%, #0b8ed4 100%);
+          box-shadow: inset 0 2px 2px #b5ecff,
+          0 8px 0 #076396,
+          0 10px 8px rgba(92, 38, 8, 0.42);
         }
+
         .toy-key-blue:active {
-            box-shadow:
-                inset 0 2px 2px #b5ecff,
-                0 2px 0 #076396,
-                0 3px 4px rgba(92, 38, 8, 0.35);
+          box-shadow: inset 0 2px 2px #b5ecff,
+          0 2px 0 #076396,
+          0 3px 4px rgba(92, 38, 8, 0.35);
         }
 
         /* Varian Tuts Merah (Ketebalan 3D Tinggi 8px) */
         .toy-key-red {
-            background: linear-gradient(180deg, #ff5c5c 0%, #e52525 76%, #c41616 100%);
-            box-shadow:
-                inset 0 2px 2px #ffb3b3,
-                0 8px 0 #8a0e0e,
-                0 10px 8px rgba(92, 38, 8, 0.42);
+          background: linear-gradient(180deg, #ff5c5c 0%, #e52525 76%, #c41616 100%);
+          box-shadow: inset 0 2px 2px #ffb3b3,
+          0 8px 0 #8a0e0e,
+          0 10px 8px rgba(92, 38, 8, 0.42);
         }
+
         .toy-key-red:active {
-            box-shadow:
-                inset 0 2px 2px #ffb3b3,
-                0 2px 0 #8a0e0e,
-                0 3px 4px rgba(92, 38, 8, 0.35);
+          box-shadow: inset 0 2px 2px #ffb3b3,
+          0 2px 0 #8a0e0e,
+          0 3px 4px rgba(92, 38, 8, 0.35);
         }
 
         /* Garis diagonal khas tombol Space pada gambar */
         .toy-space-stripe {
-            background-image: repeating-linear-gradient(
-                -45deg,
-                rgba(255, 255, 255, 0.35),
-                rgba(255, 255, 255, 0.35) 5px,
-                transparent 5px,
-                transparent 10px
-            );
-            border: 2px solid rgba(180, 83, 9, 0.35);
-            border-radius: 10px;
-            padding: 2px 14px;
+          background-image: repeating-linear-gradient(-45deg,
+            rgba(255, 255, 255, 0.35),
+            rgba(255, 255, 255, 0.35) 5px,
+            transparent 5px,
+            transparent 10px);
+          border: 2px solid rgba(180, 83, 9, 0.35);
+          border-radius: 10px;
+          padding: 2px 14px;
         }
 
         /* State aktif tombol tool coret */
         .tool-active {
-            outline: 3px solid #facc15;
-            outline-offset: 2px;
-            transform: translateY(3px);
+          outline: 3px solid #facc15;
+          outline-offset: 2px;
+          transform: translateY(3px);
         }
 
         /* Warna Tombol Retro 3D Tinggi (8px Lip + Border Tebal) */
         .btn-retro-white {
-            background: linear-gradient(180deg, #ffffff 0%, #f1eff4 80%, #e2dfe8 100%);
-            color: #18181b;
-            box-shadow: 0 7px 0 #b8b3c2, 0 9px 0 #271a0c, 0 11px 8px rgba(0, 0, 0, 0.16);
+          background: linear-gradient(180deg, #ffffff 0%, #f1eff4 80%, #e2dfe8 100%);
+          color: #18181b;
+          box-shadow: 0 7px 0 #b8b3c2, 0 9px 0 #271a0c, 0 11px 8px rgba(0, 0, 0, 0.16);
         }
-        .btn-retro-white:active { box-shadow: 0 2px 0 #b8b3c2, 0 4px 0 #271a0c; }
+
+        .btn-retro-white:active {
+          box-shadow: 0 2px 0 #b8b3c2, 0 4px 0 #271a0c;
+        }
 
         .btn-retro-blue {
-            background: linear-gradient(180deg, #42d2ff 0%, #17b0f7 80%, #0b8ed4 100%);
-            color: #ffffff;
-            text-shadow: 0 1.5px 0 #076396;
-            box-shadow: 0 7px 0 #076396, 0 9px 0 #271a0c, 0 11px 8px rgba(0, 0, 0, 0.16);
+          background: linear-gradient(180deg, #42d2ff 0%, #17b0f7 80%, #0b8ed4 100%);
+          color: #ffffff;
+          text-shadow: 0 1.5px 0 #076396;
+          box-shadow: 0 7px 0 #076396, 0 9px 0 #271a0c, 0 11px 8px rgba(0, 0, 0, 0.16);
         }
-        .btn-retro-blue:active { box-shadow: 0 2px 0 #076396, 0 4px 0 #271a0c; }
+
+        .btn-retro-blue:active {
+          box-shadow: 0 2px 0 #076396, 0 4px 0 #271a0c;
+        }
 
         .btn-retro-green {
-            background: linear-gradient(180deg, #5ee88d 0%, #34d36b 80%, #1fb854 100%);
-            color: #18181b;
-            box-shadow: 0 7px 0 #15803d, 0 9px 0 #271a0c, 0 11px 8px rgba(0, 0, 0, 0.16);
+          background: linear-gradient(180deg, #5ee88d 0%, #34d36b 80%, #1fb854 100%);
+          color: #18181b;
+          box-shadow: 0 7px 0 #15803d, 0 9px 0 #271a0c, 0 11px 8px rgba(0, 0, 0, 0.16);
         }
-        .btn-retro-green:active { box-shadow: 0 2px 0 #15803d, 0 4px 0 #271a0c; }
+
+        .btn-retro-green:active {
+          box-shadow: 0 2px 0 #15803d, 0 4px 0 #271a0c;
+        }
 
         .btn-retro-orange {
-            background: linear-gradient(180deg, #ffb347 0%, #fb923c 80%, #ea7515 100%);
-            color: #18181b;
-            box-shadow: 0 7px 0 #b85306, 0 9px 0 #271a0c, 0 11px 8px rgba(0, 0, 0, 0.16);
+          background: linear-gradient(180deg, #ffb347 0%, #fb923c 80%, #ea7515 100%);
+          color: #18181b;
+          box-shadow: 0 7px 0 #b85306, 0 9px 0 #271a0c, 0 11px 8px rgba(0, 0, 0, 0.16);
         }
-        .btn-retro-orange:active { box-shadow: 0 2px 0 #b85306, 0 4px 0 #271a0c; }
+
+        .btn-retro-orange:active {
+          box-shadow: 0 2px 0 #b85306, 0 4px 0 #271a0c;
+        }
 
         .btn-retro-pink {
-            background: linear-gradient(180deg, #ff5c5c 0%, #e52525 80%, #c41616 100%);
-            color: #ffffff;
-            text-shadow: 0 1.5px 0 #8a0e0e;
-            box-shadow: 0 7px 0 #8a0e0e, 0 9px 0 #271a0c, 0 11px 8px rgba(0, 0, 0, 0.16);
+          background: linear-gradient(180deg, #ff5c5c 0%, #e52525 80%, #c41616 100%);
+          color: #ffffff;
+          text-shadow: 0 1.5px 0 #8a0e0e;
+          box-shadow: 0 7px 0 #8a0e0e, 0 9px 0 #271a0c, 0 11px 8px rgba(0, 0, 0, 0.16);
         }
-        .btn-retro-pink:active { box-shadow: 0 2px 0 #8a0e0e, 0 4px 0 #271a0c; }
+
+        .btn-retro-pink:active {
+          box-shadow: 0 2px 0 #8a0e0e, 0 4px 0 #271a0c;
+        }
 
         .btn-retro-purple {
-            background: linear-gradient(180deg, #c084fc 0%, #a855f7 80%, #8b33e0 100%);
-            color: #ffffff;
-            text-shadow: 0 1.5px 0 #6b21a8;
-            box-shadow: 0 7px 0 #6b21a8, 0 9px 0 #271a0c, 0 11px 8px rgba(0, 0, 0, 0.16);
+          background: linear-gradient(180deg, #c084fc 0%, #a855f7 80%, #8b33e0 100%);
+          color: #ffffff;
+          text-shadow: 0 1.5px 0 #6b21a8;
+          box-shadow: 0 7px 0 #6b21a8, 0 9px 0 #271a0c, 0 11px 8px rgba(0, 0, 0, 0.16);
         }
-        .btn-retro-purple:active { box-shadow: 0 2px 0 #6b21a8, 0 4px 0 #271a0c; }
+
+        .btn-retro-purple:active {
+          box-shadow: 0 2px 0 #6b21a8, 0 4px 0 #271a0c;
+        }
 
         .btn-retro-yellow {
-            background: linear-gradient(180deg, #ffd44d 0%, #fbb217 80%, #e68f05 100%);
-            color: #18181b;
-            box-shadow: 0 7px 0 #b86903, 0 9px 0 #271a0c, 0 11px 8px rgba(0, 0, 0, 0.16);
+          background: linear-gradient(180deg, #ffd44d 0%, #fbb217 80%, #e68f05 100%);
+          color: #18181b;
+          box-shadow: 0 7px 0 #b86903, 0 9px 0 #271a0c, 0 11px 8px rgba(0, 0, 0, 0.16);
         }
-        .btn-retro-yellow:active { box-shadow: 0 2px 0 #b86903, 0 4px 0 #271a0c; }
+
+        .btn-retro-yellow:active {
+          box-shadow: 0 2px 0 #b86903, 0 4px 0 #271a0c;
+        }
 
         /* Popup Quest Retro di Kanan Atas */
         .quest-bubble {
-            background-color: #ffffff;
-            border: 3.5px solid #271a0c;
-            border-radius: 20px;
-            box-shadow: 0 6px 0 #d97706, 0 9px 0 #271a0c, 0 14px 22px rgba(0,0,0,0.14);
+          background-color: #ffffff;
+          border: 3.5px solid #271a0c;
+          border-radius: 20px;
+          box-shadow: 0 6px 0 #d97706, 0 9px 0 #271a0c, 0 14px 22px rgba(0, 0, 0, 0.14);
         }
 
         /* Text Outline Ala Judul Game */
         .text-outline-dark {
-            text-shadow: -1.5px -1.5px 0 #3f2305, 1.5px -1.5px 0 #3f2305, -1.5px 1.5px 0 #3f2305, 1.5px 1.5px 0 #3f2305, 0 2.5px 0 #3f2305;
+          text-shadow: -1.5px -1.5px 0 #3f2305, 1.5px -1.5px 0 #3f2305, -1.5px 1.5px 0 #3f2305, 1.5px 1.5px 0 #3f2305, 0 2.5px 0 #3f2305;
         }
 
         /* Kursor Drag & Pan untuk Papan Kanvas */
         .canvas-grab {
-            cursor: grab;
-            touch-action: none;
+          cursor: grab;
+          touch-action: none;
         }
+
         .canvas-grab:active {
-            cursor: grabbing;
+          cursor: grabbing;
         }
 
         /* Styling custom untuk color input */
         input[type="color"] {
-            -webkit-appearance: none;
-            border: 2.5px solid #271a0c;
-            border-radius: 999px;
-            padding: 0;
-            overflow: hidden;
-            box-shadow: 0 3px 0 #271a0c;
+          -webkit-appearance: none;
+          border: 2.5px solid #271a0c;
+          border-radius: 999px;
+          padding: 0;
+          overflow: hidden;
+          box-shadow: 0 3px 0 #271a0c;
         }
-        input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
-        input[type="color"]::-webkit-color-swatch { border: none; border-radius: 999px; }
+
+        input[type="color"]::-webkit-color-swatch-wrapper {
+          padding: 0;
+        }
+
+        input[type="color"]::-webkit-color-swatch {
+          border: none; border-radius: 999px;
+        }
 
         /* Custom scrollbar */
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 999px; }
+        ::-webkit-scrollbar {
+          width: 6px; height: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+          background: #94a3b8; border-radius: 999px;
+        }
+
+        /* Kitoro Kids shell: keep the 3D toy, use a clean white frame. */
+        :root {
+          --ink:#171815; --muted:#666b62; --soft:#f1f2ed; --line:#e7e8e2; --header-h:70px
+        }
+
+        * {
+          box-sizing:border-box; -webkit-tap-highlight-color:transparent
+        }
+
+        html, body {
+          margin:0; min-height:100%; width:100%; background:#fff
+        }
+
+        body {
+          height:100dvh; display:flex; flex-direction:column; overflow:hidden; color:var(--ink)
+        }
+
+        .kitoro-header {
+          height:var(--header-h); flex:0 0 var(--header-h); display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 clamp(16px, 3.6vw, 52px); background:#fff; border-bottom:1px solid var(--line); z-index:60; font-family:Inter, "Aptos", "Segoe UI", Arial, sans-serif
+        }
+
+        .header-brand, .header-left, .header-actions {
+          display:flex; align-items:center; gap:11px; min-width:0
+        }
+
+        .header-brand {
+          color:var(--ink); text-decoration:none; flex:none
+        }
+
+        .header-mark {
+          background:#d6f98c; border-radius:13px; width:43px; height:43px; display:grid; place-items:center; font-size:29px; line-height:1; font-weight:900; transform:rotate(-7deg); flex:none
+        }
+
+        .header-brand-text {
+          font-weight:850; font-size:22px; line-height:1.05; letter-spacing:-.6px
+        }
+
+        .header-brand-text small {
+          display:block; font-size:12px; line-height:1.2; color:var(--muted); font-weight:650; letter-spacing:0
+        }
+
+        .header-title {
+          font-size:clamp(19px, 2.25vw, 29px); font-weight:850; letter-spacing:-.05em; line-height:1.15; margin:0; text-align:center
+        }
+
+        .header-title span {
+          color:#90b84c
+        }
+
+        .header-btn {
+          height:42px; min-width:42px; padding:0 14px; display:flex; align-items:center; justify-content:center; gap:7px; background:var(--soft); border-radius:99px; text-decoration:none; color:var(--ink); font-weight:750; font-size:13px; border:0; cursor:pointer; white-space:nowrap
+        }
+
+        .header-btn.dark {
+          color:#fff; background:var(--ink)
+        }
+
+        .header-btn:active {
+          transform:scale(.97)
+        }
+
+        .header-btn:focus-visible, .header-brand:focus-visible, .toy-key:focus-visible {
+          outline:3px solid #2986de; outline-offset:4px
+        }
+
+        .workspace {
+          flex:1; min-height:0; width:100%; display:grid; grid-template-columns:minmax(0, 1fr) minmax(305px, 326px); gap:14px; padding:16px clamp(16px, 2.5vw, 36px) 22px
+        }
+
+        #board-viewport {
+          position:relative; min-height:0; min-width:0; width:100%; height:100%; display:flex; align-items:center; justify-content:center; overflow:hidden; border:1px solid #e7e9e3; border-radius:26px; isolation:isolate; background-color:#fff;
+          background-image:linear-gradient(to right, #e8eae5 1px, transparent 1px), linear-gradient(to bottom, #e8eae5 1px, transparent 1px); background-size:32px 32px, 32px 32px
+        }
+
+        #pan-zoom-layer {
+          width:100%; height:100%; display:flex; align-items:center; justify-content:center; transform-origin:center
+        }
+
+        #blocks-stage {
+          padding:70px 36px
+        }
+
+        #draw-toolbar, #board-controls {
+          position:absolute; left:16px; z-index:40; max-width:calc(100% - 32px); display:flex; align-items:center; flex-wrap:nowrap; gap:5px; padding:7px 8px 13px; background:#fff; border:1.5px solid #dadcd4; border-radius:20px; box-shadow:0 5px 0 #e2e4dc, 0 10px 17px #17181520; touch-action:manipulation
+        }
+
+        #draw-toolbar {
+          top:14px
+        }
+
+        #board-controls {
+          bottom:22px
+        }
+
+        #draw-toolbar .retro-btn, #board-controls .retro-btn {
+          height:35px; min-width:35px; border-radius:11px; border-width:2px; padding-left:8px; padding-right:8px; font-family:Inter, "Aptos", "Segoe UI", Arial, sans-serif; font-size:11px; letter-spacing:0; white-space:nowrap; flex:none
+        }
+
+        #draw-toolbar .retro-btn {
+          height:36px
+        }
+
+        #board-controls button[title*="Zoom"] {
+          font-size:23px; padding:0; width:34px
+        }
+
+        #draw-toolbar .tool-active {
+          outline:2px solid #1b8bdc; outline-offset:2px; transform:none
+        }
+
+        #draw-toolbar > div[class*="w-[2px]"], #board-controls > div[class*="w-[2px]"] {
+          height:24px; width:1px; background:#d7d9cf
+        }
+
+        #draw-toolbar input[type="color"] {
+          width:27px; height:27px
+        }
+
+        #zoom-label {
+          font-family:Inter, Arial, sans-serif; font-weight:800; font-size:12px; min-width:43px
+        }
+
+        #toast-message {
+          top:80px; max-width:90%; width:max-content; white-space:normal; line-height:1.3; text-align:center
+        }
+
+        .calculator-panel {
+          min-width:0; min-height:0; width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:24px; padding:8px 12px 24px; overflow-y:auto; overflow-x:hidden; scrollbar-width:thin
+        }
+
+        #quest-popup {
+          flex:none; width:100%; max-width:295px; background:#fff; border:1.5px solid #d9dbd2; border-radius:22px; padding:14px; box-shadow:0 5px 0 #e0e2d9, 0 10px 23px #1718151c; font-family:Inter, "Aptos", "Segoe UI", Arial, sans-serif
+        }
+
+        #quest-popup .retro-btn {
+          border-radius:50%
+        }
+
+        #quest-badge {
+          border:0; font-size:11px; font-weight:850
+        }
+
+        #visual-description {
+          font-size:13px; font-weight:700; line-height:1.4; color:var(--ink)
+        }
+
+        .toy-calc-body {
+          width:100%; max-width:295px; flex:none; padding:13px; gap:12px; border-radius:28px;
+          /* 3D floating shadow retained from the original */
+        }
+
+        .toy-key-well {
+          column-gap:7px; row-gap:12px; padding:7px 7px 13px
+        }
+
+        .toy-key {
+          height:clamp(43px, 6vh, 55px); font-size:23px
+        }
+
+        .toy-key[onclick="handleClear()"] {
+          font-size:19px
+        }
+
+        .toy-screen-well {
+          min-height:88px
+        }
+
+        #calc-expression {
+          font-size:27px
+        }
+
+        #calc-result {
+          font-size:21px
+        }
+
+        #games-menu-modal {
+          z-index:100; background:#17181580; backdrop-filter:blur(5px)
+        }
+
+        #games-menu-modal .games-popup-panel {
+          background:#fff; border:1px solid var(--line); border-radius:26px; box-shadow:0 7px 24px #17181526; padding:20px; width:100%; max-width:390px
+        }
+
+        #games-menu-modal .games-popup-title {
+          font-family:Inter, "Aptos", "Segoe UI", Arial, sans-serif; font-size:23px; letter-spacing:-.6px; font-weight:850; color:var(--ink)
+        }
+
+        #games-menu-modal .games-popup-header {
+          border:0; padding-bottom:6px
+        }
+
+        #games-menu-modal .game-menu-card {
+          border-radius:18px
+        }
+
+        #games-menu-modal .game-menu-card .font-game {
+          font-family:Inter, Arial, sans-serif; font-weight:850; letter-spacing:-.25px
+        }
+
+        #games-menu-modal .game-menu-card .text-outline-dark {
+          text-shadow:none; color:#171815
+        }
+
+        @media(min-width:901px) and (max-height:740px) {
+          .workspace {
+            padding-top:11px; padding-bottom:16px
+          }
+
+          .calculator-panel {
+            justify-content:flex-start; gap:20px; padding-top:7px
+          }
+
+          .toy-key {
+            height:43px
+          }
+
+          .toy-screen-well {
+            min-height:76px
+          }
+
+          #quest-popup {
+            padding:11px
+          }
+
+          #visual-description {
+            font-size:12px
+          }
+        }
+
+        @media(max-width:1050px) {
+          .workspace {
+            grid-template-columns:minmax(0, 1fr) minmax(278px, 300px); gap:10px; padding:12px 16px 18px
+          }
+
+          #draw-toolbar, #board-controls {
+            left:10px; max-width:calc(100% - 20px); gap:4px; padding-left:6px; padding-right:6px
+          }
+
+          #draw-toolbar .retro-btn span:nth-child(2), #board-controls .retro-btn span:nth-child(2) {
+            display:none
+          }
+
+          #draw-toolbar .retro-btn, #board-controls .retro-btn {
+            min-width:32px; padding:0 7px
+          }
+
+          #draw-toolbar .retro-btn span:first-child, #board-controls .retro-btn span:first-child {
+            font-size:15px
+          }
+
+          .calculator-panel {
+            padding-left:10px; padding-right:10px
+          }
+
+          .header-brand-text {
+            font-size:19px
+          }
+
+          .header-mark {
+            width:38px; height:38px; font-size:25px
+          }
+        }
+
+        @media(max-width:740px) and (orientation:portrait) {
+          :root {
+            --header-h:61px
+          }
+
+          body {
+            height:auto; min-height:100dvh; overflow-y:auto
+          }
+
+          .kitoro-header {
+            position:sticky; top:0; padding:0 12px; gap:8px
+          }
+
+          .header-left, .header-actions {
+            gap:6px
+          }
+
+          .header-btn {
+            height:36px; min-width:36px; padding:0 10px
+          }
+
+          .header-btn span {
+            display:none
+          }
+
+          .header-mark {
+            height:34px; width:34px; font-size:23px
+          }
+
+          .header-brand-text {
+            font-size:17px
+          }
+
+          .header-brand-text small {
+            font-size:10px
+          }
+
+          .header-title {
+            font-size:clamp(16px, 4.1vw, 21px)
+          }
+
+          .workspace {
+            display:flex; flex-direction:column; gap:12px; padding:10px 12px 22px; min-height:calc(100dvh - var(--header-h))
+          }
+
+          #board-viewport {
+            height:clamp(330px, 47dvh, 520px); flex:none; border-radius:21px
+          }
+
+          #draw-toolbar {
+            top:9px; left:8px; max-width:calc(100% - 16px); overflow-x:auto; scrollbar-width:none; gap:3px; padding:5px 5px 11px
+          }
+
+          #board-controls {
+            bottom:15px; left:8px; max-width:calc(100% - 16px); gap:3px; padding:5px 5px 11px
+          }
+
+          #draw-toolbar .retro-btn {
+            height:30px; min-width:29px; padding:0 5px
+          }
+
+          #board-controls .retro-btn {
+            height:31px; min-width:30px; padding:0 6px
+          }
+
+          #draw-toolbar button[title="Merah"], #draw-toolbar button[title="Biru"], #draw-toolbar button[title="Hijau"], #draw-toolbar button[title="Kuning"] {
+            width:18px; height:18px
+          }
+
+          #draw-toolbar input[type="color"] {
+            width:23px; height:23px
+          }
+
+          #draw-toolbar>div[class*="w-[2px]"] {
+            display:none
+          }
+
+          .calculator-panel {
+            height:auto; overflow:visible; padding:8px 12px 22px; gap:20px; justify-content:flex-start; flex:none
+          }
+
+          .toy-calc-body, #quest-popup {
+            max-width:340px
+          }
+
+          .toy-key {
+            height:49px
+          }
+
+          #blocks-stage {
+            padding:56px 16px
+          }
+        }
+
+        @media(max-width:900px) and (orientation:landscape) {
+          :root {
+            --header-h:52px
+          }
+
+          .kitoro-header {
+            padding:0 12px
+          }
+
+          .header-mark {
+            width:34px; height:34px; font-size:23px
+          }
+
+          .header-title {
+            font-size:20px
+          }
+
+          .header-btn {
+            height:35px; min-width:35px
+          }
+
+          .workspace {
+            grid-template-columns:minmax(0, 1fr) 255px; gap:8px; padding:8px 10px 12px
+          }
+
+          .calculator-panel {
+            justify-content:flex-start; gap:17px; padding:7px 8px 20px
+          }
+
+          #quest-popup {
+            padding:10px
+          }
+
+          .toy-calc-body {
+            padding:10px
+          }
+
+          .toy-key {
+            height:40px
+          }
+
+          .toy-screen-well {
+            min-height:72px
+          }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+          *, *::before, *::after {
+            animation-duration:.01ms !important; transition-duration:.01ms !important
+          }
+        }
     </style>
-</head>
-<body class="bg-retro-board text-zinc-900 h-screen w-screen flex flex-col lg:flex-row overflow-hidden">
-
-    <!-- ========================================================== -->
-    <!-- MENU CORET KANVAS DI POJOK KIRI ATAS (PEN, STABILO, ERASER) -->
-    <!-- ========================================================== -->
-    <div id="draw-toolbar" class="fixed top-4 left-4 z-50 flex flex-wrap items-center gap-1.5 bg-amber-100/95 border-[3px] border-zinc-900 px-2 pt-1.5 pb-3 rounded-2xl shadow-[0_7px_0_#d97706,0_9px_0_#18181b]">
-        <!-- Mode Kursor / Geser Blok -->
-        <button id="tool-move" onclick="setDrawTool('move')" class="retro-btn btn-retro-blue tool-active px-2.5 h-10 flex items-center justify-center gap-1 font-mono-quest text-xs font-extrabold" title="Mode Geser Blok & Papan">
+  </head>
+  <body>
+    <header class="kitoro-header">
+      <div class="header-left">
+        <a class="header-btn" href="/" aria-label="Kembali ke Home Kitoro" title="Kembali ke Home Kitoro">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5m7-7-7 7 7 7" />
+          </svg>
+          <span>Home</span>
+        </a>
+        <a class="header-brand" href="/" aria-label="Kitoro Kids — Home">
+          <span class="header-mark" aria-hidden="true">K</span>
+          <span class="header-brand-text">kitoro <small>kids learning</small>
+          </span>
+        </a>
+      </div>
+      <h1 class="header-title">Kalkulator Ajaib <span>.</span>
+      </h1>
+      <div class="header-actions">
+        <button type="button" class="header-btn dark" onclick="toggleGamesMenu()" aria-label="Pilih game" title="Pilih game">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <span>Game</span>
+        </button>
+      </div>
+    </header>
+    <div class="workspace">
+      <!-- ========================================================== -->
+      <!-- MENU CORET KANVAS DI POJOK KIRI ATAS (PEN, STABILO, ERASER) -->
+      <!-- ========================================================== -->
+      <!-- ========================================================== -->
+      <!-- SISI KIRI (SISA AREA FULL-WIDTH): PAPAN BLOK 3D + CANVAS CORET -->
+      <!-- ========================================================== -->
+      <main id="board-viewport" class="canvas-grab" aria-label="Papan visual blok dan coretan">
+        <div id="draw-toolbar" class="fixed top-4 left-4 z-50 flex flex-wrap items-center gap-1.5 bg-amber-100/95 border-[3px] border-zinc-900 px-2 pt-1.5 pb-3 rounded-2xl shadow-[0_7px_0_#d97706,0_9px_0_#18181b]">
+          <!-- Mode Kursor / Geser Blok -->
+          <button id="tool-move" onclick="setDrawTool('move')" class="retro-btn btn-retro-blue tool-active px-2.5 h-10 flex items-center justify-center gap-1 font-mono-quest text-xs font-extrabold" title="Mode Geser Blok & Papan">
             <span>✋</span>
-            <span class="hidden sm:inline">GESER</span>
-        </button>
-
-        <!-- Mode Pen -->
-        <button id="tool-pen" onclick="setDrawTool('pen')" class="retro-btn btn-retro-white px-2.5 h-10 flex items-center justify-center gap-1 font-mono-quest text-xs font-extrabold" title="Pena Coret Penjelasan">
+            <span class="hidden sm:inline">Geser</span>
+          </button>
+          <!-- Mode Pen -->
+          <button id="tool-pen" onclick="setDrawTool('pen')" class="retro-btn btn-retro-white px-2.5 h-10 flex items-center justify-center gap-1 font-mono-quest text-xs font-extrabold" title="Pena Coret Penjelasan">
             <span>✏️</span>
-            <span class="hidden sm:inline">PEN</span>
-        </button>
-
-        <!-- Mode Stabilo (Highlighter Transparan Tebal) -->
-        <button id="tool-highlighter" onclick="setDrawTool('highlighter')" class="retro-btn btn-retro-white px-2.5 h-10 flex items-center justify-center gap-1 font-mono-quest text-xs font-extrabold" title="Stabilo Penanda">
+            <span class="hidden sm:inline">Pena</span>
+          </button>
+          <!-- Mode Stabilo (Highlighter Transparan Tebal) -->
+          <button id="tool-highlighter" onclick="setDrawTool('highlighter')" class="retro-btn btn-retro-white px-2.5 h-10 flex items-center justify-center gap-1 font-mono-quest text-xs font-extrabold" title="Stabilo Penanda">
             <span>🖍️</span>
-            <span class="hidden sm:inline">STABILO</span>
-        </button>
-
-        <!-- Mode Eraser (Penghapus Coretan) -->
-        <button id="tool-eraser" onclick="setDrawTool('eraser')" class="retro-btn btn-retro-white px-2.5 h-10 flex items-center justify-center gap-1 font-mono-quest text-xs font-extrabold" title="Penghapus Coretan">
+            <span class="hidden sm:inline">Stabilo</span>
+          </button>
+          <!-- Mode Eraser (Penghapus Coretan) -->
+          <button id="tool-eraser" onclick="setDrawTool('eraser')" class="retro-btn btn-retro-white px-2.5 h-10 flex items-center justify-center gap-1 font-mono-quest text-xs font-extrabold" title="Penghapus Coretan">
             <span>🧽</span>
-            <span class="hidden sm:inline">ERASER</span>
-        </button>
-
-        <div class="w-[2px] h-6 bg-amber-400 mx-0.5"></div>
-
-        <!-- Preset Warna Cepat + Color Picker -->
-        <div class="flex items-center gap-1">
+            <span class="hidden sm:inline">Hapus</span>
+          </button>
+          <div class="w-[2px] h-6 bg-amber-400 mx-0.5"></div>
+          <!-- Preset Warna Cepat + Color Picker -->
+          <div class="flex items-center gap-1">
             <button onclick="setDrawColor('#ef4444')" class="w-6 h-6 rounded-full bg-red-500 border-2 border-zinc-900 shadow-[0_2px_0_#18181b] hover:scale-110 transition-transform" title="Merah"></button>
             <button onclick="setDrawColor('#2563eb')" class="w-6 h-6 rounded-full bg-blue-600 border-2 border-zinc-900 shadow-[0_2px_0_#18181b] hover:scale-110 transition-transform" title="Biru"></button>
             <button onclick="setDrawColor('#16a34a')" class="w-6 h-6 rounded-full bg-green-600 border-2 border-zinc-900 shadow-[0_2px_0_#18181b] hover:scale-110 transition-transform" title="Hijau"></button>
             <button onclick="setDrawColor('#facc15')" class="w-6 h-6 rounded-full bg-yellow-400 border-2 border-zinc-900 shadow-[0_2px_0_#18181b] hover:scale-110 transition-transform" title="Kuning"></button>
-            
             <!-- Custom Color Picker -->
             <label class="relative flex items-center cursor-pointer" title="Pilih Warna Bebas">
-                <input type="color" id="draw-color-picker" value="#ef4444" onchange="setDrawColor(this.value)" class="w-8 h-8 cursor-pointer">
+              <input type="color" id="draw-color-picker" value="#ef4444" onchange="setDrawColor(this.value)" class="w-8 h-8 cursor-pointer">
             </label>
-        </div>
-
-        <div class="w-[2px] h-6 bg-amber-400 mx-0.5"></div>
-
-        <!-- Tombol Hapus Semua Coretan -->
-        <button onclick="clearDrawingCanvas()" class="retro-btn btn-retro-pink px-2.5 h-10 flex items-center justify-center gap-1 font-mono-quest text-xs font-extrabold" title="Bersihkan Semua Coretan">
+          </div>
+          <div class="w-[2px] h-6 bg-amber-400 mx-0.5"></div>
+          <!-- Tombol Hapus Semua Coretan -->
+          <button onclick="clearDrawingCanvas()" class="retro-btn btn-retro-pink px-2.5 h-10 flex items-center justify-center gap-1 font-mono-quest text-xs font-extrabold" title="Bersihkan Semua Coretan">
             <span>🗑️</span>
-            <span class="hidden md:inline">CLEAR</span>
-        </button>
-    </div>
-
-    <!-- ========================================================== -->
-    <!-- SISI KIRI (SISA AREA FULL-WIDTH): PAPAN BLOK 3D + CANVAS CORET -->
-    <!-- ========================================================== -->
-    <main id="board-viewport" class="canvas-grab w-full lg:flex-1 h-[48%] lg:h-full relative flex items-center justify-center overflow-hidden select-none">
-        
+            <span class="hidden md:inline">Bersihkan</span>
+          </button>
+        </div>
         <!-- Layer Transformasi (Pan / Geser + Zoom) -->
         <div id="pan-zoom-layer" class="w-full h-full flex items-center justify-center origin-center transition-transform duration-75 ease-out pointer-events-none">
-            <div id="blocks-stage" class="flex flex-wrap items-end justify-center gap-8 md:gap-10 pointer-events-auto p-8">
-                <!-- Blok visual 3D dirender di sini -->
-            </div>
+          <div id="blocks-stage" class="flex flex-wrap items-end justify-center gap-8 md:gap-10 pointer-events-auto p-8">
+            <!-- Blok visual 3D dirender di sini -->
+          </div>
         </div>
-
         <!-- CANVAS TRANSPARAN UNTUK CORETAN PENJELASAN (PEN / STABILO / ERASER) -->
         <canvas id="annotation-canvas" class="absolute inset-0 w-full h-full z-20 pointer-events-none"></canvas>
-
         <!-- KONTROL NAVIGASI PAPAN DI POJOK KIRI BAWAH (Fixed & Floating 30px dari Bawah dan Kiri) -->
         <div id="board-controls" class="fixed bottom-[30px] left-[30px] z-40 flex flex-wrap items-center gap-1.5 bg-amber-100/95 border-[3px] border-zinc-900 px-2 pt-1.5 pb-3 rounded-2xl shadow-[0_7px_0_#d97706,0_9px_0_#18181b]">
-            <button onclick="zoomBoard(-0.15)" class="retro-btn btn-retro-white w-10 h-10 flex items-center justify-center font-game text-xl" title="Perkecil (Zoom Out)">
-                −
-            </button>
-            <span id="zoom-label" class="font-mono-quest text-xs font-extrabold px-1 min-w-[44px] text-center text-zinc-900">
-                100%
-            </span>
-            <button onclick="zoomBoard(0.15)" class="retro-btn btn-retro-white w-10 h-10 flex items-center justify-center font-game text-xl" title="Perbesar (Zoom In)">
-                +
-            </button>
-            <div class="w-[2px] h-6 bg-amber-400 mx-0.5"></div>
-            <button onclick="resetBoardView()" class="retro-btn btn-retro-blue px-3 h-10 flex items-center justify-center gap-1 font-mono-quest text-xs font-extrabold" title="Kembali ke Posisi Tengah">
-                <span>🎯</span>
-                <span>CENTER</span>
-            </button>
-            <button id="rotate-btn" onclick="toggleRotateBoard()" class="retro-btn btn-retro-orange px-3 h-10 flex items-center justify-center gap-1 font-mono-quest text-xs font-extrabold" title="Putar Arah Susunan Blok (Vertikal / Horizontal)">
-                <span>🔄</span>
-                <span id="rotate-label">ROTATE</span>
-            </button>
-            <!-- Tombol REARRANGE di samping ROTATE untuk mengembalikan posisi kelompok blok yang digeser -->
-            <button id="rearrange-btn" onclick="rearrangeGroups()" class="retro-btn btn-retro-green px-3 h-10 flex items-center justify-center gap-1 font-mono-quest text-xs font-extrabold" title="Kembalikan Posisi Kelompok Blok ke Susunan Semula">
-                <span>🧲</span>
-                <span>REARRANGE</span>
-            </button>
+          <button onclick="zoomBoard(-0.15)" class="retro-btn btn-retro-white w-10 h-10 flex items-center justify-center font-game text-xl" title="Perkecil (Zoom Out)"> − </button>
+          <span id="zoom-label" class="font-mono-quest text-xs font-extrabold px-1 min-w-[44px] text-center text-zinc-900"> 100% </span>
+          <button onclick="zoomBoard(0.15)" class="retro-btn btn-retro-white w-10 h-10 flex items-center justify-center font-game text-xl" title="Perbesar (Zoom In)"> + </button>
+          <div class="w-[2px] h-6 bg-amber-400 mx-0.5"></div>
+          <button onclick="resetBoardView()" class="retro-btn btn-retro-blue px-3 h-10 flex items-center justify-center gap-1 font-mono-quest text-xs font-extrabold" title="Kembali ke Posisi Tengah">
+            <span>🎯</span>
+            <span>Tengah</span>
+          </button>
+          <button id="rotate-btn" onclick="toggleRotateBoard()" class="retro-btn btn-retro-orange px-3 h-10 flex items-center justify-center gap-1 font-mono-quest text-xs font-extrabold" title="Putar Arah Susunan Blok (Vertikal / Horizontal)">
+            <span>🔄</span>
+            <span id="rotate-label">Putar</span>
+          </button>
+          <!-- Tombol REARRANGE di samping ROTATE untuk mengembalikan posisi kelompok blok yang digeser -->
+          <button id="rearrange-btn" onclick="rearrangeGroups()" class="retro-btn btn-retro-green px-3 h-10 flex items-center justify-center gap-1 font-mono-quest text-xs font-extrabold" title="Kembalikan Posisi Kelompok Blok ke Susunan Semula">
+            <span>🧲</span>
+            <span>Rapikan</span>
+          </button>
         </div>
-
-        <!-- KONTROL HOME & MENU GAMES DI TENGAH BAWAH (Fixed & Floating 30px dari Bawah) -->
-        <div id="bottom-center-nav" class="fixed bottom-[30px] left-1/2 -translate-x-1/2 z-40 flex items-center gap-1.5 bg-amber-100/95 border-[3px] border-zinc-900 px-2 pt-1.5 pb-3 rounded-2xl shadow-[0_7px_0_#d97706,0_9px_0_#18181b]">
-            <button type="button" onclick="navigateToPage('../index.html', 'Halaman Utama (Home)')" class="retro-btn btn-retro-yellow px-3.5 h-10 flex items-center justify-center gap-1 font-mono-quest text-xs font-extrabold" title="Kembali ke Halaman Utama">
-                <span>🏠</span>
-                <span>HOME</span>
-            </button>
-            <div class="w-[2px] h-6 bg-amber-400 mx-0.5"></div>
-            <button type="button" onclick="toggleGamesMenu()" class="retro-btn btn-retro-purple px-3.5 h-10 flex items-center justify-center gap-1 font-mono-quest text-xs font-extrabold" title="Pilih Daftar Game">
-                <span>🎮</span>
-                <span>MENU</span>
-            </button>
-        </div>
-
         <!-- Notifikasi Peringatan / Info (Bergaya Retro) -->
         <div id="toast-message" class="hidden absolute top-20 left-1/2 -translate-x-1/2 bg-amber-300 border-[3px] border-zinc-900 text-zinc-900 px-5 py-2 rounded-full shadow-[0_5px_0_#18181b] font-extrabold text-xs md:text-sm items-center gap-2 z-50">
-            <span>⚡</span>
-            <span id="toast-text">Pesan informasi!</span>
+          <span>⚡</span>
+          <span id="toast-text">Pesan informasi!</span>
         </div>
-    </main>
-
-    <!-- ========================================================== -->
-    <!-- POPUP MENU DAFTAR GAME DI FOLDER GAMES                     -->
-    <!-- ========================================================== -->
-    <div id="games-menu-modal" class="hidden fixed inset-0 z-50 bg-zinc-900/50 backdrop-blur-[2px] items-center justify-center p-4" onclick="closeGamesMenuOnBackdrop(event)">
-        <div class="bg-amber-50 border-[4px] border-zinc-900 rounded-[28px] shadow-[0_10px_0_#d97706,0_13px_0_#18181b,0_20px_30px_rgba(0,0,0,0.3)] w-full max-w-sm p-5 flex flex-col gap-4 relative">
-            <!-- Header Popup -->
-            <div class="flex items-center justify-between border-b-[3px] border-zinc-900 pb-3">
-                <div class="flex items-center gap-2">
-                    <span class="text-2xl">🕹️</span>
-                    <h2 class="font-game text-xl text-zinc-900 tracking-wide">PILIH GAME</h2>
+      </main>
+      <!-- ========================================================== -->
+      <!-- POPUP MENU DAFTAR GAME DI FOLDER GAMES                     -->
+      <!-- ========================================================== -->
+      <div id="games-menu-modal" class="hidden fixed inset-0 z-50 bg-zinc-900/50 backdrop-blur-[2px] items-center justify-center p-4" onclick="closeGamesMenuOnBackdrop(event)">
+        <div class="games-popup-panel flex flex-col gap-4 relative">
+          <!-- Header Popup -->
+          <div class="games-popup-header flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <h2 class="games-popup-title">Pilih game</h2>
+            </div>
+            <button type="button" onclick="toggleGamesMenu(false)" class="retro-btn btn-retro-pink w-10 h-10 flex items-center justify-center font-game text-base" title="Tutup Menu"> ✕ </button>
+          </div>
+          <!-- Daftar Game di Folder games -->
+          <div class="flex flex-col gap-3.5">
+            <!-- Game 1: Kalkulator Ajaib -->
+            <button type="button" onclick="selectCurrentGame()" class="game-menu-card retro-btn btn-retro-blue p-3.5 flex items-center justify-between text-left w-full">
+              <div class="flex items-center gap-3">
+                <span class="text-2xl bg-white/25 p-2 rounded-xl border-2 border-zinc-900">🧮</span>
+                <div>
+                  <div class="font-game text-base tracking-wide text-white text-outline-dark">KALKULATOR AJAIB</div>
                 </div>
-                <button type="button" onclick="toggleGamesMenu(false)" class="retro-btn btn-retro-pink w-10 h-10 flex items-center justify-center font-game text-base" title="Tutup Menu">
-                    ✕
-                </button>
-            </div>
-
-            <!-- Daftar Game di Folder games -->
-            <div class="flex flex-col gap-3.5">
-                <!-- Game 1: Kalkulator Ajaib -->
-                <button type="button" onclick="selectCurrentGame()" class="retro-btn btn-retro-blue p-3.5 flex items-center justify-between text-left w-full">
-                    <div class="flex items-center gap-3">
-                        <span class="text-2xl bg-white/25 p-2 rounded-xl border-2 border-zinc-900">🧮</span>
-                        <div>
-                            <div class="font-game text-base tracking-wide text-white text-outline-dark">KALKULATOR AJAIB</div>
-                            <div class="font-mono-quest text-[11px] font-bold text-sky-100">kalkulator-ajaib.html</div>
-                        </div>
-                    </div>
-                    <span class="bg-amber-300 text-zinc-900 border-2 border-zinc-900 text-[10px] font-extrabold px-2 py-0.5 rounded-full">
-                        AKTIF
-                    </span>
-                </button>
-
-                <!-- Game 2: RPG Number Bound -->
-                <button type="button" onclick="navigateToPage('rpg-number-bound.html', 'RPG Number Bound')" class="retro-btn btn-retro-orange p-3.5 flex items-center justify-between text-left w-full">
-                    <div class="flex items-center gap-3">
-                        <span class="text-2xl bg-white/40 p-2 rounded-xl border-2 border-zinc-900">⚔️</span>
-                        <div>
-                            <div class="font-game text-base tracking-wide text-zinc-900">RPG NUMBER BOUND</div>
-                            <div class="font-mono-quest text-[11px] font-bold text-zinc-800">rpg-number-bound.html</div>
-                        </div>
-                    </div>
-                    <span class="bg-white text-zinc-900 border-2 border-zinc-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full">
-                        MAIN ▶
-                    </span>
-                </button>
-            </div>
+              </div>
+              <span class="bg-amber-300 text-zinc-900 border-2 border-zinc-900 text-[10px] font-extrabold px-2 py-0.5 rounded-full"> AKTIF </span>
+            </button>
+            <!-- Game 2: RPG Number Bound -->
+            <button type="button" onclick="navigateToPage('rpg-number-bound.html', 'RPG Number Bound')" class="game-menu-card retro-btn btn-retro-orange p-3.5 flex items-center justify-between text-left w-full">
+              <div class="flex items-center gap-3">
+                <span class="text-2xl bg-white/40 p-2 rounded-xl border-2 border-zinc-900">⚔️</span>
+                <div>
+                  <div class="font-game text-base tracking-wide text-zinc-900">RPG NUMBER BOUND</div>
+                </div>
+              </div>
+              <span class="bg-white text-zinc-900 border-2 border-zinc-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full"> MAIN ▶ </span>
+            </button>
+          </div>
         </div>
-    </div>
-
-    <!-- ========================================================== -->
-    <!-- SISI KANAN (FIXED 285PX): NOTIF QUEST ATAS + TOY CALCULATOR -->
-    <!-- ========================================================== -->
-    <aside class="w-full lg:w-[285px] shrink-0 h-[52%] lg:h-full flex flex-col items-center justify-center gap-3.5 p-3 lg:px-0 lg:pr-5 z-20 overflow-y-auto">
-        
+      </div>
+      <!-- ========================================================== -->
+      <!-- SISI KANAN (FIXED 285PX): NOTIF QUEST ATAS + TOY CALCULATOR -->
+      <!-- ========================================================== -->
+      <aside class="calculator-panel" aria-label="Kalkulator visual">
         <!-- POPUP QUEST RETRO DI ATAS KALKULATOR -->
         <div id="quest-popup" class="quest-bubble font-mono-quest w-full max-w-[285px] p-3 flex items-start gap-2.5 transition-all duration-200">
-            <!-- Tombol Ikon Quest / Sound Bulat 3D -->
-            <button id="sound-toggle" class="retro-btn btn-retro-green w-10 h-10 shrink-0 rounded-full flex items-center justify-center text-lg font-bold mt-0.5" title="Suara Game">
-                🔊
-            </button>
-            
-            <!-- Isi Teks Quest / Penjelasan Operasi -->
-            <div class="flex-1 min-w-0">
-                <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                    <span id="quest-badge" class="bg-amber-300 border-2 border-zinc-900 text-zinc-900 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase">
-                        QUEST HITUNG
-                    </span>
-                    <span id="quest-step-count" class="text-xs font-extrabold text-blue-600"></span>
-                </div>
-                <p id="visual-description" class="text-xs sm:text-sm font-bold text-zinc-900 leading-snug tracking-tight">
-                    Tekan angka di kalkulator untuk menyusun blok 3D!
-                </p>
+          <!-- Tombol Ikon Quest / Sound Bulat 3D -->
+          <button id="sound-toggle" class="retro-btn btn-retro-green w-10 h-10 shrink-0 rounded-full flex items-center justify-center text-lg font-bold mt-0.5" title="Suara Game"> 🔊 </button>
+          <!-- Isi Teks Quest / Penjelasan Operasi -->
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+              <span id="quest-badge" class="bg-amber-300 border-2 border-zinc-900 text-zinc-900 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase"> QUEST HITUNG </span>
+              <span id="quest-step-count" class="text-xs font-extrabold text-blue-600"></span>
             </div>
+            <p id="visual-description" class="text-xs sm:text-sm font-bold text-zinc-900 leading-snug tracking-tight"> Tekan angka di kalkulator untuk menyusun blok 3D! </p>
+          </div>
         </div>
-
         <!-- PANEL KALKULATOR 3D TACTILE SOFT-CHICLET (SEPERTI GAMBAR REFERENSI) -->
         <div class="toy-calc-body w-full max-w-[285px] p-3 flex flex-col gap-3">
-            
-            <!-- Layar Angka & Operasi di Atas Kalkulator -->
-            <div class="toy-screen-well p-2.5 flex flex-col justify-between min-h-[76px]">
-                <div class="flex justify-between items-center">
-                    <span class="text-[10px] font-extrabold text-amber-900 uppercase tracking-wider bg-amber-300/70 px-2 py-0.5 rounded-lg border border-amber-500">
-                        OPERASI
-                    </span>
-                    <span id="calc-result" class="font-game text-lg md:text-xl text-emerald-400 text-outline-dark tracking-wide">
-                        
-                    </span>
-                </div>
-                
-                <!-- Angka yang diklik beserta operasinya -->
-                <div id="calc-expression" class="font-game text-2xl text-amber-950 text-right tracking-wider mt-1 truncate">
-                    0
-                </div>
+          <!-- Layar Angka & Operasi di Atas Kalkulator -->
+          <div class="toy-screen-well p-2.5 flex flex-col justify-between min-h-[76px]">
+            <div class="flex justify-between items-center">
+              <span class="text-[10px] font-extrabold text-amber-900 uppercase tracking-wider bg-amber-300/70 px-2 py-0.5 rounded-lg border border-amber-500"> OPERASI </span>
+              <span id="calc-result" class="font-game text-lg md:text-xl text-emerald-400 text-outline-dark tracking-wide"></span>
             </div>
-
-            <!-- Grid Tombol 3D Soft-Chiclet Toy Keyboard (Lebih Rapat & Tinggi Shadow 3D-nya) -->
-            <div class="toy-key-well grid grid-cols-4 gap-x-1.5 gap-y-2.5">
-                <!-- Baris 1: AC (Merah), ⌫ (Kuning-Oranye), ÷ (Biru Langit) -->
-                <button onclick="handleClear()" class="toy-key toy-key-red col-span-2 h-11 text-base">
-                    <span class="toy-key-label">AC</span>
-                </button>
-                <button onclick="handleBackspace()" class="toy-key toy-key-yellow h-11 text-lg">
-                    <span class="toy-key-label">⌫</span>
-                </button>
-                <button onclick="handleOperator('/')" class="toy-key toy-key-blue h-11 text-xl">
-                    <span class="toy-key-label">÷</span>
-                </button>
-
-                <!-- Baris 2: 7, 8 (Putih Krem), 9 (Biru Langit), × (Kuning-Oranye) -->
-                <button onclick="handleNumber('7')" class="toy-key toy-key-white h-11 text-xl">
-                    <span class="toy-key-label">7</span>
-                </button>
-                <button onclick="handleNumber('8')" class="toy-key toy-key-white h-11 text-xl">
-                    <span class="toy-key-label">8</span>
-                </button>
-                <button onclick="handleNumber('9')" class="toy-key toy-key-blue h-11 text-xl">
-                    <span class="toy-key-label">9</span>
-                </button>
-                <button onclick="handleOperator('*')" class="toy-key toy-key-yellow h-11 text-xl">
-                    <span class="toy-key-label">×</span>
-                </button>
-
-                <!-- Baris 3: 4, 5, 6 (Putih Krem), − (Kuning-Oranye) -->
-                <button onclick="handleNumber('4')" class="toy-key toy-key-white h-11 text-xl">
-                    <span class="toy-key-label">4</span>
-                </button>
-                <button onclick="handleNumber('5')" class="toy-key toy-key-white h-11 text-xl">
-                    <span class="toy-key-label">5</span>
-                </button>
-                <button onclick="handleNumber('6')" class="toy-key toy-key-white h-11 text-xl">
-                    <span class="toy-key-label">6</span>
-                </button>
-                <button onclick="handleOperator('-')" class="toy-key toy-key-yellow h-11 text-xl">
-                    <span class="toy-key-label">−</span>
-                </button>
-
-                <!-- Baris 4: 1 (Putih Krem), 2 (Kuning-Oranye), 3 (Putih Krem), + (Biru Langit) -->
-                <button onclick="handleNumber('1')" class="toy-key toy-key-white h-11 text-xl">
-                    <span class="toy-key-label">1</span>
-                </button>
-                <button onclick="handleNumber('2')" class="toy-key toy-key-yellow h-11 text-xl">
-                    <span class="toy-key-label">2</span>
-                </button>
-                <button onclick="handleNumber('3')" class="toy-key toy-key-white h-11 text-xl">
-                    <span class="toy-key-label">3</span>
-                </button>
-                <button onclick="handleOperator('+')" class="toy-key toy-key-blue h-11 text-xl">
-                    <span class="toy-key-label">+</span>
-                </button>
-
-                <!-- Baris 5: 0 (Putih Krem) + = (Kuning-Oranye Lebar bergaya Space bar dengan garis diagonal) -->
-                <button onclick="handleNumber('0')" class="toy-key toy-key-white h-11 text-xl">
-                    <span class="toy-key-label">0</span>
-                </button>
-                <button onclick="handleEquals()" class="toy-key toy-key-yellow col-span-3 h-11 text-xl">
-                    <span class="toy-space-stripe">
-                        <span class="toy-key-label">=</span>
-                    </span>
-                </button>
-            </div>
+            <!-- Angka yang diklik beserta operasinya -->
+            <div id="calc-expression" class="font-game text-2xl text-amber-950 text-right tracking-wider mt-1 truncate"> 0 </div>
+          </div>
+          <!-- Grid Tombol 3D Soft-Chiclet Toy Keyboard (Lebih Rapat & Tinggi Shadow 3D-nya) -->
+          <div class="toy-key-well grid grid-cols-4 gap-x-1.5 gap-y-2.5">
+            <!-- Baris 1: AC (Merah), ⌫ (Kuning-Oranye), ÷ (Biru Langit) -->
+            <button onclick="handleClear()" class="toy-key toy-key-red col-span-2 h-11 text-base">
+              <span class="toy-key-label">AC</span>
+            </button>
+            <button onclick="handleBackspace()" class="toy-key toy-key-yellow h-11 text-lg">
+              <span class="toy-key-label">⌫</span>
+            </button>
+            <button onclick="handleOperator('/')" class="toy-key toy-key-blue h-11 text-xl">
+              <span class="toy-key-label">÷</span>
+            </button>
+            <!-- Baris 2: 7, 8 (Putih Krem), 9 (Biru Langit), × (Kuning-Oranye) -->
+            <button onclick="handleNumber('7')" class="toy-key toy-key-white h-11 text-xl">
+              <span class="toy-key-label">7</span>
+            </button>
+            <button onclick="handleNumber('8')" class="toy-key toy-key-white h-11 text-xl">
+              <span class="toy-key-label">8</span>
+            </button>
+            <button onclick="handleNumber('9')" class="toy-key toy-key-blue h-11 text-xl">
+              <span class="toy-key-label">9</span>
+            </button>
+            <button onclick="handleOperator('*')" class="toy-key toy-key-yellow h-11 text-xl">
+              <span class="toy-key-label">×</span>
+            </button>
+            <!-- Baris 3: 4, 5, 6 (Putih Krem), − (Kuning-Oranye) -->
+            <button onclick="handleNumber('4')" class="toy-key toy-key-white h-11 text-xl">
+              <span class="toy-key-label">4</span>
+            </button>
+            <button onclick="handleNumber('5')" class="toy-key toy-key-white h-11 text-xl">
+              <span class="toy-key-label">5</span>
+            </button>
+            <button onclick="handleNumber('6')" class="toy-key toy-key-white h-11 text-xl">
+              <span class="toy-key-label">6</span>
+            </button>
+            <button onclick="handleOperator('-')" class="toy-key toy-key-yellow h-11 text-xl">
+              <span class="toy-key-label">−</span>
+            </button>
+            <!-- Baris 4: 1 (Putih Krem), 2 (Kuning-Oranye), 3 (Putih Krem), + (Biru Langit) -->
+            <button onclick="handleNumber('1')" class="toy-key toy-key-white h-11 text-xl">
+              <span class="toy-key-label">1</span>
+            </button>
+            <button onclick="handleNumber('2')" class="toy-key toy-key-yellow h-11 text-xl">
+              <span class="toy-key-label">2</span>
+            </button>
+            <button onclick="handleNumber('3')" class="toy-key toy-key-white h-11 text-xl">
+              <span class="toy-key-label">3</span>
+            </button>
+            <button onclick="handleOperator('+')" class="toy-key toy-key-blue h-11 text-xl">
+              <span class="toy-key-label">+</span>
+            </button>
+            <!-- Baris 5: 0 (Putih Krem) + = (Kuning-Oranye Lebar bergaya Space bar dengan garis diagonal) -->
+            <button onclick="handleNumber('0')" class="toy-key toy-key-white h-11 text-xl">
+              <span class="toy-key-label">0</span>
+            </button>
+            <button onclick="handleEquals()" class="toy-key toy-key-yellow col-span-3 h-11 text-xl">
+              <span class="toy-space-stripe">
+                <span class="toy-key-label">=</span>
+              </span>
+            </button>
+          </div>
         </div>
-    </aside>
-
+      </aside>
+    </div>
     <!-- ========================================================== -->
     <!-- LOGIKA JAVASCRIPT: BLOK STICKING, DRAG GRUP, & CORET CANVAS -->
     <!-- ========================================================== -->
     <script>
-        let state = {
-            firstNum: '',
-            operator: null,
-            secondNum: '',
-            isResultShown: false,
-            soundEnabled: true,
-            isHorizontal: false,
-            zoom: 1,
-            panX: 0,
-            panY: 0,
-            drawTool: 'move', // 'move' | 'pen' | 'highlighter' | 'eraser'
-            drawColor: '#ef4444'
-        };
-
-        const MAX_VISUAL_NUM = 50;
-
-        // Referensi DOM
-        const exprEl = document.getElementById('calc-expression');
-        const resultEl = document.getElementById('calc-result');
-        const stageEl = document.getElementById('blocks-stage');
-        const descEl = document.getElementById('visual-description');
-        const questBadgeEl = document.getElementById('quest-badge');
-        const questStepEl = document.getElementById('quest-step-count');
-        const toastEl = document.getElementById('toast-message');
-        const toastTextEl = document.getElementById('toast-text');
-        const soundBtn = document.getElementById('sound-toggle');
-
-        // Referensi DOM untuk Pan, Zoom & Rotate Papan
-        const boardViewport = document.getElementById('board-viewport');
-        const panZoomLayer = document.getElementById('pan-zoom-layer');
-        const zoomLabel = document.getElementById('zoom-label');
-        const rotateBtn = document.getElementById('rotate-btn');
-        const rotateLabel = document.getElementById('rotate-label');
-
-        // Referensi DOM untuk Popup Menu Games
-        const gamesMenuModal = document.getElementById('games-menu-modal');
-
-        // ==========================================================
-        // LOGIKA POPUP MENU GAMES & NAVIGASI HALAMAN AMAN
-        // ==========================================================
-        function toggleGamesMenu(forceState) {
-            if (!gamesMenuModal) return;
-            playPopSound('E5');
-            const isHidden = gamesMenuModal.classList.contains('hidden');
-            const shouldOpen = typeof forceState === 'boolean' ? forceState : isHidden;
-
-            if (shouldOpen) {
-                gamesMenuModal.classList.remove('hidden');
-                gamesMenuModal.classList.add('flex');
-            } else {
-                gamesMenuModal.classList.add('hidden');
-                gamesMenuModal.classList.remove('flex');
-            }
+      let state = {
+        firstNum: '',
+        operator: null,
+        secondNum: '',
+        isResultShown: false,
+        soundEnabled: true,
+        isHorizontal: false,
+        zoom: 1,
+        panX: 0,
+        panY: 0,
+        drawTool: 'move', // 'move' | 'pen' | 'highlighter' | 'eraser'
+        drawColor: '#ef4444'
+      };
+      const MAX_VISUAL_NUM = 50;
+      if (location.protocol === 'file:') {
+        document.querySelectorAll('.kitoro-header a[href="/"]').forEach(link => link.href = '../index.html');
+      }
+      // Referensi DOM
+      const exprEl = document.getElementById('calc-expression');
+      const resultEl = document.getElementById('calc-result');
+      const stageEl = document.getElementById('blocks-stage');
+      const descEl = document.getElementById('visual-description');
+      const questBadgeEl = document.getElementById('quest-badge');
+      const questStepEl = document.getElementById('quest-step-count');
+      const toastEl = document.getElementById('toast-message');
+      const toastTextEl = document.getElementById('toast-text');
+      const soundBtn = document.getElementById('sound-toggle');
+      // Referensi DOM untuk Pan, Zoom & Rotate Papan
+      const boardViewport = document.getElementById('board-viewport');
+      const panZoomLayer = document.getElementById('pan-zoom-layer');
+      const zoomLabel = document.getElementById('zoom-label');
+      const rotateBtn = document.getElementById('rotate-btn');
+      const rotateLabel = document.getElementById('rotate-label');
+      // Referensi DOM untuk Popup Menu Games
+      const gamesMenuModal = document.getElementById('games-menu-modal');
+      // ==========================================================
+      // LOGIKA POPUP MENU GAMES & NAVIGASI HALAMAN AMAN
+      // ==========================================================
+      function toggleGamesMenu(forceState) {
+        if (!gamesMenuModal) return;
+        playPopSound('E5');
+        const isHidden = gamesMenuModal.classList.contains('hidden');
+        const shouldOpen = typeof forceState === 'boolean' ? forceState : isHidden;
+        if (shouldOpen) {
+          gamesMenuModal.classList.remove('hidden');
+          gamesMenuModal.classList.add('flex');
+        } else {
+          gamesMenuModal.classList.add('hidden');
+          gamesMenuModal.classList.remove('flex');
         }
+      }
 
-        function closeGamesMenuOnBackdrop(e) {
-            if (e.target === gamesMenuModal) {
-                toggleGamesMenu(false);
-            }
+      function closeGamesMenuOnBackdrop(e) {
+        if (e.target === gamesMenuModal) {
+          toggleGamesMenu(false);
         }
+      }
 
-        function selectCurrentGame() {
-            toggleGamesMenu(false);
-            showToast('Kamu sedang memainkan Kalkulator Ajaib!');
+      function selectCurrentGame() {
+        toggleGamesMenu(false);
+        showToast('Kamu sedang memainkan Kalkulator Ajaib!');
+      }
+
+      function navigateToPage(targetUrl, pageLabel) {
+        playPopSound('G5');
+        toggleGamesMenu(false);
+        const isPreviewSandbox = window.location.protocol === 'about:' || window.location.protocol === 'blob:' || window.location.protocol === 'data:' || window.location.href === 'about:srcdoc';
+        if (isPreviewSandbox) {
+          showToast(`Navigasi ke ${pageLabel} (${targetUrl}) aktif saat dibuka di folder game!`);
+          return;
         }
-
-        function navigateToPage(targetUrl, pageLabel) {
-            playPopSound('G5');
-            toggleGamesMenu(false);
-
-            const isPreviewSandbox =
-                window.location.protocol === 'about:' ||
-                window.location.protocol === 'blob:' ||
-                window.location.protocol === 'data:' ||
-                window.location.href === 'about:srcdoc';
-
-            if (isPreviewSandbox) {
-                showToast(`Navigasi ke ${pageLabel} (${targetUrl}) aktif saat dibuka di folder game!`);
-                return;
-            }
-
-            try {
-                window.location.assign(targetUrl);
-            } catch (err) {
-                showToast(`Membuka ${pageLabel}: ${targetUrl}`);
-            }
+        try {
+          window.location.assign(targetUrl);
+        } catch (err) {
+          showToast(`Membuka ${pageLabel}: ${targetUrl}`);
         }
+      }
+      // ==========================================================
+      // LOGIKA CANVAS CORET (PEN, STABILO, ERASER, COLOR PICKER)
+      // ==========================================================
+      const drawCanvas = document.getElementById('annotation-canvas');
+      const drawCtx = drawCanvas ? drawCanvas.getContext('2d') : null;
+      let isDrawing = false;
+      let lastDrawX = 0;
+      let lastDrawY = 0;
 
-        // ==========================================================
-        // LOGIKA CANVAS CORET (PEN, STABILO, ERASER, COLOR PICKER)
-        // ==========================================================
-        const drawCanvas = document.getElementById('annotation-canvas');
-        const drawCtx = drawCanvas ? drawCanvas.getContext('2d') : null;
-        let isDrawing = false;
-        let lastDrawX = 0;
-        let lastDrawY = 0;
-
-        function resizeAnnotationCanvas() {
-            if (!drawCanvas || !drawCtx || !boardViewport) return;
-            const rect = boardViewport.getBoundingClientRect();
-            const w = Math.max(1, Math.floor(rect.width));
-            const h = Math.max(1, Math.floor(rect.height));
-
-            const tempCanvas = document.createElement('canvas');
-            tempCanvas.width = drawCanvas.width || w;
-            tempCanvas.height = drawCanvas.height || h;
-            const tempCtx = tempCanvas.getContext('2d');
-            if (drawCanvas.width > 0 && drawCanvas.height > 0) {
-                tempCtx.drawImage(drawCanvas, 0, 0);
-            }
-
-            drawCanvas.width = w;
-            drawCanvas.height = h;
-            drawCtx.drawImage(tempCanvas, 0, 0);
+      function resizeAnnotationCanvas() {
+        if (!drawCanvas || !drawCtx || !boardViewport) return;
+        const rect = boardViewport.getBoundingClientRect();
+        const w = Math.max(1, Math.floor(rect.width));
+        const h = Math.max(1, Math.floor(rect.height));
+        const tempCanvas = document.createElement('canvas');
+        tempCanvas.width = drawCanvas.width || w;
+        tempCanvas.height = drawCanvas.height || h;
+        const tempCtx = tempCanvas.getContext('2d');
+        if (drawCanvas.width > 0 && drawCanvas.height > 0) {
+          tempCtx.drawImage(drawCanvas, 0, 0);
         }
+        drawCanvas.width = w;
+        drawCanvas.height = h;
+        drawCtx.drawImage(tempCanvas, 0, 0);
+      }
+      window.addEventListener('resize', resizeAnnotationCanvas);
+      window.addEventListener('load', resizeAnnotationCanvas);
 
-        window.addEventListener('resize', resizeAnnotationCanvas);
-        window.addEventListener('load', resizeAnnotationCanvas);
-
-        function setDrawTool(tool) {
-            playPopSound('E5');
-            state.drawTool = tool;
-
-            ['move', 'pen', 'highlighter', 'eraser'].forEach(t => {
-                const btn = document.getElementById(`tool-${t}`);
-                if (!btn) return;
-                if (t === tool) {
-                    btn.classList.add('tool-active', 'btn-retro-blue');
-                    btn.classList.remove('btn-retro-white');
-                } else {
-                    btn.classList.remove('tool-active', 'btn-retro-blue');
-                    btn.classList.add('btn-retro-white');
-                }
-            });
-
-            if (drawCanvas) {
-                if (tool === 'move') {
-                    drawCanvas.classList.add('pointer-events-none');
-                    drawCanvas.style.cursor = 'default';
-                } else {
-                    drawCanvas.classList.remove('pointer-events-none');
-                    drawCanvas.style.cursor = tool === 'eraser' ? 'cell' : 'crosshair';
-                }
-            }
-        }
-
-        function setDrawColor(hexColor) {
-            state.drawColor = hexColor;
-            const picker = document.getElementById('draw-color-picker');
-            if (picker && picker.value !== hexColor) {
-                picker.value = hexColor;
-            }
-            if (state.drawTool === 'move' || state.drawTool === 'eraser') {
-                setDrawTool('pen');
-            }
-        }
-
-        function clearDrawingCanvas() {
-            if (!drawCanvas || !drawCtx) return;
-            playPopSound('C4');
-            drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
-        }
-
-        function getCanvasPoint(e) {
-            const rect = drawCanvas.getBoundingClientRect();
-            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-            return {
-                x: clientX - rect.left,
-                y: clientY - rect.top
-            };
-        }
-
-        function startStroke(e) {
-            if (!drawCtx || state.drawTool === 'move') return;
-            isDrawing = true;
-            const pt = getCanvasPoint(e);
-            lastDrawX = pt.x;
-            lastDrawY = pt.y;
-            drawStrokeSegment(pt.x, pt.y, true);
-        }
-
-        function moveStroke(e) {
-            if (!isDrawing || !drawCtx || state.drawTool === 'move') return;
-            if (e.cancelable) e.preventDefault();
-            const pt = getCanvasPoint(e);
-            drawStrokeSegment(pt.x, pt.y, false);
-            lastDrawX = pt.x;
-            lastDrawY = pt.y;
-        }
-
-        function endStroke() {
-            isDrawing = false;
-        }
-
-        function drawStrokeSegment(x, y, isDot) {
-            if (!drawCtx) return;
-            drawCtx.save();
-            drawCtx.lineCap = 'round';
-            drawCtx.lineJoin = 'round';
-
-            if (state.drawTool === 'pen') {
-                drawCtx.globalCompositeOperation = 'source-over';
-                drawCtx.globalAlpha = 1;
-                drawCtx.strokeStyle = state.drawColor;
-                drawCtx.lineWidth = 4;
-            } else if (state.drawTool === 'highlighter') {
-                drawCtx.globalCompositeOperation = 'source-over';
-                drawCtx.globalAlpha = 0.28;
-                drawCtx.strokeStyle = state.drawColor;
-                drawCtx.lineWidth = 22;
-            } else if (state.drawTool === 'eraser') {
-                drawCtx.globalCompositeOperation = 'destination-out';
-                drawCtx.globalAlpha = 1;
-                drawCtx.strokeStyle = 'rgba(0,0,0,1)';
-                drawCtx.lineWidth = 28;
-            }
-
-            drawCtx.beginPath();
-            if (isDot) {
-                drawCtx.moveTo(x, y);
-                drawCtx.lineTo(x + 0.1, y + 0.1);
-            } else {
-                drawCtx.moveTo(lastDrawX, lastDrawY);
-                drawCtx.lineTo(x, y);
-            }
-            drawCtx.stroke();
-            drawCtx.restore();
-        }
-
+      function setDrawTool(tool) {
+        playPopSound('E5');
+        state.drawTool = tool;
+        ['move', 'pen', 'highlighter', 'eraser'].forEach(t => {
+          const btn = document.getElementById(`tool-${t}`);
+          if (!btn) return;
+          if (t === tool) {
+            btn.classList.add('tool-active', 'btn-retro-blue');
+            btn.classList.remove('btn-retro-white');
+          } else {
+            btn.classList.remove('tool-active', 'btn-retro-blue');
+            btn.classList.add('btn-retro-white');
+          }
+        });
         if (drawCanvas) {
-            drawCanvas.addEventListener('mousedown', startStroke);
-            drawCanvas.addEventListener('mousemove', moveStroke);
-            window.addEventListener('mouseup', endStroke);
-
-            drawCanvas.addEventListener('touchstart', startStroke, { passive: false });
-            drawCanvas.addEventListener('touchmove', moveStroke, { passive: false });
-            window.addEventListener('touchend', endStroke);
+          if (tool === 'move') {
+            drawCanvas.classList.add('pointer-events-none');
+            drawCanvas.style.cursor = 'default';
+          } else {
+            drawCanvas.classList.remove('pointer-events-none');
+            drawCanvas.style.cursor = tool === 'eraser' ? 'cell' : 'crosshair';
+          }
         }
+      }
 
-        // ==========================================================
-        // LOGIKA DRAG MASING-MASING KELOMPOK BLOK & TOMBOL REARRANGE
-        // ==========================================================
-        function makeGroupDraggable(groupEl) {
-            if (!groupEl) return;
-            groupEl.classList.add('draggable-group');
-            groupEl.dataset.dx = '0';
-            groupEl.dataset.dy = '0';
-
-            let dragging = false;
-            let startClientX = 0;
-            let startClientY = 0;
-            let originDx = 0;
-            let originDy = 0;
-
-            const onDown = (clientX, clientY) => {
-                if (state.drawTool !== 'move') return;
-                dragging = true;
-                startClientX = clientX;
-                startClientY = clientY;
-                originDx = parseFloat(groupEl.dataset.dx || '0');
-                originDy = parseFloat(groupEl.dataset.dy || '0');
-                groupEl.style.transition = 'none';
-            };
-
-            const onMove = (clientX, clientY) => {
-                if (!dragging) return;
-                const newDx = originDx + (clientX - startClientX) / state.zoom;
-                const newDy = originDy + (clientY - startClientY) / state.zoom;
-                groupEl.dataset.dx = String(newDx);
-                groupEl.dataset.dy = String(newDy);
-                groupEl.style.transform = `translate(${newDx}px, ${newDy}px)`;
-            };
-
-            const onUp = () => {
-                if (!dragging) return;
-                dragging = false;
-            };
-
-            groupEl.addEventListener('mousedown', (e) => {
-                if (state.drawTool !== 'move') return;
-                e.stopPropagation();
-                onDown(e.clientX, e.clientY);
-            });
-
-            window.addEventListener('mousemove', (e) => {
-                if (dragging) onMove(e.clientX, e.clientY);
-            });
-
-            window.addEventListener('mouseup', onUp);
-
-            groupEl.addEventListener('touchstart', (e) => {
-                if (state.drawTool !== 'move' || e.touches.length !== 1) return;
-                e.stopPropagation();
-                onDown(e.touches[0].clientX, e.touches[0].clientY);
-            }, { passive: true });
-
-            window.addEventListener('touchmove', (e) => {
-                if (dragging && e.touches.length === 1) {
-                    onMove(e.touches[0].clientX, e.touches[0].clientY);
-                }
-            }, { passive: true });
-
-            window.addEventListener('touchend', onUp);
+      function setDrawColor(hexColor) {
+        state.drawColor = hexColor;
+        const picker = document.getElementById('draw-color-picker');
+        if (picker && picker.value !== hexColor) {
+          picker.value = hexColor;
         }
-
-        function rearrangeGroups() {
-            playPopSound('A5');
-            const groups = document.querySelectorAll('.draggable-group');
-            groups.forEach(g => {
-                g.dataset.dx = '0';
-                g.dataset.dy = '0';
-                g.style.transition = 'transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1)';
-                g.style.transform = 'translate(0px, 0px)';
-            });
-            showToast('Kelompok blok dikembalikan ke posisi semula!');
+        if (state.drawTool === 'move' || state.drawTool === 'eraser') {
+          setDrawTool('pen');
         }
+      }
 
-        // ==========================================================
-        // LOGIKA DRAG/PAN, ZOOM, RESET CENTER, DAN ROTATE PAPAN
-        // ==========================================================
-        let isDraggingBoard = false;
-        let dragStartX = 0;
-        let dragStartY = 0;
+      function clearDrawingCanvas() {
+        if (!drawCanvas || !drawCtx) return;
+        playPopSound('C4');
+        drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+      }
 
-        function applyBoardTransform() {
-            if (!panZoomLayer || !zoomLabel || !boardViewport) return;
-            panZoomLayer.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
-            zoomLabel.textContent = `${Math.round(state.zoom * 100)}%`;
-            boardViewport.style.backgroundPosition = `${state.panX}px ${state.panY}px, ${state.panX}px ${state.panY}px, ${state.panX}px ${state.panY}px`;
+      function getCanvasPoint(e) {
+        const rect = drawCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      function startStroke(e) {
+        if (!drawCtx || state.drawTool === 'move') return;
+        isDrawing = true;
+        const pt = getCanvasPoint(e);
+        lastDrawX = pt.x;
+        lastDrawY = pt.y;
+        drawStrokeSegment(pt.x, pt.y, true);
+      }
+
+      function moveStroke(e) {
+        if (!isDrawing || !drawCtx || state.drawTool === 'move') return;
+        if (e.cancelable) e.preventDefault();
+        const pt = getCanvasPoint(e);
+        drawStrokeSegment(pt.x, pt.y, false);
+        lastDrawX = pt.x;
+        lastDrawY = pt.y;
+      }
+
+      function endStroke() {
+        isDrawing = false;
+      }
+
+      function drawStrokeSegment(x, y, isDot) {
+        if (!drawCtx) return;
+        drawCtx.save();
+        drawCtx.lineCap = 'round';
+        drawCtx.lineJoin = 'round';
+        if (state.drawTool === 'pen') {
+          drawCtx.globalCompositeOperation = 'source-over';
+          drawCtx.globalAlpha = 1;
+          drawCtx.strokeStyle = state.drawColor;
+          drawCtx.lineWidth = 4;
+        } else if (state.drawTool === 'highlighter') {
+          drawCtx.globalCompositeOperation = 'source-over';
+          drawCtx.globalAlpha = 0.28;
+          drawCtx.strokeStyle = state.drawColor;
+          drawCtx.lineWidth = 22;
+        } else if (state.drawTool === 'eraser') {
+          drawCtx.globalCompositeOperation = 'destination-out';
+          drawCtx.globalAlpha = 1;
+          drawCtx.strokeStyle = 'rgba(0,0,0,1)';
+          drawCtx.lineWidth = 28;
         }
-
-        function zoomBoard(delta) {
-            playPopSound('F5');
-            state.zoom = Math.min(2.2, Math.max(0.4, +(state.zoom + delta).toFixed(2)));
-            applyBoardTransform();
+        drawCtx.beginPath();
+        if (isDot) {
+          drawCtx.moveTo(x, y);
+          drawCtx.lineTo(x + 0.1, y + 0.1);
+        } else {
+          drawCtx.moveTo(lastDrawX, lastDrawY);
+          drawCtx.lineTo(x, y);
         }
-
-        function resetBoardView() {
-            playPopSound('A5');
-            state.zoom = 1;
-            state.panX = 0;
-            state.panY = 0;
-            applyBoardTransform();
-        }
-
-        function toggleRotateBoard() {
-            playPopSound('G5');
-            state.isHorizontal = !state.isHorizontal;
-            if (rotateBtn) {
-                rotateBtn.classList.toggle('btn-retro-orange', !state.isHorizontal);
-                rotateBtn.classList.toggle('btn-retro-purple', state.isHorizontal);
-            }
-            if (rotateLabel) {
-                rotateLabel.textContent = state.isHorizontal ? 'TIDUR' : 'ROTATE';
-            }
-            renderVisualBlocks();
-        }
-
-        if (boardViewport) {
-            boardViewport.addEventListener('mousedown', (e) => {
-                if (state.drawTool !== 'move') return;
-                if (e.target.closest('#board-controls') || e.target.closest('#draw-toolbar') || e.target.closest('#bottom-center-nav') || e.target.closest('.draggable-group')) return;
-                isDraggingBoard = true;
-                dragStartX = e.clientX - state.panX;
-                dragStartY = e.clientY - state.panY;
-                if (panZoomLayer) panZoomLayer.style.transition = 'none';
-            });
-
-            boardViewport.addEventListener('touchstart', (e) => {
-                if (state.drawTool !== 'move') return;
-                if (e.target.closest('#board-controls') || e.target.closest('#draw-toolbar') || e.target.closest('#bottom-center-nav') || e.target.closest('.draggable-group') || e.touches.length !== 1) return;
-                isDraggingBoard = true;
-                dragStartX = e.touches[0].clientX - state.panX;
-                dragStartY = e.touches[0].clientY - state.panY;
-                if (panZoomLayer) panZoomLayer.style.transition = 'none';
-            }, { passive: true });
-
-            boardViewport.addEventListener('wheel', (e) => {
-                e.preventDefault();
-                const delta = e.deltaY < 0 ? 0.1 : -0.1;
-                zoomBoard(delta);
-            }, { passive: false });
-        }
-
+        drawCtx.stroke();
+        drawCtx.restore();
+      }
+      if (drawCanvas) {
+        drawCanvas.addEventListener('mousedown', startStroke);
+        drawCanvas.addEventListener('mousemove', moveStroke);
+        window.addEventListener('mouseup', endStroke);
+        drawCanvas.addEventListener('touchstart', startStroke, {
+          passive: false
+        });
+        drawCanvas.addEventListener('touchmove', moveStroke, {
+          passive: false
+        });
+        window.addEventListener('touchend', endStroke);
+      }
+      // ==========================================================
+      // LOGIKA DRAG MASING-MASING KELOMPOK BLOK & TOMBOL REARRANGE
+      // ==========================================================
+      function makeGroupDraggable(groupEl) {
+        if (!groupEl) return;
+        groupEl.classList.add('draggable-group');
+        groupEl.dataset.dx = '0';
+        groupEl.dataset.dy = '0';
+        let dragging = false;
+        let startClientX = 0;
+        let startClientY = 0;
+        let originDx = 0;
+        let originDy = 0;
+        const onDown = (clientX, clientY) => {
+          if (state.drawTool !== 'move') return;
+          dragging = true;
+          startClientX = clientX;
+          startClientY = clientY;
+          originDx = parseFloat(groupEl.dataset.dx || '0');
+          originDy = parseFloat(groupEl.dataset.dy || '0');
+          groupEl.style.transition = 'none';
+        };
+        const onMove = (clientX, clientY) => {
+          if (!dragging) return;
+          const newDx = originDx + (clientX - startClientX) / state.zoom;
+          const newDy = originDy + (clientY - startClientY) / state.zoom;
+          groupEl.dataset.dx = String(newDx);
+          groupEl.dataset.dy = String(newDy);
+          groupEl.style.transform = `translate(${newDx}px, ${newDy}px)`;
+        };
+        const onUp = () => {
+          if (!dragging) return;
+          dragging = false;
+        };
+        groupEl.addEventListener('mousedown', (e) => {
+          if (state.drawTool !== 'move') return;
+          e.stopPropagation();
+          onDown(e.clientX, e.clientY);
+        });
         window.addEventListener('mousemove', (e) => {
-            if (!isDraggingBoard) return;
-            state.panX = e.clientX - dragStartX;
-            state.panY = e.clientY - dragStartY;
-            applyBoardTransform();
+          if (dragging) onMove(e.clientX, e.clientY);
         });
-
-        window.addEventListener('mouseup', () => {
-            if (isDraggingBoard) {
-                isDraggingBoard = false;
-                if (panZoomLayer) panZoomLayer.style.transition = 'transform 75ms ease-out';
-            }
+        window.addEventListener('mouseup', onUp);
+        groupEl.addEventListener('touchstart', (e) => {
+          if (state.drawTool !== 'move' || e.touches.length !== 1) return;
+          e.stopPropagation();
+          onDown(e.touches[0].clientX, e.touches[0].clientY);
+        }, {
+          passive: true
         });
-
         window.addEventListener('touchmove', (e) => {
-            if (!isDraggingBoard || e.touches.length !== 1) return;
-            state.panX = e.touches[0].clientX - dragStartX;
-            state.panY = e.touches[0].clientY - dragStartY;
-            applyBoardTransform();
-        }, { passive: true });
-
-        window.addEventListener('touchend', () => {
-            if (isDraggingBoard) {
-                isDraggingBoard = false;
-                if (panZoomLayer) panZoomLayer.style.transition = 'transform 75ms ease-out';
-            }
+          if (dragging && e.touches.length === 1) {
+            onMove(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, {
+          passive: true
         });
+        window.addEventListener('touchend', onUp);
+      }
 
-        // Audio Synthesizer Retro dengan Tone.js
-        let synth = null;
-        function playPopSound(note = 'C5') {
-            if (!state.soundEnabled) return;
-            try {
-                if (typeof Tone === 'undefined') return;
-                if (!synth) {
-                    synth = new Tone.Synth({
-                        oscillator: { type: 'triangle' },
-                        envelope: { attack: 0.01, decay: 0.08, sustain: 0, release: 0.08 }
-                    }).toDestination();
-                }
-                if (Tone.context.state !== 'running') {
-                    Tone.start();
-                }
-                synth.triggerAttackRelease(note, '16n');
-            } catch (e) {
-                // Abaikan jika browser memblokir autoplay audio
+      function rearrangeGroups() {
+        playPopSound('A5');
+        const groups = document.querySelectorAll('.draggable-group');
+        groups.forEach(g => {
+          g.dataset.dx = '0';
+          g.dataset.dy = '0';
+          g.style.transition = 'transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1)';
+          g.style.transform = 'translate(0px, 0px)';
+        });
+        showToast('Kelompok blok dikembalikan ke posisi semula!');
+      }
+      // ==========================================================
+      // LOGIKA DRAG/PAN, ZOOM, RESET CENTER, DAN ROTATE PAPAN
+      // ==========================================================
+      let isDraggingBoard = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+
+      function applyBoardTransform() {
+        if (!panZoomLayer || !zoomLabel || !boardViewport) return;
+        panZoomLayer.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
+        zoomLabel.textContent = `${Math.round(state.zoom * 100)}%`;
+        boardViewport.style.backgroundPosition = `${state.panX}px ${state.panY}px, ${state.panX}px ${state.panY}px, ${state.panX}px ${state.panY}px`;
+      }
+
+      function zoomBoard(delta) {
+        playPopSound('F5');
+        state.zoom = Math.min(2.2, Math.max(0.4, +(state.zoom + delta).toFixed(2)));
+        applyBoardTransform();
+      }
+
+      function resetBoardView() {
+        playPopSound('A5');
+        state.zoom = 1;
+        state.panX = 0;
+        state.panY = 0;
+        applyBoardTransform();
+      }
+
+      function toggleRotateBoard() {
+        playPopSound('G5');
+        state.isHorizontal = !state.isHorizontal;
+        if (rotateBtn) {
+          rotateBtn.classList.toggle('btn-retro-orange', !state.isHorizontal);
+          rotateBtn.classList.toggle('btn-retro-purple', state.isHorizontal);
+        }
+        if (rotateLabel) {
+          rotateLabel.textContent = state.isHorizontal ? 'Horizontal' : 'Putar';
+        }
+        renderVisualBlocks();
+      }
+      if (boardViewport) {
+        boardViewport.addEventListener('mousedown', (e) => {
+          if (state.drawTool !== 'move') return;
+          if (e.target.closest('#board-controls') || e.target.closest('#draw-toolbar') || e.target.closest('#bottom-center-nav') || e.target.closest('.draggable-group')) return;
+          isDraggingBoard = true;
+          dragStartX = e.clientX - state.panX;
+          dragStartY = e.clientY - state.panY;
+          if (panZoomLayer) panZoomLayer.style.transition = 'none';
+        });
+        boardViewport.addEventListener('touchstart', (e) => {
+          if (state.drawTool !== 'move') return;
+          if (e.target.closest('#board-controls') || e.target.closest('#draw-toolbar') || e.target.closest('#bottom-center-nav') || e.target.closest('.draggable-group') || e.touches.length !== 1) return;
+          isDraggingBoard = true;
+          dragStartX = e.touches[0].clientX - state.panX;
+          dragStartY = e.touches[0].clientY - state.panY;
+          if (panZoomLayer) panZoomLayer.style.transition = 'none';
+        }, {
+          passive: true
+        });
+        boardViewport.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          const delta = e.deltaY < 0 ? 0.1 : -0.1;
+          zoomBoard(delta);
+        }, {
+          passive: false
+        });
+      }
+      window.addEventListener('mousemove', (e) => {
+        if (!isDraggingBoard) return;
+        state.panX = e.clientX - dragStartX;
+        state.panY = e.clientY - dragStartY;
+        applyBoardTransform();
+      });
+      window.addEventListener('mouseup', () => {
+        if (isDraggingBoard) {
+          isDraggingBoard = false;
+          if (panZoomLayer) panZoomLayer.style.transition = 'transform 75ms ease-out';
+        }
+      });
+      window.addEventListener('touchmove', (e) => {
+        if (!isDraggingBoard || e.touches.length !== 1) return;
+        state.panX = e.touches[0].clientX - dragStartX;
+        state.panY = e.touches[0].clientY - dragStartY;
+        applyBoardTransform();
+      }, {
+        passive: true
+      });
+      window.addEventListener('touchend', () => {
+        if (isDraggingBoard) {
+          isDraggingBoard = false;
+          if (panZoomLayer) panZoomLayer.style.transition = 'transform 75ms ease-out';
+        }
+      });
+      // Audio Synthesizer Retro dengan Tone.js
+      let synth = null;
+
+      function playPopSound(note = 'C5') {
+        if (!state.soundEnabled) return;
+        try {
+          if (typeof Tone === 'undefined') return;
+          if (!synth) {
+            synth = new Tone.Synth({
+              oscillator: {
+                type: 'triangle'
+              },
+              envelope: {
+                attack: 0.01,
+                decay: 0.08,
+                sustain: 0,
+                release: 0.08
+              }
+            }).toDestination();
+          }
+          if (Tone.context.state !== 'running') {
+            Tone.start();
+          }
+          synth.triggerAttackRelease(note, '16n');
+        } catch (e) {
+          // Abaikan jika browser memblokir autoplay audio
+        }
+      }
+      if (soundBtn) {
+        soundBtn.addEventListener('click', () => {
+          state.soundEnabled = !state.soundEnabled;
+          soundBtn.textContent = state.soundEnabled ? '🔊' : '🔇';
+          soundBtn.classList.toggle('btn-retro-green', state.soundEnabled);
+          soundBtn.classList.toggle('btn-retro-white', !state.soundEnabled);
+        });
+      }
+      let toastTimeout;
+
+      function showToast(msg) {
+        if (!toastTextEl || !toastEl) return;
+        toastTextEl.textContent = msg;
+        toastEl.classList.remove('hidden');
+        toastEl.classList.add('flex');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastEl.classList.add('hidden');
+          toastEl.classList.remove('flex');
+        }, 2400);
+      }
+
+      function getOperatorSymbol(op) {
+        switch (op) {
+          case '+':
+            return '+';
+          case '-':
+            return '−';
+          case '*':
+            return '×';
+          case '/':
+            return '÷';
+          default:
+            return '';
+        }
+      }
+
+      function handleNumber(digit) {
+        playPopSound('E5');
+        if (state.isResultShown) {
+          state.firstNum = digit;
+          state.operator = null;
+          state.secondNum = '';
+          state.isResultShown = false;
+          if (resultEl) resultEl.textContent = '';
+          updateUI();
+          return;
+        }
+        if (!state.operator) {
+          if (state.firstNum === '0') state.firstNum = digit;
+          else {
+            const candidate = state.firstNum + digit;
+            if (parseInt(candidate, 10) > MAX_VISUAL_NUM) {
+              showToast(`Maksimal ${MAX_VISUAL_NUM} blok agar muat di papan!`);
+              return;
             }
-        }
-
-        if (soundBtn) {
-            soundBtn.addEventListener('click', () => {
-                state.soundEnabled = !state.soundEnabled;
-                soundBtn.textContent = state.soundEnabled ? '🔊' : '🔇';
-                soundBtn.classList.toggle('btn-retro-green', state.soundEnabled);
-                soundBtn.classList.toggle('btn-retro-white', !state.soundEnabled);
-            });
-        }
-
-        let toastTimeout;
-        function showToast(msg) {
-            if (!toastTextEl || !toastEl) return;
-            toastTextEl.textContent = msg;
-            toastEl.classList.remove('hidden');
-            toastEl.classList.add('flex');
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toastEl.classList.add('hidden');
-                toastEl.classList.remove('flex');
-            }, 2400);
-        }
-
-        function getOperatorSymbol(op) {
-            switch(op) {
-                case '+': return '+';
-                case '-': return '−';
-                case '*': return '×';
-                case '/': return '÷';
-                default: return '';
+            state.firstNum = candidate;
+          }
+        } else {
+          if (state.secondNum === '0') state.secondNum = digit;
+          else {
+            const candidate = state.secondNum + digit;
+            if (parseInt(candidate, 10) > MAX_VISUAL_NUM) {
+              showToast(`Maksimal ${MAX_VISUAL_NUM} blok agar muat di papan!`);
+              return;
             }
+            state.secondNum = candidate;
+          }
         }
+        updateUI();
+      }
 
-        function handleNumber(digit) {
-            playPopSound('E5');
+      function handleOperator(op) {
+        playPopSound('G5');
+        if (state.firstNum === '') {
+          state.firstNum = '0';
+        }
+        if (state.isResultShown && resultEl) {
+          const currentResult = parseInt(resultEl.textContent.replace('= ', ''), 10);
+          if (!isNaN(currentResult) && currentResult >= 0 && currentResult <= MAX_VISUAL_NUM) {
+            state.firstNum = String(currentResult);
+          }
+          state.secondNum = '';
+          state.isResultShown = false;
+          resultEl.textContent = '';
+        }
+        state.operator = op;
+        updateUI();
+      }
 
-            if (state.isResultShown) {
-                state.firstNum = digit;
-                state.operator = null;
-                state.secondNum = '';
-                state.isResultShown = false;
-                if (resultEl) resultEl.textContent = '';
-                updateUI();
-                return;
-            }
+      function handleClear() {
+        playPopSound('C4');
+        state.firstNum = '';
+        state.operator = null;
+        state.secondNum = '';
+        state.isResultShown = false;
+        if (resultEl) resultEl.textContent = '';
+        updateUI();
+      }
 
-            if (!state.operator) {
-                if (state.firstNum === '0') state.firstNum = digit;
-                else {
-                    const candidate = state.firstNum + digit;
-                    if (parseInt(candidate, 10) > MAX_VISUAL_NUM) {
-                        showToast(`Maksimal ${MAX_VISUAL_NUM} blok agar muat di papan!`);
-                        return;
-                    }
-                    state.firstNum = candidate;
-                }
+      function handleBackspace() {
+        playPopSound('D4');
+        if (state.isResultShown) {
+          state.isResultShown = false;
+          if (resultEl) resultEl.textContent = '';
+          updateUI();
+          return;
+        }
+        if (state.secondNum !== '') {
+          state.secondNum = state.secondNum.slice(0, -1);
+        } else if (state.operator !== null) {
+          state.operator = null;
+        } else if (state.firstNum !== '') {
+          state.firstNum = state.firstNum.slice(0, -1);
+        }
+        updateUI();
+      }
+
+      function handleEquals() {
+        if (state.firstNum === '' || !state.operator || state.secondNum === '') {
+          showToast('Pilih dua angka dan tanda operasinya dulu!');
+          return;
+        }
+        const num1 = parseInt(state.firstNum, 10);
+        const num2 = parseInt(state.secondNum, 10);
+        let res = 0;
+        if (state.operator === '+') res = num1 + num2;
+        else if (state.operator === '-') res = num1 - num2;
+        else if (state.operator === '*') res = num1 * num2;
+        else if (state.operator === '/') {
+          if (num2 === 0) {
+            showToast('Angka tidak bisa dibagi 0!');
+            return;
+          }
+          res = Number.isInteger(num1 / num2) ? (num1 / num2) : `${Math.floor(num1 / num2)} Sisa ${num1 % num2}`;
+        }
+        playPopSound('C6');
+        state.isResultShown = true;
+        if (resultEl) resultEl.textContent = `= ${res}`;
+        updateUI();
+      }
+
+      function updateUI() {
+        if (exprEl) {
+          if (state.firstNum === '' && !state.operator) {
+            exprEl.textContent = '0';
+          } else {
+            const opSym = getOperatorSymbol(state.operator);
+            exprEl.textContent = `${state.firstNum} ${opSym} ${state.secondNum}`.trim();
+          }
+        }
+        renderVisualBlocks();
+      }
+
+      function createRetroBlock(colorVariant = 'block-blue', symbol = '', isCrossed = false) {
+        const block = document.createElement('div');
+        block.className = `retro-block ${colorVariant} w-9 h-9 sm:w-10 sm:h-10 md:w-11 md:h-11 flex items-center justify-center text-zinc-900 font-extrabold text-xs sm:text-sm select-none`;
+        if (symbol) {
+          const iconSpan = document.createElement('span');
+          iconSpan.className = 'opacity-75 text-zinc-950 font-black text-xs';
+          iconSpan.textContent = symbol;
+          block.appendChild(iconSpan);
+        }
+        if (isCrossed) {
+          block.classList.add('opacity-45', 'scale-90');
+          const cross = document.createElement('div');
+          cross.className = 'absolute inset-0 flex items-center justify-center text-zinc-950 font-black text-xl';
+          cross.textContent = '✕';
+          block.appendChild(cross);
+        }
+        return block;
+      }
+      // Helper Membuat Tooltip Retro untuk Grup Blok (Penjumlahan & Pengurangan)
+      function attachGroupTooltip(groupEl, labelText) {
+        if (!groupEl || !labelText) return;
+        const tip = document.createElement('div');
+        tip.className = 'group-tooltip';
+        tip.textContent = labelText;
+        groupEl.appendChild(tip);
+      }
+      // ==========================================================
+      // HELPER KELIPATAN 10: BLOK SALING MENEMPEL (STICK EACH OTHER)
+      // ==========================================================
+      function createBase10Stacks(blocksList) {
+        const container = document.createElement('div');
+        container.className = state.isHorizontal ? 'flex flex-col items-start justify-center -space-y-[3px]' : 'flex flex-row items-end justify-center -space-x-[3px]';
+        for (let i = 0; i < blocksList.length; i += 10) {
+          const chunk = blocksList.slice(i, i + 10);
+          const stack = document.createElement('div');
+          stack.className = state.isHorizontal ? 'flex flex-row -space-x-[3px]' : 'flex flex-col-reverse -space-y-reverse -space-y-[3px]';
+          chunk.forEach(blockEl => stack.appendChild(blockEl));
+          container.appendChild(stack);
+        }
+        return container;
+      }
+      // Render Semua Blok Tanpa Outer Boundaries & Dapat Digeser per Kelompok
+      function renderVisualBlocks() {
+        if (!stageEl) return;
+        stageEl.innerHTML = '';
+        const num1 = state.firstNum !== '' ? parseInt(state.firstNum, 10) : null;
+        const num2 = state.secondNum !== '' ? parseInt(state.secondNum, 10) : null;
+        const op = state.operator;
+        // 1. Papan Kosong Awal
+        if (num1 === null) {
+          if (questBadgeEl) {
+            questBadgeEl.textContent = 'QUEST HITUNG';
+            questBadgeEl.className = 'bg-amber-300 border-2 border-zinc-900 text-zinc-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase';
+          }
+          if (questStepEl) questStepEl.textContent = '';
+          if (descEl) descEl.textContent = 'Tekan angka di kalkulator kanan untuk menyusun blok 3D!';
+          return;
+        }
+        // 2. Baru Angka Pertama
+        if (!op || num2 === null) {
+          if (questBadgeEl) {
+            questBadgeEl.textContent = 'SUSUN BLOK';
+            questBadgeEl.className = 'bg-sky-300 border-2 border-zinc-900 text-zinc-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase';
+          }
+          if (questStepEl) questStepEl.textContent = `${num1} BLOK`;
+          const tens = Math.floor(num1 / 10);
+          const ones = num1 % 10;
+          if (descEl) {
+            if (tens > 0 && ones > 0) {
+              descEl.textContent = `${num1} blok menempel rapi (${tens} kolom isi 10 + ${ones} blok di sampingnya).`;
             } else {
-                if (state.secondNum === '0') state.secondNum = digit;
-                else {
-                    const candidate = state.secondNum + digit;
-                    if (parseInt(candidate, 10) > MAX_VISUAL_NUM) {
-                        showToast(`Maksimal ${MAX_VISUAL_NUM} blok agar muat di papan!`);
-                        return;
-                    }
-                    state.secondNum = candidate;
-                }
+              descEl.textContent = `Menyusun ${num1} blok biru menempel (maksimal 10 per kolom). Geser bebas!`;
             }
-
-            updateUI();
+          }
+          if (num1 === 0) return;
+          const groupWrapper = document.createElement('div');
+          groupWrapper.className = 'flex flex-col items-center';
+          const blocks = [];
+          for (let i = 1; i <= num1; i++) {
+            blocks.push(createRetroBlock('block-blue', '✦'));
+          }
+          groupWrapper.appendChild(createBase10Stacks(blocks));
+          makeGroupDraggable(groupWrapper);
+          stageEl.appendChild(groupWrapper);
+          return;
         }
-
-        function handleOperator(op) {
-            playPopSound('G5');
-
-            if (state.firstNum === '') {
-                state.firstNum = '0';
+        // 3. PERKALIAN (×)
+        if (op === '*') {
+          const total = num1 * num2;
+          if (questBadgeEl) {
+            questBadgeEl.textContent = 'PERKALIAN ×';
+            questBadgeEl.className = 'bg-sky-400 border-2 border-zinc-900 text-zinc-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase';
+          }
+          if (questStepEl) questStepEl.textContent = `${num1} × ${num2} = ${total}`;
+          if (descEl) descEl.textContent = `${num1} blok biru direplika ${num2} kelompok tanpa kotak pembatas. Klik & geser tiap kelompok!`;
+          if (num1 === 0 || num2 === 0) return;
+          const rowContainer = document.createElement('div');
+          rowContainer.className = state.isHorizontal ? 'flex flex-col items-start justify-center gap-2.5 md:gap-3' : 'flex flex-wrap items-end justify-center gap-2.5 md:gap-3';
+          for (let g = 1; g <= num2; g++) {
+            const groupEl = document.createElement('div');
+            groupEl.className = 'flex flex-col items-center';
+            const blocks = [];
+            for (let i = 1; i <= num1; i++) {
+              blocks.push(createRetroBlock('block-blue', '✦'));
             }
-
-            if (state.isResultShown && resultEl) {
-                const currentResult = parseInt(resultEl.textContent.replace('= ', ''), 10);
-                if (!isNaN(currentResult) && currentResult >= 0 && currentResult <= MAX_VISUAL_NUM) {
-                    state.firstNum = String(currentResult);
-                }
-                state.secondNum = '';
-                state.isResultShown = false;
-                resultEl.textContent = '';
-            }
-
-            state.operator = op;
-            updateUI();
+            groupEl.appendChild(createBase10Stacks(blocks));
+            makeGroupDraggable(groupEl);
+            rowContainer.appendChild(groupEl);
+          }
+          stageEl.appendChild(rowContainer);
+          return;
         }
-
-        function handleClear() {
-            playPopSound('C4');
-            state.firstNum = '';
-            state.operator = null;
-            state.secondNum = '';
-            state.isResultShown = false;
-            if (resultEl) resultEl.textContent = '';
-            updateUI();
+        // 4. PENJUMLAHAN (+)
+        if (op === '+') {
+          const total = num1 + num2;
+          if (questBadgeEl) {
+            questBadgeEl.textContent = 'TAMBAH +';
+            questBadgeEl.className = 'bg-emerald-300 border-2 border-zinc-900 text-zinc-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase';
+          }
+          if (questStepEl) questStepEl.textContent = `${num1} + ${num2} = ${total}`;
+          if (descEl) descEl.textContent = `${num1} blok biru + ${num2} blok pink = ${total} blok saling menempel!`;
+          const groupEl = document.createElement('div');
+          groupEl.className = 'flex flex-col items-center';
+          const blocks = [];
+          for (let i = 1; i <= num1; i++) {
+            blocks.push(createRetroBlock('block-blue', '✦'));
+          }
+          for (let j = 1; j <= num2; j++) {
+            blocks.push(createRetroBlock('block-pink', '♥'));
+          }
+          groupEl.appendChild(createBase10Stacks(blocks));
+          attachGroupTooltip(groupEl, `${num1} + ${num2} = ${total} Blok`);
+          makeGroupDraggable(groupEl);
+          stageEl.appendChild(groupEl);
+          return;
         }
-
-        function handleBackspace() {
-            playPopSound('D4');
-            if (state.isResultShown) {
-                state.isResultShown = false;
-                if (resultEl) resultEl.textContent = '';
-                updateUI();
-                return;
+        // 5. PENGURANGAN (-)
+        if (op === '-') {
+          const diff = num1 - num2;
+          if (questBadgeEl) {
+            questBadgeEl.textContent = 'KURANG −';
+            questBadgeEl.className = 'bg-orange-300 border-2 border-zinc-900 text-zinc-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase';
+          }
+          if (questStepEl) questStepEl.textContent = `SISA ${Math.max(0, diff)}`;
+          if (descEl) {
+            descEl.textContent = diff >= 0 ? `${num1} blok biru dikurangi ${num2} blok oranye, tersisa ${diff} blok!` : `${num1} blok dikurangi ${num2} blok (kurang ${Math.abs(diff)}).`;
+          }
+          const groupEl = document.createElement('div');
+          groupEl.className = 'flex flex-col items-center';
+          const blocks = [];
+          const maxBlocks = Math.max(num1, num2);
+          for (let i = 1; i <= maxBlocks; i++) {
+            if (i <= diff) {
+              blocks.push(createRetroBlock('block-blue', '✦', false));
+            } else if (i <= num1) {
+              blocks.push(createRetroBlock('block-orange', '', true));
+            } else {
+              blocks.push(createRetroBlock('block-pink', '−', true));
             }
-
-            if (state.secondNum !== '') {
-                state.secondNum = state.secondNum.slice(0, -1);
-            } else if (state.operator !== null) {
-                state.operator = null;
-            } else if (state.firstNum !== '') {
-                state.firstNum = state.firstNum.slice(0, -1);
-            }
-            updateUI();
+          }
+          groupEl.appendChild(createBase10Stacks(blocks));
+          attachGroupTooltip(groupEl, diff >= 0 ? `${num1} − ${num2} = ${diff} Blok` : `${num1} − ${num2} = ${diff} (Kurang ${Math.abs(diff)})`);
+          makeGroupDraggable(groupEl);
+          stageEl.appendChild(groupEl);
+          return;
         }
-
-        function handleEquals() {
-            if (state.firstNum === '' || !state.operator || state.secondNum === '') {
-                showToast('Pilih dua angka dan tanda operasinya dulu!');
-                return;
+        // 5. PENGURANGAN (-)
+        if (op === '-') {
+          const diff = num1 - num2;
+          if (questBadgeEl) {
+            questBadgeEl.textContent = 'KURANG −';
+            questBadgeEl.className = 'bg-orange-300 border-2 border-zinc-900 text-zinc-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase';
+          }
+          if (questStepEl) questStepEl.textContent = `SISA ${Math.max(0, diff)}`;
+          if (descEl) {
+            descEl.textContent = diff >= 0 ? `${num1} blok biru dikurangi ${num2} blok oranye, tersisa ${diff} blok!` : `${num1} blok dikurangi ${num2} blok (kurang ${Math.abs(diff)}).`;
+          }
+          const groupEl = document.createElement('div');
+          groupEl.className = 'flex flex-col items-center';
+          const blocks = [];
+          const maxBlocks = Math.max(num1, num2);
+          for (let i = 1; i <= maxBlocks; i++) {
+            if (i <= diff) {
+              blocks.push(createRetroBlock('block-blue', '✦', false));
+            } else if (i <= num1) {
+              blocks.push(createRetroBlock('block-orange', '', true));
+            } else {
+              blocks.push(createRetroBlock('block-pink', '−', true));
             }
-
-            const num1 = parseInt(state.firstNum, 10);
-            const num2 = parseInt(state.secondNum, 10);
-            let res = 0;
-
-            if (state.operator === '+') res = num1 + num2;
-            else if (state.operator === '-') res = num1 - num2;
-            else if (state.operator === '*') res = num1 * num2;
-            else if (state.operator === '/') {
-                if (num2 === 0) {
-                    showToast('Angka tidak bisa dibagi 0!');
-                    return;
-                }
-                res = Number.isInteger(num1 / num2) ? (num1 / num2) : `${Math.floor(num1 / num2)} Sisa ${num1 % num2}`;
-            }
-
-            playPopSound('C6');
-            state.isResultShown = true;
-            if (resultEl) resultEl.textContent = `= ${res}`;
-            updateUI();
+          }
+          groupEl.appendChild(createBase10Stacks(blocks));
+          makeGroupDraggable(groupEl);
+          stageEl.appendChild(groupEl);
+          return;
         }
-
-        function updateUI() {
-            if (exprEl) {
-                if (state.firstNum === '' && !state.operator) {
-                    exprEl.textContent = '0';
-                } else {
-                    const opSym = getOperatorSymbol(state.operator);
-                    exprEl.textContent = `${state.firstNum} ${opSym} ${state.secondNum}`.trim();
-                }
+        // 6. PEMBAGIAN (÷)
+        if (op === '/') {
+          if (num2 === 0) {
+            if (descEl) descEl.textContent = 'Angka tidak bisa dibagi 0!';
+            return;
+          }
+          const perGroup = Math.floor(num1 / num2);
+          const remainder = num1 % num2;
+          if (questBadgeEl) {
+            questBadgeEl.textContent = 'BAGI ÷';
+            questBadgeEl.className = 'bg-purple-300 border-2 border-zinc-900 text-zinc-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase';
+          }
+          if (questStepEl) questStepEl.textContent = remainder === 0 ? `${perGroup} / KELOMPOK` : `${perGroup} SISA ${remainder}`;
+          if (descEl) {
+            descEl.textContent = remainder === 0 ? `${num1} blok dibagi menjadi ${num2} kelompok berdampingan (${perGroup} blok per kelompok). Geser bebas!` : `${num1} blok dibagi ${num2} kelompok (${perGroup} per kelompok, sisa ${remainder}).`;
+          }
+          const divRow = document.createElement('div');
+          divRow.className = state.isHorizontal ? 'flex flex-col items-start justify-center gap-8 md:gap-10' : 'flex flex-wrap items-end justify-center gap-8 md:gap-10';
+          for (let g = 1; g <= num2; g++) {
+            const groupEl = document.createElement('div');
+            groupEl.className = 'flex flex-col items-center justify-end min-w-[36px] min-h-[36px]';
+            const blocks = [];
+            for (let b = 1; b <= perGroup; b++) {
+              blocks.push(createRetroBlock('block-purple', '☾'));
             }
-
-            renderVisualBlocks();
+            groupEl.appendChild(createBase10Stacks(blocks));
+            makeGroupDraggable(groupEl);
+            divRow.appendChild(groupEl);
+          }
+          if (remainder > 0) {
+            const remGroupEl = document.createElement('div');
+            remGroupEl.className = 'flex flex-col items-center justify-end';
+            const remBlocks = [];
+            for (let r = 1; r <= remainder; r++) {
+              remBlocks.push(createRetroBlock('block-cyan', '★'));
+            }
+            remGroupEl.appendChild(createBase10Stacks(remBlocks));
+            makeGroupDraggable(remGroupEl);
+            divRow.appendChild(remGroupEl);
+          }
+          stageEl.appendChild(divRow);
         }
-
-        function createRetroBlock(colorVariant = 'block-blue', symbol = '', isCrossed = false) {
-            const block = document.createElement('div');
-            block.className = `retro-block ${colorVariant} w-9 h-9 sm:w-10 sm:h-10 md:w-11 md:h-11 flex items-center justify-center text-zinc-900 font-extrabold text-xs sm:text-sm select-none`;
-            
-            if (symbol) {
-                const iconSpan = document.createElement('span');
-                iconSpan.className = 'opacity-75 text-zinc-950 font-black text-xs';
-                iconSpan.textContent = symbol;
-                block.appendChild(iconSpan);
-            }
-
-            if (isCrossed) {
-                block.classList.add('opacity-45', 'scale-90');
-                const cross = document.createElement('div');
-                cross.className = 'absolute inset-0 flex items-center justify-center text-zinc-950 font-black text-xl';
-                cross.textContent = '✕';
-                block.appendChild(cross);
-            }
-
-            return block;
-        }
-
-        // Helper Membuat Tooltip Retro untuk Grup Blok (Penjumlahan & Pengurangan)
-        function attachGroupTooltip(groupEl, labelText) {
-            if (!groupEl || !labelText) return;
-            const tip = document.createElement('div');
-            tip.className = 'group-tooltip';
-            tip.textContent = labelText;
-            groupEl.appendChild(tip);
-        }
-
-        // ==========================================================
-        // HELPER KELIPATAN 10: BLOK SALING MENEMPEL (STICK EACH OTHER)
-        // ==========================================================
-        function createBase10Stacks(blocksList) {
-            const container = document.createElement('div');
-            container.className = state.isHorizontal
-                ? 'flex flex-col items-start justify-center -space-y-[3px]'
-                : 'flex flex-row items-end justify-center -space-x-[3px]';
-
-            for (let i = 0; i < blocksList.length; i += 10) {
-                const chunk = blocksList.slice(i, i + 10);
-                const stack = document.createElement('div');
-                stack.className = state.isHorizontal
-                    ? 'flex flex-row -space-x-[3px]'
-                    : 'flex flex-col-reverse -space-y-reverse -space-y-[3px]';
-
-                chunk.forEach(blockEl => stack.appendChild(blockEl));
-                container.appendChild(stack);
-            }
-            return container;
-        }
-
-        // Render Semua Blok Tanpa Outer Boundaries & Dapat Digeser per Kelompok
-        function renderVisualBlocks() {
-            if (!stageEl) return;
-            stageEl.innerHTML = '';
-
-            const num1 = state.firstNum !== '' ? parseInt(state.firstNum, 10) : null;
-            const num2 = state.secondNum !== '' ? parseInt(state.secondNum, 10) : null;
-            const op = state.operator;
-
-            // 1. Papan Kosong Awal
-            if (num1 === null) {
-                if (questBadgeEl) {
-                    questBadgeEl.textContent = 'QUEST HITUNG';
-                    questBadgeEl.className = 'bg-amber-300 border-2 border-zinc-900 text-zinc-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase';
-                }
-                if (questStepEl) questStepEl.textContent = '';
-                if (descEl) descEl.textContent = 'Tekan angka di kalkulator kanan untuk menyusun blok 3D!';
-                return;
-            }
-
-            // 2. Baru Angka Pertama
-            if (!op || num2 === null) {
-                if (questBadgeEl) {
-                    questBadgeEl.textContent = 'SUSUN BLOK';
-                    questBadgeEl.className = 'bg-sky-300 border-2 border-zinc-900 text-zinc-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase';
-                }
-                if (questStepEl) questStepEl.textContent = `${num1} BLOK`;
-
-                const tens = Math.floor(num1 / 10);
-                const ones = num1 % 10;
-                if (descEl) {
-                    if (tens > 0 && ones > 0) {
-                        descEl.textContent = `${num1} blok menempel rapi (${tens} kolom isi 10 + ${ones} blok di sampingnya).`;
-                    } else {
-                        descEl.textContent = `Menyusun ${num1} blok biru menempel (maksimal 10 per kolom). Geser bebas!`;
-                    }
-                }
-
-                if (num1 === 0) return;
-
-                const groupWrapper = document.createElement('div');
-                groupWrapper.className = 'flex flex-col items-center';
-
-                const blocks = [];
-                for (let i = 1; i <= num1; i++) {
-                    blocks.push(createRetroBlock('block-blue', '✦'));
-                }
-
-                groupWrapper.appendChild(createBase10Stacks(blocks));
-                makeGroupDraggable(groupWrapper);
-                stageEl.appendChild(groupWrapper);
-                return;
-            }
-
-            // 3. PERKALIAN (×)
-            if (op === '*') {
-                const total = num1 * num2;
-                if (questBadgeEl) {
-                    questBadgeEl.textContent = 'PERKALIAN ×';
-                    questBadgeEl.className = 'bg-sky-400 border-2 border-zinc-900 text-zinc-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase';
-                }
-                if (questStepEl) questStepEl.textContent = `${num1} × ${num2} = ${total}`;
-                if (descEl) descEl.textContent = `${num1} blok biru direplika ${num2} kelompok tanpa kotak pembatas. Klik & geser tiap kelompok!`;
-
-                if (num1 === 0 || num2 === 0) return;
-
-                const rowContainer = document.createElement('div');
-                rowContainer.className = state.isHorizontal
-                    ? 'flex flex-col items-start justify-center gap-2.5 md:gap-3'
-                    : 'flex flex-wrap items-end justify-center gap-2.5 md:gap-3';
-
-                for (let g = 1; g <= num2; g++) {
-                    const groupEl = document.createElement('div');
-                    groupEl.className = 'flex flex-col items-center';
-
-                    const blocks = [];
-                    for (let i = 1; i <= num1; i++) {
-                        blocks.push(createRetroBlock('block-blue', '✦'));
-                    }
-
-                    groupEl.appendChild(createBase10Stacks(blocks));
-                    makeGroupDraggable(groupEl);
-                    rowContainer.appendChild(groupEl);
-                }
-
-                stageEl.appendChild(rowContainer);
-                return;
-            }
-
-            // 4. PENJUMLAHAN (+)
-            if (op === '+') {
-                const total = num1 + num2;
-                if (questBadgeEl) {
-                    questBadgeEl.textContent = 'TAMBAH +';
-                    questBadgeEl.className = 'bg-emerald-300 border-2 border-zinc-900 text-zinc-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase';
-                }
-                if (questStepEl) questStepEl.textContent = `${num1} + ${num2} = ${total}`;
-                if (descEl) descEl.textContent = `${num1} blok biru + ${num2} blok pink = ${total} blok saling menempel!`;
-
-                const groupEl = document.createElement('div');
-                groupEl.className = 'flex flex-col items-center';
-
-                const blocks = [];
-                for (let i = 1; i <= num1; i++) {
-                    blocks.push(createRetroBlock('block-blue', '✦'));
-                }
-                for (let j = 1; j <= num2; j++) {
-                    blocks.push(createRetroBlock('block-pink', '♥'));
-                }
-
-                groupEl.appendChild(createBase10Stacks(blocks));
-                attachGroupTooltip(groupEl, `${num1} + ${num2} = ${total} Blok`);
-                makeGroupDraggable(groupEl);
-                stageEl.appendChild(groupEl);
-                return;
-            }
-
-            // 5. PENGURANGAN (-)
-            if (op === '-') {
-                const diff = num1 - num2;
-                if (questBadgeEl) {
-                    questBadgeEl.textContent = 'KURANG −';
-                    questBadgeEl.className = 'bg-orange-300 border-2 border-zinc-900 text-zinc-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase';
-                }
-                if (questStepEl) questStepEl.textContent = `SISA ${Math.max(0, diff)}`;
-                if (descEl) {
-                    descEl.textContent = diff >= 0
-                        ? `${num1} blok biru dikurangi ${num2} blok oranye, tersisa ${diff} blok!`
-                        : `${num1} blok dikurangi ${num2} blok (kurang ${Math.abs(diff)}).`;
-                }
-
-                const groupEl = document.createElement('div');
-                groupEl.className = 'flex flex-col items-center';
-
-                const blocks = [];
-                const maxBlocks = Math.max(num1, num2);
-                for (let i = 1; i <= maxBlocks; i++) {
-                    if (i <= diff) {
-                        blocks.push(createRetroBlock('block-blue', '✦', false));
-                    } else if (i <= num1) {
-                        blocks.push(createRetroBlock('block-orange', '', true));
-                    } else {
-                        blocks.push(createRetroBlock('block-pink', '−', true));
-                    }
-                }
-
-                groupEl.appendChild(createBase10Stacks(blocks));
-                attachGroupTooltip(
-                    groupEl,
-                    diff >= 0
-                        ? `${num1} − ${num2} = ${diff} Blok`
-                        : `${num1} − ${num2} = ${diff} (Kurang ${Math.abs(diff)})`
-                );
-                makeGroupDraggable(groupEl);
-                stageEl.appendChild(groupEl);
-                return;
-            }
-
-            // 5. PENGURANGAN (-)
-            if (op === '-') {
-                const diff = num1 - num2;
-                if (questBadgeEl) {
-                    questBadgeEl.textContent = 'KURANG −';
-                    questBadgeEl.className = 'bg-orange-300 border-2 border-zinc-900 text-zinc-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase';
-                }
-                if (questStepEl) questStepEl.textContent = `SISA ${Math.max(0, diff)}`;
-                if (descEl) {
-                    descEl.textContent = diff >= 0
-                        ? `${num1} blok biru dikurangi ${num2} blok oranye, tersisa ${diff} blok!`
-                        : `${num1} blok dikurangi ${num2} blok (kurang ${Math.abs(diff)}).`;
-                }
-
-                const groupEl = document.createElement('div');
-                groupEl.className = 'flex flex-col items-center';
-
-                const blocks = [];
-                const maxBlocks = Math.max(num1, num2);
-                for (let i = 1; i <= maxBlocks; i++) {
-                    if (i <= diff) {
-                        blocks.push(createRetroBlock('block-blue', '✦', false));
-                    } else if (i <= num1) {
-                        blocks.push(createRetroBlock('block-orange', '', true));
-                    } else {
-                        blocks.push(createRetroBlock('block-pink', '−', true));
-                    }
-                }
-
-                groupEl.appendChild(createBase10Stacks(blocks));
-                makeGroupDraggable(groupEl);
-                stageEl.appendChild(groupEl);
-                return;
-            }
-
-            // 6. PEMBAGIAN (÷)
-            if (op === '/') {
-                if (num2 === 0) {
-                    if (descEl) descEl.textContent = 'Angka tidak bisa dibagi 0!';
-                    return;
-                }
-
-                const perGroup = Math.floor(num1 / num2);
-                const remainder = num1 % num2;
-
-                if (questBadgeEl) {
-                    questBadgeEl.textContent = 'BAGI ÷';
-                    questBadgeEl.className = 'bg-purple-300 border-2 border-zinc-900 text-zinc-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase';
-                }
-                if (questStepEl) questStepEl.textContent = remainder === 0 ? `${perGroup} / KELOMPOK` : `${perGroup} SISA ${remainder}`;
-                if (descEl) {
-                    descEl.textContent = remainder === 0
-                        ? `${num1} blok dibagi menjadi ${num2} kelompok berdampingan (${perGroup} blok per kelompok). Geser bebas!`
-                        : `${num1} blok dibagi ${num2} kelompok (${perGroup} per kelompok, sisa ${remainder}).`;
-                }
-
-                const divRow = document.createElement('div');
-                divRow.className = state.isHorizontal
-                    ? 'flex flex-col items-start justify-center gap-8 md:gap-10'
-                    : 'flex flex-wrap items-end justify-center gap-8 md:gap-10';
-
-                for (let g = 1; g <= num2; g++) {
-                    const groupEl = document.createElement('div');
-                    groupEl.className = 'flex flex-col items-center justify-end min-w-[36px] min-h-[36px]';
-
-                    const blocks = [];
-                    for (let b = 1; b <= perGroup; b++) {
-                        blocks.push(createRetroBlock('block-purple', '☾'));
-                    }
-
-                    groupEl.appendChild(createBase10Stacks(blocks));
-                    makeGroupDraggable(groupEl);
-                    divRow.appendChild(groupEl);
-                }
-
-                if (remainder > 0) {
-                    const remGroupEl = document.createElement('div');
-                    remGroupEl.className = 'flex flex-col items-center justify-end';
-
-                    const remBlocks = [];
-                    for (let r = 1; r <= remainder; r++) {
-                        remBlocks.push(createRetroBlock('block-cyan', '★'));
-                    }
-
-                    remGroupEl.appendChild(createBase10Stacks(remBlocks));
-                    makeGroupDraggable(remGroupEl);
-                    divRow.appendChild(remGroupEl);
-                }
-
-                stageEl.appendChild(divRow);
-            }
-        }
-
-        // Dukungan Keyboard Fisik
-        window.addEventListener('keydown', (e) => {
-            if (e.key >= '0' && e.key <= '9') handleNumber(e.key);
-            else if (e.key === '+') handleOperator('+');
-            else if (e.key === '-') handleOperator('-');
-            else if (e.key === '*' || e.key === 'x' || e.key === 'X') handleOperator('*');
-            else if (e.key === '/') { e.preventDefault(); handleOperator('/'); }
-            else if (e.key === 'Enter' || e.key === '=') handleEquals();
-            else if (e.key === 'Backspace') handleBackspace();
-            else if (e.key === 'Escape') {
-                if (gamesMenuModal && !gamesMenuModal.classList.contains('hidden')) {
-                    toggleGamesMenu(false);
-                } else {
-                    handleClear();
-                }
-            }
-            else if (e.key === 'c' || e.key === 'C') handleClear();
-        });
+      }
+      // Dukungan Keyboard Fisik
+      window.addEventListener('keydown', (e) => {
+        if (e.target.closest && e.target.closest('input, a, textarea, select') && e.key !== 'Escape') return;
+        if (e.key === 'Enter' && e.target.closest && e.target.closest('button')) return;
+        if (e.key >= '0' && e.key <= '9') handleNumber(e.key);
+        else if (e.key === '+') handleOperator('+');
+        else if (e.key === '-') handleOperator('-');
+        else if (e.key === '*' || e.key === 'x' || e.key === 'X') handleOperator('*');
+        else if (e.key === '/') {
+          e.preventDefault();
+          handleOperator('/');
+        } else if (e.key === 'Enter' || e.key === '=') handleEquals();
+        else if (e.key === 'Backspace') handleBackspace();
+        else if (e.key === 'Escape') {
+          if (gamesMenuModal && !gamesMenuModal.classList.contains('hidden')) {
+            toggleGamesMenu(false);
+          } else {
+            handleClear();
+          }
+        } else if (e.key === 'c' || e.key === 'C') handleClear();
+      });
     </script>
-</body>
+  </body>
 </html>
