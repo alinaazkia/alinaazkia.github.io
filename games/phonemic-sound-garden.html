@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Kitoro Kids — Sound Garden V5</title>
+<style>
+:root{--ink:#171815;--muted:#65695f;--paper:#fff;--line:#e9e9e2;--soft:#f1f2ed;--aurora:radial-gradient(ellipse at 0% 0%,#f1c8fa 0,transparent 45%),radial-gradient(ellipse at 100% 0%,#fff0a8 0,transparent 51%),radial-gradient(ellipse at 0% 100%,#fce9bd 0,transparent 55%),linear-gradient(135deg,#f8e0d7,#e9f6d5 62%,#bae2f9);--focus:#c83e49;--grey:#90948e}
+*{box-sizing:border-box}html,body{margin:0;background:#fff;color:var(--ink);font-family:Inter,"Aptos","Segoe UI",Arial,sans-serif;font-size:16px;min-height:100%;width:100%}button,input,select{font:inherit;color:inherit}button{border:none;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}button:disabled{cursor:not-allowed;opacity:.55}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #387fb5;outline-offset:3px}button:focus:not(:focus-visible){outline:none}a{color:inherit}.app{width:100%;min-height:100vh;min-height:100dvh}.menu-page{width:100%;min-height:100vh;min-height:100dvh;background:#fff;padding:clamp(18px,3.5vw,42px) clamp(18px,4.6vw,72px) 35px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:11px;background:transparent;padding:0;text-align:left;letter-spacing:-.6px;font-size:22px;font-weight:900}.brandmark{width:42px;height:42px;background:#d8f98c;border-radius:13px;display:grid;place-items:center;transform:rotate(-7deg);font-size:27px;box-shadow:inset 0 -2px #a8cc68}.brand small{display:block;letter-spacing:0;color:var(--muted);font-size:13px;font-weight:700}.headerright{display:flex;align-items:center;gap:9px}.xp{border-radius:999px;padding:12px 17px;background:#fff2c6;font-weight:780;font-size:15px}.avatar{font-size:24px;background:#e9e4ff;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}.hero{text-align:center;margin:30px 0 28px}.hero h1{font-size:clamp(38px,5.7vw,78px);line-height:1.02;letter-spacing:-.066em;margin:0;font-weight:860}.hero h1 span{color:#90bc49}.hero p{margin:10px 0 0;color:var(--muted);font-size:clamp(15px,1.7vw,20px)}.controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:19px}.tabs{display:flex;gap:3px;align-items:center;background:#f1f2ed;padding:4px;border-radius:999px;overflow:auto;scrollbar-width:none}.tab{font-size:15px;font-weight:720;white-space:nowrap;padding:12px 16px;border-radius:999px;color:#666b61}.tab.active{background:#171815;color:#fff}.search{display:flex;align-items:center;gap:10px;padding:0 18px;border-radius:999px;background:#f2f3ee;min-height:47px;width:min(310px,100%)}.search input{width:100%;border:none;background:none;outline:none!important;min-width:0;font-size:15px}.search svg{flex:none}.viewtoggle{background:#f1f2ed;border-radius:999px;padding:4px;display:flex;align-items:center;gap:2px}.viewbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}.viewbtn.active{background:#171815;color:white}.levels{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 17px}.level{border-radius:999px;padding:10px 14px;background:#f4f5f0;font-size:13px;color:#666b61;font-weight:720}.level.active{background:#171815;color:white}.summary{display:flex;justify-content:space-between;gap:10px;margin:13px 0 13px;color:var(--muted);font-size:14px;font-weight:550}.summary strong{color:var(--ink)}
+.foldergrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px 22px;align-items:start}
+.folder{display:block;position:relative;text-align:left;width:100%;height:350px;border-radius:26px;padding:0;background:transparent;transition:transform .22s ease;isolation:isolate}.folder:hover{transform:translateY(-4px)}.folder:active{transform:translateY(0)}
+.folder-back{position:absolute;left:0;right:0;bottom:0;top:68px;border-radius:27px;background:var(--folder);box-shadow:inset 0 -5px 0 #00000009;overflow:hidden}.folder-back:before{content:"";position:absolute;height:43px;width:100%;left:0;top:0;background:#fff3;border-radius:26px 26px 0 0}
+.folder-art{position:absolute;z-index:1;top:0;left:3%;right:3%;display:flex;align-items:center;justify-content:center;gap:9px;height:105px;pointer-events:none}.arttype{font-size:clamp(29px,3.5vw,54px);letter-spacing:-.045em;font-weight:900;transform:rotate(-7deg);background:#fff;border:3px solid #171715;padding:10px 13px;border-radius:15px 15px 15px 4px;box-shadow:4px 6px 0 #171715;color:#171715;line-height:1.06;white-space:nowrap;max-width:76%;overflow:hidden;text-overflow:ellipsis}.artemoji{font-size:clamp(43px,5vw,65px);filter:drop-shadow(0 3px 2px #0002);transform:rotate(11deg);line-height:1;flex:none}
+.paperstack{position:absolute;top:111px;left:9%;right:9%;height:135px;pointer-events:none}.slip{position:absolute;background:#fff;border-radius:16px 16px 6px 6px;min-height:75px;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;padding:12px 14px;box-shadow:0 -2px 5px #00000008;border:1px solid #00000006;line-height:1.1}.slip:nth-child(1){margin:0 10%;top:0;background:#fffaf8}.slip:nth-child(2){margin:0 5%;top:31px;background:#fafafa}.slip:nth-child(3){top:62px}.slip-left{display:flex;align-items:center;gap:8px;font-weight:790;font-size:17px;letter-spacing:-.3px;min-width:0}.slip-left span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.soundbubble{display:grid;place-items:center;background:#eff0e9;font-weight:850;width:25px;height:25px;border-radius:50%;font-size:14px;color:#252620;flex:none}.slip-sound{font-size:15px;font-weight:700;color:#676b63;white-space:nowrap;margin-top:3px}
+.folderfront{position:absolute;z-index:3;bottom:8px;left:8px;right:8px;min-height:138px;padding:16px 16px 14px;background:#fff;border-radius:19px;box-shadow:0 2px 5px #00000008;display:flex;flex-direction:column;justify-content:space-between;gap:10px}.foldertitle{font-size:clamp(21px,2.3vw,31px);font-weight:860;line-height:1.05;letter-spacing:-.85px;display:block}.foldersub{font-size:14px;color:var(--muted);line-height:1.35;margin-top:6px;display:block}.frontfoot{display:flex;align-items:center;gap:12px}.mini-progress{flex:1;min-width:0}.progresslabel{display:flex;justify-content:space-between;gap:5px;font-size:12px;color:#666a61;font-weight:720;margin-bottom:6px}.minitrack{height:7px;background:#edece9;overflow:hidden;border-radius:99px;display:block}.minifill{height:100%;background:#1c1e18;border-radius:99px;display:block}.foldergo{width:40px;height:40px;background:#191a17;color:#fff;border-radius:50%;display:grid;place-items:center;flex:none}
+.foldergrid.listview{grid-template-columns:1fr;gap:12px}.listview .folder{height:128px;background:var(--folder);padding:8px 8px 8px 130px;display:flex;align-items:center}.listview .folder-back,.listview .paperstack{display:none}.listview .folder-art{left:0;right:auto;top:7px;width:130px;flex-direction:column;gap:4px;height:114px}.listview .arttype{font-size:26px;max-width:100%;padding:5px 9px;box-shadow:2px 3px 0 #171715}.listview .artemoji{font-size:36px}.listview .folderfront{position:relative;inset:auto;flex:1;min-height:100%;flex-direction:row;align-items:center;gap:20px}.listview .frontfoot{width:36%}
+.empty{text-align:center;padding:64px 10px;color:var(--muted)}.folder-heading{display:flex;align-items:center;gap:14px;margin:31px 0 12px}.backcircle{width:46px;height:46px;border-radius:50%;background:#f2f3ee;display:grid;place-items:center;flex:none}.folder-heading h1{font-size:clamp(26px,3.8vw,42px);line-height:1.06;margin:0;letter-spacing:-1.4px}.folder-heading p{font-size:14px;color:var(--muted);margin:5px 0 0}.folder-top-actions{margin-left:auto}.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:12px 18px;border-radius:99px;font-weight:750}.primary{background:#171815;color:white}.secondary{background:#f3f4ee;color:#171815}
+.pattern-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}.pattern-choice{border:1px solid #e2e4da;background:#fafbf8;border-radius:19px;display:flex;align-items:center;justify-content:space-between;padding:20px 14px;text-align:left;gap:8px;min-height:105px}.pattern-choice:hover{border-color:#171815}.pattern-choice .pattern-main{display:flex;flex-direction:column;gap:5px;min-width:0}.pattern-choice strong{font-size:27px;font-weight:850;letter-spacing:-.7px;line-height:1.1;color:var(--focus)}.pattern-choice span{font-size:13px;color:#686c62}.pattern-choice .pattern-desc{font-size:14px;color:#2b2d26;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pattern-choice .pc-play{width:36px;height:36px;border-radius:50%;background:#171815;color:white;display:grid;place-items:center;flex:none}.section-rule{font-size:14px;color:#666c62;line-height:1.5;max-width:960px;margin:0 0 20px}
+/* Reader: a real, tilted paper stack with one upright active card. */
+body.reading{overflow:hidden;background:var(--aurora)}.reader{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;background:var(--aurora);display:flex;flex-direction:column;overflow:hidden;user-select:none;-webkit-user-select:none;padding:0 clamp(13px,3.5vw,48px) calc(12px + env(safe-area-inset-bottom))}
+.reader-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:clamp(24px,4.5vh,53px) clamp(12px,3.5vw,48px) 18px;touch-action:none;position:relative;overflow:visible}
+.card-stack{position:relative;width:min(100%,1050px);height:100%;max-height:730px;perspective:900px;touch-action:none}
+.paper-card{position:absolute;inset:0;border-radius:clamp(25px,3vw,36px);background:#fffefb;border:1px solid #e7e5da;box-shadow:0 5px 0 #d9d9cf,0 12px 35px #3b403617;overflow:hidden;transform-origin:center center;transition:transform .28s cubic-bezier(.22,.8,.2,1),box-shadow .28s,opacity .2s;will-change:transform;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:61px clamp(16px,4vw,48px) 30px;pointer-events:none}
+.paper-card.front{background:linear-gradient(145deg,#fff,#fffdf5);pointer-events:auto;box-shadow:0 5px 0 #e0ded4,0 15px 38px #4146391f}.paper-card.behind{filter:saturate(.94)}.paper-card.dragging{transition:none;cursor:grabbing}.card-badge{position:absolute;top:clamp(19px,2.6vw,31px);left:clamp(20px,3.1vw,37px);background:var(--badge,#f4d575);color:#191a17;font-size:clamp(13px,1.5vw,17px);font-weight:800;padding:9px 15px;border-radius:99px;max-width:72%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card-count{position:absolute;top:clamp(22px,3vw,38px);right:clamp(22px,3vw,38px);color:#6b7066;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.word-visual{font-size:clamp(44px,8.5vh,90px);line-height:1.04;margin:0 0 clamp(10px,2vh,22px)}.word-main{font-size:clamp(52px,10vw,132px);line-height:1.02;letter-spacing:-.06em;font-weight:870;padding:0;max-width:100%;overflow-wrap:anywhere;cursor:pointer;background:none;border:none}.word-ipa{font-family:"Segoe UI",Arial,sans-serif;font-size:clamp(26px,4.5vw,54px);font-weight:670;line-height:1.12;margin-top:clamp(10px,1.7vh,19px);letter-spacing:-.025em}.word-meaning{font-size:clamp(18px,2.5vw,27px);color:#73766c;line-height:1.3;margin-top:9px;font-weight:550;max-width:90%;text-wrap:pretty}.listen{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:47px;background:#171815;color:white;border-radius:99px;margin-top:clamp(14px,2.8vh,26px);padding:12px 23px;font-size:16px;font-weight:750}.focus-letter{color:var(--focus)}.silent-letter{color:var(--grey);text-decoration:line-through;text-decoration-thickness:.07em}
+.intro-pattern{font-size:clamp(58px,10vw,105px);line-height:1.02;letter-spacing:-.05em;font-weight:860;color:var(--focus);margin:0}.intro-sound{font-size:clamp(30px,5.2vw,59px);font-weight:770;margin:10px 0 0;line-height:1.1}.intro-rule{font-size:clamp(18px,2.35vw,25px);line-height:1.46;color:#41463d;max-width:700px;margin:22px auto 0;text-wrap:pretty;font-weight:540}.intro-examples{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:20px}.intro-example{font-weight:780;font-size:clamp(17px,2vw,23px);line-height:1.2;padding:10px 16px;border-radius:999px;background:#f0f2e9}.intro-tip{font-size:clamp(15px,1.8vw,20px);color:#666b61;line-height:1.35;margin:13px auto 0;max-width:680px}
+.lesson-caption{flex:none;text-align:center;max-width:960px;width:100%;margin:10px auto 8px;font-size:clamp(13px,1.6vw,17px);color:#4e5447;line-height:1.38;min-height:30px;padding:3px 7px;font-weight:520;text-wrap:pretty}
+.reader-controls{flex:none;display:flex;justify-content:center;align-items:center;gap:11px;position:relative;z-index:30;padding:6px 0 3px}.roundnav{min-width:48px;height:48px;padding:0 13px;display:grid;place-items:center;border-radius:99px;background:#fff;color:#171815;box-shadow:0 3px 12px #0000001b}.home-button{height:51px;min-width:99px;border-radius:99px;padding:0 30px;background:#171815;color:#fff;font-size:16px;font-weight:780;box-shadow:0 3px 12px #0000001b}.reader.drawer-open .roundnav,.reader.drawer-open .home-button{background:#fff;color:#171815}
+.drawer-overlay{position:absolute;inset:0;z-index:20;background:linear-gradient(180deg,transparent 24%,#080a0815 43%,#080a08bd 72%,#080a08 100%);opacity:0;visibility:hidden;pointer-events:none;display:flex;align-items:flex-end;transition:opacity .24s,visibility .24s;touch-action:pan-x}.drawer-overlay.open{opacity:1;visibility:visible;pointer-events:auto}.drawer-panel{width:100%;padding:25px clamp(16px,4vw,55px) calc(90px + env(safe-area-inset-bottom));transform:translateY(28px);transition:transform .24s;color:white;touch-action:pan-x}.drawer-overlay.open .drawer-panel{transform:translateY(0)}.drawer-heading{font-size:18px;font-weight:750;letter-spacing:-.35px;margin:0 0 13px;color:white}.drawer-track{display:flex;gap:11px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#ffffff60 transparent;padding:2px 1px 10px;touch-action:pan-x;overscroll-behavior-x:contain}.drawer-item{flex:0 0 clamp(160px,22vw,240px);scroll-snap-align:start;min-height:108px;padding:14px 13px;text-align:left;background:white;border:3px solid transparent;border-radius:17px;display:flex;flex-direction:column;gap:6px;justify-content:center;color:#171815;touch-action:pan-x}.drawer-item.active{border-color:var(--focus);background:#f9faef}.drawer-title{font-size:24px;font-weight:850;color:var(--focus);letter-spacing:-.8px;line-height:1.1}.drawer-desc{font-size:14px;color:#383d32;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.drawer-count{font-size:12px;color:#74796c}
+.notice{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);z-index:60;background:#171815;padding:12px 18px;border-radius:999px;color:#fff;max-width:90%;text-align:center;font-size:14px;box-shadow:0 10px 22px #0003}.notice:empty{display:none}.game-form{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:25px}.game-form select{background:#f3f4ee;border:1px solid #e4e6d9;border-radius:16px;padding:12px;max-width:280px}.quiz{max-width:730px;margin:30px auto;text-align:center}.quiz h2{font-size:clamp(45px,9vw,80px);letter-spacing:-.045em;margin:24px 0 10px}.quiz-word{font-size:inherit;letter-spacing:inherit;font-weight:inherit;padding:0}.quiz-title{font-size:36px!important}.quiz .count{font-size:14px;color:var(--muted)}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}.option{font-size:24px;font-weight:650;padding:18px 9px;background:#fafbf8;border:1px solid #ddd;min-height:55px;border-radius:16px}.option.correct{background:#d9f3d2;border-color:#86ba70}.option.wrong{background:#fce1de;border-color:#e5a59e}.quiz-feedback{min-height:22px;font-weight:700;margin:12px 0}
+@media(max-width:900px){.menu-page{padding:24px 24px 35px}.hero{margin:25px 0 23px}.foldergrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:23px 16px}.controls{gap:9px}.tabs{flex-basis:100%}.search{flex:1;width:auto;max-width:unset}.folder{height:338px}.folderfront{min-height:132px}.foldertitle{font-size:25px}.arttype{font-size:40px}.artemoji{font-size:56px}.pattern-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:901px) and (max-width:1150px){.folder{height:330px}.folderfront{min-height:132px;padding:13px 12px}.foldertitle{font-size:24px}.foldersub{font-size:13px}.slip{padding:11px 9px}.slip-left{font-size:14px}.slip-sound{font-size:13px}.paperstack{top:107px}.slip:nth-child(3){top:52px}.slip:nth-child(2){top:26px}.arttype{font-size:38px}.artemoji{font-size:48px}}
+@media(max-width:540px){.menu-page{padding:18px 14px 30px}.brandmark{height:35px;width:35px;font-size:23px}.brand{font-size:19px}.brand small{font-size:11px}.xp{padding:9px 12px;font-size:13px}.avatar{display:none}.hero{margin:24px 0 23px}.hero h1{font-size:44px}.hero p{font-size:14px}.tab{font-size:13px;padding:10px 12px}.tabs{flex-basis:100%}.foldergrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 9px}.folder{height:260px}.folder-art{height:71px;top:0;gap:4px}.arttype{font-size:25px;padding:6px 8px;border-width:2px;box-shadow:3px 4px #171715;border-radius:10px}.artemoji{font-size:31px}.folder-back{top:48px;border-radius:20px}.paperstack{top:80px;left:8%;right:8%}.slip{padding:8px 7px;min-height:50px;border-radius:10px}.slip:nth-child(2){top:21px}.slip:nth-child(3){top:42px}.slip-left{font-size:11px;gap:4px}.slip-sound{font-size:10px}.soundbubble{width:18px;height:18px;font-size:11px}.folderfront{min-height:111px;bottom:5px;left:5px;right:5px;border-radius:14px;padding:10px 10px;gap:7px}.foldertitle{font-size:19px;letter-spacing:-.5px}.foldersub{font-size:11px;margin-top:4px;line-height:1.3}.frontfoot{gap:6px}.foldergo{width:29px;height:29px}.progresslabel{font-size:10px}.minitrack{height:5px}.listview .folder{padding-left:85px;height:122px}.listview .folder-art{width:84px}.listview .folderfront{flex-direction:column;align-items:stretch;gap:6px}.listview .frontfoot{width:100%}.folder-heading{margin-top:25px}.folder-top-actions .primary{font-size:12px;padding:10px 13px}.folder-heading h1{font-size:25px}.pattern-choice{padding:13px 11px;min-height:95px}.pattern-choice strong{font-size:22px}.pattern-choice .pattern-desc{font-size:12px}.pattern-choice .pc-play{width:30px;height:30px}.reader{padding:0 10px calc(11px + env(safe-area-inset-bottom))}.reader-stage{padding:25px 12px 14px}.paper-card{padding:52px 12px 23px;border-radius:25px}.card-badge{top:18px;left:17px;padding:7px 11px;font-size:13px}.card-count{top:23px;right:19px;font-size:13px}.word-main{font-size:clamp(42px,14vw,85px)}.word-ipa{font-size:clamp(25px,7vw,44px)}.word-meaning{font-size:19px}.word-visual{font-size:clamp(44px,8vh,75px)}.intro-pattern{font-size:clamp(48px,14vw,80px)}.intro-sound{font-size:34px}.intro-rule{font-size:17px;margin-top:16px}.intro-tip{font-size:14px}.intro-examples{margin-top:15px;gap:6px}.intro-example{padding:8px 11px;font-size:16px}.lesson-caption{font-size:13px;margin:9px auto 6px;min-height:27px}.reader-controls{gap:10px}.roundnav{height:45px;min-width:45px}.home-button{height:48px}.drawer-panel{padding-bottom:82px}.drawer-item{flex-basis:165px;min-height:96px}.drawer-title{font-size:22px}}
+@media(max-height:550px) and (min-width:541px){.reader-stage{padding:16px 8vw 6px}.paper-card{padding:36px 20px 14px;border-radius:21px}.card-badge{top:12px;left:17px;padding:6px 10px;font-size:12px}.card-count{top:14px;right:18px;font-size:12px}.word-visual{font-size:42px;margin:0 0 5px}.word-main{font-size:clamp(38px,13vh,76px)}.word-ipa{font-size:27px;margin-top:6px}.word-meaning{font-size:17px;margin-top:4px}.listen{min-height:35px;font-size:13px;padding:8px 16px;margin-top:8px}.intro-pattern{font-size:46px}.intro-sound{font-size:30px;margin-top:4px}.intro-rule{font-size:16px;margin-top:8px}.intro-tip{font-size:13px;margin-top:5px}.intro-examples{margin-top:8px}.intro-example{font-size:14px;padding:5px 9px}.lesson-caption{font-size:12px;margin:4px 0;min-height:19px}.reader-controls{padding:2px 0}.roundnav,.home-button{height:39px;min-height:39px}.drawer-panel{padding-bottom:65px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.folder,.paper-card,.drawer-overlay,.drawer-panel{transition:none!important}}
+.home-button{display:inline-flex;align-items:center;justify-content:center;gap:7px}.drawer-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}.drawer-heading>div{display:flex;flex-direction:column;gap:4px}.drawer-heading span{font-size:13px;color:#ffffffbd;font-weight:550}.drawer-heading .roundnav{min-width:38px;height:38px;padding:0 8px}.reader.drawer-open .lesson-caption{visibility:hidden}
+</style>
+</head><body><div id="app" class="app"></div><div id="notice" class="notice" role="status" aria-live="polite"></div><script>
+const spec=[
+["letters","Letter Sounds","Bunyi huruf","Foundation","#F9D65B","🔤","A a","Kenali nama huruf dan bunyi yang sering diwakilinya.","Satu huruf dapat memiliki lebih dari satu bunyi. Dengarkan bunyi dasarnya, bukan hanya nama hurufnya."],
+["short","Short Vowels","Vokal pendek","Foundation","#35B9F3","🐱","a e i","Baca kata dengan vokal pendek.","Vokal dalam suku kata tertutup (biasanya CVC) sering berbunyi pendek. Ini pola umum, bukan aturan mutlak."],
+["families","Word Families","Keluarga kata","Foundation","#F68CCB","🏠","-at","Ganti bunyi awal, pertahankan bunyi akhir.","Kata dengan vokal dan konsonan akhir yang sama sering berima. Gabungkan onset dan rime."],
+["long","Long Vowels","Vokal panjang","Beginner","#FBCB77","🪁","ā ē ī","Vokal yang terdengar seperti nama huruf.","Vokal sering berbunyi panjang pada suku kata terbuka: suku kata yang berakhir dengan vokal."],
+["magic","Magic E","E ajaib","Beginner","#A9D98C","✨","a_e","E di akhir mengubah bunyi vokal.","Pola VCe: vokal + konsonan + e. E akhir biasanya diam; vokal sebelumnya sering menjadi panjang. Pengecualian: have, give, love."],
+["teams","Vowel Teams","Pasangan vokal","Beginner","#ACA5FF","🌧️","ai / ay","Dua atau lebih huruf mewakili satu bunyi.","Gabungan vokal sering mewakili satu bunyi. AI biasanya di tengah; AY sering di akhir. Ada pengecualian."],
+["multiple","Multiple Sounds","Bunyi berbeda","Patterns","#FFAA85","🌈","ea / oo","Tulisan sama, bunyi berbeda.","Ejaan bahasa Inggris berkembang dari berbagai sumber. Pola yang sama kadang berbunyi berbeda; tidak selalu ada aturan pasti."],
+["diph","Diphthongs","Bunyi luncur","Patterns","#93DBDD","🪙","/aɪ/","Dua posisi vokal dalam satu bunyi.","Geser posisi mulut dari awal ke akhir dengan satu suku kata. Jangan pisahkan menjadi dua suku kata."],
+["digraph","Consonant Digraphs","Gabungan konsonan","Beginner","#F4A9B7","🐑","sh / ch","Dua huruf bekerja sebagai satu bunyi.","Digraph ditulis dengan dua huruf yang mewakili satu fonem, misalnya SH → /ʃ/."],
+["blends","Consonant Blends","Bunyi beruntun","Patterns","#A2C4FC","🚂","bl / tr","Ucapkan setiap konsonan dengan lancar.","Dalam blend, semua konsonan tetap dibaca; jangan sisipkan e pepet di antaranya."],
+["r","R-Controlled","Vokal + R","Patterns","#E3B3EF","⭐","ar / ir","Bunyi vokal dipengaruhi R.","Pada British English non-rhotic, R tidak dibaca di akhir kata atau sebelum konsonan, tetapi memengaruhi vokal."],
+["silent","Silent Letters","Huruf diam","Advanced","#F6D67D","🗝️","kn / wr","Temukan huruf yang tidak dibunyikan.","Sebagian huruf dipertahankan dalam tulisan walaupun bunyinya berubah atau hilang dalam sejarah bahasa."],
+["hard","Hard & Soft","C dan G","Advanced","#8DD6AA","🍇","c / g","Satu huruf punya dua bunyi.","C dan G sering menjadi soft sebelum E, I, Y; G punya banyak pengecualian seperti get, give, girl."],
+["ending","Ending Sounds","Bunyi akhiran","Advanced","#9BC6FF","🎈","-s / -ed","Pelajari bunyi di akhir kata.","S dan ED pada akhiran berubah bunyi menurut fonem terakhir kata dasar, bukan sekadar huruf terakhirnya."],
+["schwa","Schwa Sound","Bunyi lemah","Advanced","#F8A0D3","🍌","/ə/","Bunyi lemah di suku kata tak bertekanan.","Vokal yang tidak mendapat tekanan sering menjadi schwa /ə/. Bunyi ini singkat dan rileks."],
+["stress","Word Stress","Tekanan kata","Advanced","#C8B6FF","🥁","/ˈ/","Temukan suku kata yang paling menonjol.","Simbol ˈ muncul sebelum suku kata dengan tekanan utama. Tekanan menjadi lebih menonjol, bukan sekadar lebih keras."]
+];
+const topics=spec.map(([id,title,subtitle,level,color,emoji,art,desc,rule])=>({id,title,subtitle,level,color,emoji,art,desc,rule,cards:[]}));
+const topic=id=>topics.find(t=>t.id===id);
+const cards=[];
+function add(id,label,sound,words,rule="",target=label,tip="",color=0){
+ const t=topic(id);const card={id:id+"-"+t.cards.length,topic:id,label,sound,rule:rule||t.rule,target,tip,color,words:words.split(";").filter(Boolean).map(row=>{let [word,ipa,meaning="",emoji=""]=row.split("|");return {word,ipa,meaning,emoji}})};
+ t.cards.push(card); cards.push(card);
+}
+const letters=[
+["A","æ","apple|ˈæpəl|apel|🍎;ant|ænt|semut|🐜;ax|æks|kapak"],
+["B","b","ball|bɔːl|bola|⚽;bat|bæt|kelelawar|🦇;bed|bɛd|tempat tidur|🛏️"],
+["C","k","cat|kæt|kucing|🐱;cup|kʌp|cangkir|☕;car|kɑː|mobil|🚗"],
+["D","d","dog|dɒɡ|anjing|🐶;duck|dʌk|bebek|🦆;door|dɔː|pintu|🚪"],
+["E","ɛ","egg|ɛɡ|telur|🥚;elf|ɛlf|peri;end|ɛnd|akhir"],
+["F","f","fish|fɪʃ|ikan|🐟;fan|fæn|kipas;fox|fɒks|rubah|🦊"],
+["G","ɡ","goat|ɡəʊt|kambing|🐐;gum|ɡʌm|permen karet;game|ɡeɪm|permainan"],
+["H","h","hat|hæt|topi|🎩;hen|hɛn|ayam|🐔;house|haʊs|rumah|🏠"],
+["I","ɪ","insect|ˈɪnsɛkt|serangga|🐞;ink|ɪŋk|tinta;ill|ɪl|sakit"],
+["J","dʒ","jam|dʒæm|selai;jet|dʒɛt|pesawat|✈️;juice|dʒuːs|minuman sari buah|🧃"],
+["K","k","kite|kaɪt|layang-layang|🪁;key|kiː|kunci|🔑;king|kɪŋ|raja|👑"],
+["L","l","lion|ˈlaɪən|singa|🦁;leaf|liːf|daun|🍃;leg|lɛɡ|kaki"],
+["M","m","moon|muːn|bulan|🌙;map|mæp|peta|🗺️;milk|mɪlk|susu|🥛"],
+["N","n","nest|nɛst|sarang|🪺;nose|nəʊz|hidung|👃;net|nɛt|jaring"],
+["O","ɒ","ox|ɒks|sapi jantan|🐂;octopus|ˈɒktəpəs|gurita|🐙;orange|ˈɒrɪndʒ|jeruk|🍊"],
+["P","p","pig|pɪɡ|babi|🐷;pen|pɛn|pena|🖊️;pot|pɒt|panci"],
+["QU","kw","queen|kwiːn|ratu|👑;quack|kwæk|suara bebek|🦆;quick|kwɪk|cepat"],
+["R","r","rat|ræt|tikus|🐀;red|rɛd|merah;rain|reɪn|hujan|🌧️"],
+["S","s","sun|sʌn|matahari|☀️;sit|sɪt|duduk;sock|sɒk|kaus kaki|🧦"],
+["T","t","tiger|ˈtaɪɡə|harimau|🐯;top|tɒp|atas;ten|tɛn|sepuluh"],
+["U","ʌ","umbrella|ʌmˈbrɛlə|payung|☂️;up|ʌp|naik;under|ˈʌndə|di bawah"],
+["V","v","van|væn|mobil van|🚐;vet|vɛt|dokter hewan;vase|vɑːz|vas"],
+["W","w","wet|wɛt|basah;web|wɛb|jaring|🕸️;water|ˈwɔːtə|air|💧"],
+["X","ks","box|bɒks|kotak|📦;fox|fɒks|rubah|🦊;six|sɪks|enam"],
+["Y","j","yes|jɛs|ya;yellow|ˈjɛləʊ|kuning;yak|jæk|yak"],
+["Z","z","zoo|zuː|kebun binatang;zip|zɪp|ritsleting;zebra|ˈzɛbrə|zebra|🦓"]
+];letters.forEach(([l,s,w])=>add("letters",l,s,w,l==="QU"?"Q biasanya diikuti U: QU sering berbunyi /kw/.":l==="X"?"Di tengah atau akhir kata, X sering mewakili dua bunyi /k/ dan /s/.":"Kenali bunyi "+l+" dalam contoh ini. Nama huruf tidak selalu sama dengan bunyinya.",l));
+const shorts=[
+["A","æ","cat|kæt|kucing|🐱;bat|bæt|kelelawar|🦇;hat|hæt|topi|🎩;map|mæp|peta|🗺️;rat|ræt|tikus|🐀;fan|fæn|kipas;jam|dʒæm|selai;bag|bæɡ|tas|🎒","Buka mulut agak lebar. Bunyi antara a dan e, tetapi tidak persis bahasa Indonesia."],
+["E","ɛ","bed|bɛd|tempat tidur|🛏️;red|rɛd|merah;pen|pɛn|pena|🖊️;ten|tɛn|sepuluh;hen|hɛn|ayam|🐔;wet|wɛt|basah;net|nɛt|jaring;leg|lɛɡ|kaki","Mulut sedikit terbuka, seperti bunyi e pada kata enak."],
+["I","ɪ","sit|sɪt|duduk;hit|hɪt|memukul;pin|pɪn|pin;big|bɪɡ|besar;pig|pɪɡ|babi|🐷;lip|lɪp|bibir;fin|fɪn|sirip;dig|dɪɡ|menggali","Lidah lebih rileks daripada /iː/. Jangan panjangkan bunyinya."],
+["O","ɒ","hot|hɒt|panas;pot|pɒt|panci;dog|dɒɡ|anjing|🐶;box|bɒks|kotak|📦;fox|fɒks|rubah|🦊;log|lɒɡ|batang kayu;top|tɒp|atas;mop|mɒp|pel","Buka rahang dengan bibir agak bulat. Bunyi o pendek versi British."],
+["U","ʌ","cup|kʌp|cangkir|☕;sun|sʌn|matahari|☀️;bus|bʌs|bus|🚌;cut|kʌt|memotong;run|rʌn|berlari;fun|fʌn|seru;mud|mʌd|lumpur;bug|bʌɡ|serangga|🐞","Rilekskan bibir, ucapkan vokal pendek tanpa membulatkan bibir."]
+];shorts.forEach(([l,s,w,tip])=>add("short",l,s,w,"Pola umum CVC (konsonan + vokal + konsonan): "+l+" sering berbunyi /"+s+"/.",l,tip));
+const onset={c:"k",g:"ɡ",j:"dʒ",ch:"tʃ",sh:"ʃ",th:"θ",qu:"kw"};
+const fams=[
+["at","æt","cat bat hat mat rat fat sat pat"],["an","æn","man fan pan can ran tan van"],["ap","æp","cap map tap nap lap gap"],["ag","æɡ","bag rag tag wag"],["am","æm","jam ham ram yam"],["ad","æd","dad bad sad mad pad"],["et","ɛt","pet wet net get let set"],["en","ɛn","pen ten hen men den"],["ed","ɛd","bed red fed led"],["ell","ɛl","bell tell well sell"],["it","ɪt","sit hit fit bit kit pit"],["in","ɪn","pin win fin tin bin"],["ig","ɪɡ","pig big dig wig fig"],["ip","ɪp","lip sip tip dip rip"],["ill","ɪl","hill fill will bill"],["ot","ɒt","hot pot dot lot not"],["og","ɒɡ","dog log fog jog"],["op","ɒp","hop top mop pop"],["ox","ɒks","box fox ox"],["ug","ʌɡ","bug mug rug hug"],["un","ʌn","sun run fun bun"],["ut","ʌt","cut hut nut but"],["up","ʌp","cup pup up"],["um","ʌm","gum hum sum mum"]
+];fams.forEach(([f,s,list])=>add("families","-"+f,s,list.split(" ").map(w=>{const o=w.slice(0,-f.length);return w+"|"+(onset[o]??o)+s}).join(";"),"Pertahankan bunyi akhir /"+s+"/, lalu ganti bunyi awal untuk membuat kata baru.",f));
+[
+["A","eɪ","apron|ˈeɪprən;baby|ˈbeɪbi;paper|ˈpeɪpə;apex|ˈeɪpɛks"],
+["E","iː","he|hiː;me|miː;we|wiː;be|biː"],
+["I","aɪ","hi|haɪ;tiger|ˈtaɪɡə;pilot|ˈpaɪlət;silent|ˈsaɪlənt"],
+["O","əʊ","go|ɡəʊ;no|nəʊ;so|səʊ;open|ˈəʊpən"],
+["U","juː","unit|ˈjuːnɪt;music|ˈmjuːzɪk;human|ˈhjuːmən;unicorn|ˈjuːnɪkɔːn"]
+].forEach(([l,s,w])=>add("long",l,s,w,"Pada suku kata terbuka, "+l+" sering berbunyi /"+s+"/.",l));
+[
+["A_E","eɪ","cape|keɪp;cake|keɪk;name|neɪm;game|ɡeɪm;late|leɪt;lake|leɪk;take|teɪk;make|meɪk"],
+["E_E","iː","these|ðiːz;theme|θiːm;scene|siːn;eve|iːv"],
+["I_E","aɪ","bike|baɪk;time|taɪm;kite|kaɪt;five|faɪv;pine|paɪn;fine|faɪn;hide|haɪd;like|laɪk"],
+["O_E","əʊ","home|həʊm;rope|rəʊp;nose|nəʊz;rose|rəʊz;hope|həʊp;note|nəʊt;bone|bəʊn;stone|stəʊn"],
+["U_E","juː","cube|kjuːb;cute|kjuːt;mute|mjuːt;use|juːz"],
+["U_E","uː","rule|ruːl;flute|fluːt;June|dʒuːn;tube|tjuːb"]
+].forEach(([l,s,w],i)=>add("magic",l,s,i===5?w.replace(";tube|tjuːb",""):w,"E akhir biasanya diam. Vokal sebelumnya dapat berbunyi /"+s+"/.",l,"Bandingkan: cap → cape, kit → kite, hop → hope.",i===5?1:0));
+const teams=[
+["AI","eɪ","rain|reɪn;train|treɪn;tail|teɪl;mail|meɪl;wait|weɪt;pain|peɪn;sail|seɪl;paint|peɪnt","AI sering berada di tengah kata atau sebelum konsonan."],
+["AY","eɪ","day|deɪ;play|pleɪ;stay|steɪ;way|weɪ;say|seɪ;pay|peɪ;may|meɪ;ray|reɪ","AY sering muncul di akhir kata atau suku kata."],
+["EE","iː","see|siː;bee|biː;tree|triː;green|ɡriːn;sleep|sliːp;feet|fiːt;seed|siːd;sheep|ʃiːp"],
+["EA","iː","tea|tiː;sea|siː;seat|siːt;meat|miːt;weak|wiːk;leaf|liːf;clean|kliːn;team|tiːm"],
+["IE","iː","field|fiːld;piece|piːs;chief|tʃiːf;thief|θiːf"],
+["OA","əʊ","boat|bəʊt;coat|kəʊt;road|rəʊd;goat|ɡəʊt;soap|səʊp;toad|təʊd;loaf|ləʊf;float|fləʊt"],
+["OE","əʊ","toe|təʊ;doe|dəʊ;foe|fəʊ"],
+["OW","əʊ","snow|snəʊ;grow|ɡrəʊ;show|ʃəʊ;low|ləʊ;blow|bləʊ;flow|fləʊ;row|rəʊ;slow|sləʊ"],
+["IGH","aɪ","night|naɪt;light|laɪt;high|haɪ;right|raɪt;bright|braɪt;sight|saɪt;fight|faɪt;tight|taɪt"],
+["IE","aɪ","pie|paɪ;tie|taɪ;lie|laɪ;die|daɪ"],
+["OO","uː","moon|muːn;food|fuːd;pool|puːl;school|skuːl;tool|tuːl;soon|suːn;boot|buːt;zoo|zuː"],
+["UE","uː","blue|bluː;true|truː;clue|kluː;glue|ɡluː"],
+["EW","uː","flew|fluː;grew|ɡruː;chew|tʃuː;threw|θruː"],
+["UI","uː","fruit|fruːt;juice|dʒuːs;suit|suːt"],
+["AU","ɔː","autumn|ˈɔːtəm;author|ˈɔːθə;sauce|sɔːs"],
+["AW","ɔː","saw|sɔː;paw|pɔː;draw|drɔː;law|lɔː"]
+];teams.forEach(([l,s,w,r])=>add("teams",l,s,w,r||"Gabungan "+l+" sering mewakili /"+s+"/, seperti pada kata-kata ini.",l));
+[
+["EA","iː",teams[3][2]],["EA","ɛ","head|hɛd;dead|dɛd;bread|brɛd;spread|sprɛd;thread|θrɛd;ready|ˈrɛdi;tread|trɛd;feather|ˈfɛðə"],["EA","eɪ","great|ɡreɪt;break|breɪk;steak|steɪk"],
+["OO","uː",teams[10][2]],["OO","ʊ","book|bʊk;look|lʊk;cook|kʊk;foot|fʊt;good|ɡʊd;wood|wʊd;hood|hʊd;stood|stʊd"],["OO","ʌ","blood|blʌd;flood|flʌd"],
+["OW","əʊ",teams[7][2]],["OW","aʊ","cow|kaʊ;now|naʊ;how|haʊ;brown|braʊn;down|daʊn;town|taʊn;crowd|kraʊd;clown|klaʊn"],
+["OU","aʊ","house|haʊs;mouse|maʊs;out|aʊt;loud|laʊd;mouth|maʊθ;cloud|klaʊd"],["OU","ʌ","young|jʌŋ;touch|tʌtʃ;country|ˈkʌntri;double|ˈdʌbəl"],["OU","uː","soup|suːp;group|ɡruːp"],["OU","əʊ","soul|səʊl;shoulder|ˈʃəʊldə"],
+["IE","iː",teams[4][2]],["IE","aɪ",teams[9][2]],["EW","uː",teams[12][2]],["EW","juː","few|fjuː;new|njuː;dew|djuː"],
+["Y","j","yes|jɛs;yellow|ˈjɛləʊ;you|juː"],["Y","ɪ","gym|dʒɪm;myth|mɪθ;symbol|ˈsɪmbəl"],["Y","i","happy|ˈhæpi;baby|ˈbeɪbi;sunny|ˈsʌni"],["Y","aɪ","fly|flaɪ;my|maɪ;cry|kraɪ"],
+["CH","tʃ","chair|tʃeə;cheese|tʃiːz;chip|tʃɪp"],["CH","k","school|skuːl;echo|ˈɛkəʊ;chemistry|ˈkɛmɪstri"],["CH","ʃ","chef|ʃɛf;machine|məˈʃiːn"],
+["TH","θ","thin|θɪn;think|θɪŋk;three|θriː;tooth|tuːθ"],["TH","ð","this|ðɪs;that|ðæt;they|ðeɪ;them|ðɛm"],
+["S","s","sun|sʌn;see|siː;bus|bʌs"],["S","z","rose|rəʊz;nose|nəʊz;music|ˈmjuːzɪk"],
+["OUGH","əʊ","though|ðəʊ;dough|dəʊ"],["OUGH","uː","through|θruː"],["OUGH","ʌf","tough|tʌf;rough|rʌf;enough|ɪˈnʌf"],["OUGH","ɔː","thought|θɔːt;bought|bɔːt"],["OUGH","ɒf","cough|kɒf"],["OUGH","aʊ","bough|baʊ"]
+].forEach(([l,s,w])=>{const n=topic("multiple").cards.filter(c=>c.label===l).length;add("multiple",l,s,w,"Pada kelompok kata ini, "+l+" berbunyi /"+s+"/. Ejaan yang sama bisa memiliki bunyi lain; dengarkan dan kenali kelompok katanya.",l,"Bandingkan dengan kartu "+l+" lainnya.",n%4)});
+[
+["aɪ","my|maɪ;fly|flaɪ;light|laɪt;bike|baɪk"],["aʊ","cow|kaʊ;house|haʊs;mouth|maʊθ;now|naʊ"],["ɔɪ","boy|bɔɪ;toy|tɔɪ;coin|kɔɪn;oil|ɔɪl"],["eɪ","day|deɪ;rain|reɪn;cake|keɪk;play|pleɪ"],["əʊ","go|ɡəʊ;boat|bəʊt;snow|snəʊ;home|həʊm"],["ɪə","ear|ɪə;near|nɪə;hear|hɪə;dear|dɪə"],["eə","hair|heə;chair|tʃeə;air|eə;fair|feə"],["ʊə","pure|pjʊə;cure|kjʊə"]
+].forEach(([s,w])=>add("diph","/"+s+"/",s,w,"Gerakkan posisi mulut dari /"+s[0]+"/ menuju /"+s.slice(1)+"/ dalam satu suku kata. Bunyi bisa berbeda menurut aksen.","","Ucapkan dengan lancar, tanpa jeda."));
+[
+["SH","ʃ","ship|ʃɪp;shop|ʃɒp;fish|fɪʃ;wish|wɪʃ;shell|ʃɛl;shoe|ʃuː;sheep|ʃiːp;dish|dɪʃ","Bibir sedikit maju seperti meminta orang diam."],
+["CH","tʃ","chair|tʃeə;cheese|tʃiːz;chip|tʃɪp;chin|tʃɪn;chat|tʃæt;lunch|lʌntʃ;much|mʌtʃ;rich|rɪtʃ","Mirip c dalam bahasa Indonesia."],
+["TH","θ","thin|θɪn;think|θɪŋk;three|θriː;thumb|θʌm;bath|bɑːθ;path|pɑːθ;teeth|tiːθ;tooth|tuːθ","Letakkan ujung lidah sedikit di antara gigi. Tiup tanpa getaran suara."],
+["TH","ð","this|ðɪs;that|ðæt;they|ðeɪ;them|ðɛm;then|ðɛn;mother|ˈmʌðə;father|ˈfɑːðə;brother|ˈbrʌðə","Posisi lidah seperti /θ/, tetapi pita suara bergetar."],
+["PH","f","phone|fəʊn;photo|ˈfəʊtəʊ;dolphin|ˈdɒlfɪn;elephant|ˈɛlɪfənt"],
+["WH","w","what|wɒt;when|wɛn;where|weə;white|waɪt"],
+["NG","ŋ","sing|sɪŋ;ring|rɪŋ;king|kɪŋ;long|lɒŋ;wing|wɪŋ"],
+["CK","k","duck|dʌk;back|bæk;neck|nɛk;sock|sɒk;clock|klɒk"],
+["GH","f","laugh|lɑːf;cough|kɒf;rough|rʌf"],
+["CH","k","school|skuːl;echo|ˈɛkəʊ;chemistry|ˈkɛmɪstri"],
+["CH","ʃ","chef|ʃɛf;machine|məˈʃiːn"]
+].forEach(([l,s,w,tip])=>add("digraph",l,s,w,"Dua huruf "+l+" mewakili bunyi /"+s+"/ dalam contoh ini.",l,tip));
+[
+["BL","bl","black|blæk;blue|bluː;block|blɒk;blink|blɪŋk"],
+["CL","kl","class|klɑːs;clean|kliːn;clock|klɒk;clap|klæp"],
+["FL","fl","fly|flaɪ;flag|flæɡ;flower|ˈflaʊə;floor|flɔː"],
+["GL","ɡl","glass|ɡlɑːs;glue|ɡluː;glad|ɡlæd;glow|ɡləʊ"],
+["PL","pl","play|pleɪ;plant|plɑːnt;please|pliːz;plum|plʌm"],
+["SL","sl","slow|sləʊ;sleep|sliːp;slide|slaɪd;slip|slɪp"],
+["BR","br","bread|brɛd;brown|braʊn;bring|brɪŋ;brush|brʌʃ"],
+["CR","kr","crab|kræb;cry|kraɪ;cream|kriːm;crash|kræʃ"],
+["DR","dr","drink|drɪŋk;dream|driːm;drive|draɪv;drop|drɒp"],
+["FR","fr","frog|frɒɡ;fruit|fruːt;friend|frɛnd;free|friː"],
+["GR","ɡr","green|ɡriːn;grass|ɡrɑːs;grow|ɡrəʊ;grape|ɡreɪp"],
+["PR","pr","price|praɪs;pray|preɪ;print|prɪnt;proud|praʊd"],
+["TR","tr","tree|triː;train|treɪn;truck|trʌk;trip|trɪp"],
+["SC","sk","scarf|skɑːf;scan|skæn;scout|skaʊt"],
+["SK","sk","sky|skaɪ;skin|skɪn;skate|skeɪt;skip|skɪp"],
+["SM","sm","small|smɔːl;smile|smaɪl;smoke|sməʊk;smell|smɛl"],
+["SN","sn","snow|snəʊ;snake|sneɪk;snack|snæk;snail|sneɪl"],
+["SP","sp","speak|spiːk;spoon|spuːn;space|speɪs;spin|spɪn"],
+["ST","st","star|stɑː;stop|stɒp;stone|stəʊn;stick|stɪk"],
+["SW","sw","swim|swɪm;sweet|swiːt;swing|swɪŋ;swan|swɒn"],
+["SCR","skr","screen|skriːn;scream|skriːm;scratch|skrætʃ"],
+["SPL","spl","splash|splæʃ;split|splɪt;splendid|ˈsplɛndɪd"],
+["SPR","spr","spring|sprɪŋ;spray|spreɪ;spread|sprɛd"],
+["STR","str","street|striːt;strong|strɒŋ;string|strɪŋ"],
+["SQU","skw","square|skweə;squid|skwɪd;squeeze|skwiːz"],
+["ND","nd","hand|hænd;wind|wɪnd;sand|sænd;pond|pɒnd"],
+["NT","nt","tent|tɛnt;plant|plɑːnt;ant|ænt;paint|peɪnt"],
+["MP","mp","lamp|læmp;jump|dʒʌmp;camp|kæmp;stamp|stæmp"],
+["ST","st","nest|nɛst;best|bɛst;fast|fɑːst;last|lɑːst"],
+["SK","sk","mask|mɑːsk;desk|dɛsk;task|tɑːsk"],
+["LK","lk","milk|mɪlk;silk|sɪlk;elk|ɛlk"],
+["LF","lf","shelf|ʃɛlf;elf|ɛlf;self|sɛlf"],
+["FT","ft","gift|ɡɪft;lift|lɪft;soft|sɒft"],
+["LT","lt","belt|bɛlt;felt|fɛlt;salt|sɔːlt"],
+["LP","lp","help|hɛlp;gulp|ɡʌlp;kelp|kɛlp"]
+].forEach(([l,s,w],i)=>add("blends",i>=25?"-"+l:l,s,w,"Baca setiap bunyi konsonan secara berurutan, tanpa menyisipkan vokal. "+(i>=25?"Di akhir kata.":"Di awal kata."),l));
+[
+["AR","ɑː","car|kɑː;star|stɑː;park|pɑːk;farm|fɑːm;dark|dɑːk"],
+["OR","ɔː","fork|fɔːk;corn|kɔːn;horse|hɔːs;short|ʃɔːt"],
+["ER","ɜː","her|hɜː;term|tɜːm;person|ˈpɜːsən;serve|sɜːv"],
+["IR","ɜː","bird|bɜːd;girl|ɡɜːl;shirt|ʃɜːt;first|fɜːst"],
+["UR","ɜː","turn|tɜːn;burn|bɜːn;hurt|hɜːt;nurse|nɜːs"],
+["AIR","eə","hair|heə;chair|tʃeə;fair|feə;pair|peə"],
+["EAR","ɪə","ear|ɪə;hear|hɪə;near|nɪə;dear|dɪə"],
+["EAR","ɜː","earth|ɜːθ;learn|lɜːn;early|ˈɜːli"],
+["ORE","ɔː","more|mɔː;store|stɔː;shore|ʃɔː"],
+["ARE","eə","care|keə;share|ʃeə;bare|beə"]
+].forEach(([l,s,w])=>add("r",l,s,w,"Dalam pengucapan British non-rhotic, "+l+" pada kata ini menghasilkan /"+s+"/.",l));
+const silent=[
+["KN","n","knife|naɪf;knee|niː;know|nəʊ;knock|nɒk;knot|nɒt;knit|nɪt","K","K pada KN di awal kata biasanya tidak dibaca."],
+["WR","r","write|raɪt;wrong|rɒŋ;wrist|rɪst;wrap|ræp;wreck|rɛk;wring|rɪŋ","W","W pada WR di awal kata biasanya tidak dibaca."],
+["MB","m","lamb|læm;thumb|θʌm;comb|kəʊm;climb|klaɪm","B","B pada MB di akhir kata sering diam."],
+["GN","n","gnome|nəʊm;gnaw|nɔː;gnat|næt","G","G pada GN di awal kata biasanya diam."],
+["IGH","aɪ","light|laɪt;night|naɪt;right|raɪt;high|haɪ","GH","IGH mewakili /aɪ/; GH tidak diucapkan tersendiri."],
+["BT","t","debt|dɛt;doubt|daʊt","B","B tidak dibaca dalam kata-kata ini."],
+["LK","k","walk|wɔːk;talk|tɔːk;chalk|tʃɔːk","L","L diam pada kata-kata ini, tetapi tidak pada milk."],
+["LM","m","calm|kɑːm;palm|pɑːm;balm|bɑːm","L","L diam pada kata-kata ini."],
+["PS","s","psychology|saɪˈkɒlədʒi;psychic|ˈsaɪkɪk","P","P pada PS di awal kata ini tidak dibaca."],
+["H","","hour|aʊə;honest|ˈɒnɪst;honour|ˈɒnə","H","H hanya diam pada kelompok kata tertentu."],
+["T","","listen|ˈlɪsən;castle|ˈkɑːsəl;whistle|ˈwɪsəl","T","T tidak dibaca pada contoh ini."],
+["W","","answer|ˈɑːnsə;sword|sɔːd;two|tuː","W","W tidak dibaca pada contoh ini."],
+["MN","m","autumn|ˈɔːtəm;column|ˈkɒləm;hymn|hɪm","N","N diam pada MN di akhir kata tertentu."]
+];silent.forEach(([l,s,w,sl,r])=>{add("silent",l,s,w,r,l,"Huruf abu-abu yang dicoret tidak memiliki bunyi sendiri.");topic("silent").cards.at(-1).silent=sl});
+[
+["Hard C","k","cat|kæt;cup|kʌp;cold|kəʊld;cake|keɪk;car|kɑː;cow|kaʊ","C biasanya /k/ sebelum A, O, U atau konsonan.","c"],
+["Soft C","s","city|ˈsɪti;cent|sɛnt;cycle|ˈsaɪkəl;cell|sɛl;cinema|ˈsɪnəmə;circle|ˈsɜːkəl","C biasanya /s/ sebelum E, I, Y.","c"],
+["Hard G","ɡ","go|ɡəʊ;game|ɡeɪm;gum|ɡʌm;gate|ɡeɪt;goat|ɡəʊt;gold|ɡəʊld","G biasanya /ɡ/ sebelum A, O, U; get, give, girl juga /ɡ/.","g"],
+["Soft G","dʒ","giant|ˈdʒaɪənt;gem|dʒɛm;gym|dʒɪm;germ|dʒɜːm;gentle|ˈdʒɛntəl;giraffe|dʒəˈrɑːf","G sering /dʒ/ sebelum E, I, Y, dengan pengecualian.","g"]
+].forEach(([l,s,w,r,t],i)=>add("hard",l,s,w,r,t,"",i%2));
+[
+["S","s","cats|kæts;books|bʊks;cups|kʌps;hats|hæts","Setelah bunyi tanpa suara /p, t, k, f, θ/.","s"],
+["S","z","dogs|dɒɡz;pens|pɛnz;boys|bɔɪz;bags|bæɡz","Setelah vokal atau bunyi bersuara, kecuali desis tertentu.","s"],
+["ES","ɪz","boxes|ˈbɒksɪz;watches|ˈwɒtʃɪz;buses|ˈbʌsɪz;dishes|ˈdɪʃɪz","Setelah /s, z, ʃ, ʒ, tʃ, dʒ/.","es"],
+["ED","t","walked|wɔːkt;helped|hɛlpt;washed|wɒʃt;jumped|dʒʌmpt","Setelah bunyi tak bersuara selain /t/.","ed"],
+["ED","d","played|pleɪd;cleaned|kliːnd;called|kɔːld;rained|reɪnd","Setelah vokal atau bunyi bersuara selain /d/.","ed"],
+["ED","ɪd","wanted|ˈwɒntɪd;needed|ˈniːdɪd;started|ˈstɑːtɪd;ended|ˈɛndɪd","Setelah bunyi /t/ atau /d/.","ed"],
+["TION","ʃən","action|ˈækʃən;station|ˈsteɪʃən;education|ˌɛdʒuˈkeɪʃən"],
+["SION","ʒən","vision|ˈvɪʒən;decision|dɪˈsɪʒən"],
+["SION","ʃən","mission|ˈmɪʃən;passion|ˈpæʃən"],
+["CIAN","ʃən","musician|mjuˈzɪʃən;magician|məˈdʒɪʃən"],
+["TURE","tʃə","picture|ˈpɪktʃə;nature|ˈneɪtʃə;future|ˈfjuːtʃə"],
+["ING","ɪŋ","playing|ˈpleɪɪŋ;reading|ˈriːdɪŋ;walking|ˈwɔːkɪŋ"],
+["LE","əl","apple|ˈæpəl;table|ˈteɪbəl;little|ˈlɪtəl"],
+["OUS","əs","famous|ˈfeɪməs;nervous|ˈnɜːvəs"],
+["NESS","nəs","kindness|ˈkaɪndnəs;sadness|ˈsædnəs"],
+["MENT","mənt","movement|ˈmuːvmənt;payment|ˈpeɪmənt"]
+].forEach(([l,s,w,r,t],i)=>add("ending","-"+l,s,w,r||"Akhiran "+l+" pada kelompok kata ini mewakili /"+s+"/.",t||l,"",i<6?i%3:0));
+add("schwa","/ə/","ə","about|əˈbaʊt|tentang;banana|bəˈnɑːnə|pisang|🍌;teacher|ˈtiːtʃə|guru;support|səˈpɔːt;problem|ˈprɒbləm;doctor|ˈdɒktə;away|əˈweɪ;today|təˈdeɪ","","","Bunyi mendekati e pepet. Ucapkan singkat dan rileks.");
+topic("schwa").cards[0].words.forEach((w,i)=>w.highlight=["a","a","er","u","e","or","a","o"][i]);
+add("stress","Word Stress","ˈ","table|ˈteɪbəl;apple|ˈæpəl;happy|ˈhæpi;teacher|ˈtiːtʃə;banana|bəˈnɑːnə;about|əˈbaʊt;today|təˈdeɪ;begin|bɪˈɡɪn","","","Tekan suku kata setelah tanda ˈ.");
+topic("stress").cards[0].words.forEach((w,i)=>w.highlight=["ta","ap","hap","tea","na","bout","day","gin"][i]);
+const ipaGroups=[
+["Short vowels",[["ɪ","sit"],["ɛ","bed"],["æ","cat"],["ɒ","hot"],["ʌ","cup"],["ʊ","book"],["ə","about"]]],
+["Long vowels",[["iː","see"],["ɑː","car"],["ɔː","door"],["uː","moon"],["ɜː","bird"]]],
+["Diphthongs",[["eɪ","day"],["aɪ","my"],["ɔɪ","boy"],["aʊ","cow"],["əʊ","go"],["ɪə","ear"],["eə","hair"],["ʊə","pure"]]],
+["Consonants",[["p","pen"],["b","ball"],["t","ten"],["d","dog"],["k","cat"],["ɡ","go"],["f","fish"],["v","van"],["θ","think"],["ð","this"],["s","sun"],["z","zoo"],["ʃ","ship"],["ʒ","vision"],["h","hat"],["tʃ","chair"],["dʒ","jam"],["m","man"],["n","net"],["ŋ","sing"],["l","lion"],["r","red"],["w","wet"],["j","yes"]]]
+];
+// Short child-friendly Indonesian glosses. One common meaning per word.
+const meaningsRaw=`about=tentang|action=tindakan|air=udara|answer=jawaban|ant=semut|apex=puncak|apple=apel|apron=celemek|author=penulis|autumn=musim gugur|away=menjauh|baby=bayi|back=belakang|bad=buruk|bag=tas|bags=tas-tas|balm=balsem|banana=pisang|bare=telanjang|bat=kelelawar|bath=mandi|be=menjadi|bed=tempat tidur|bee=lebah|begin=mulai|bell=lonceng|belt=sabuk|best=terbaik|big=besar|bike=sepeda|bill=tagihan|bin=tempat sampah|bird=burung|bit=sedikit|black=hitam|blink=berkedip|block=balok|blood=darah|blow=meniup|blue=biru|boat=perahu|bone=tulang|book=buku|books=buku-buku|boot=sepatu bot|bough=dahan|bought=membeli (lampau)|box=kotak|boxes=kotak-kotak|boy=anak laki-laki|boys=anak-anak laki-laki|bread=roti|break=memecahkan|bright=terang|bring=membawa|brother=saudara laki-laki|brown=cokelat|brush=sikat|bug=serangga|bun=roti bulat|burn=terbakar|bus=bus|buses=bus-bus|but=tetapi|cake=kue|called=memanggil (lampau)|calm=tenang|camp=kemah|can=bisa|cap=topi|cape=jubah|car=mobil|care=peduli|castle=kastel|cat=kucing|cats=kucing-kucing|cell=sel|cent=sen|chair=kursi|chalk=kapur|chat=mengobrol|cheese=keju|chef=koki|chemistry=kimia|chew=mengunyah|chief=pemimpin|chin=dagu|chip=keripik|cinema=bioskop|circle=lingkaran|city=kota|clap=bertepuk tangan|class=kelas|clean=bersih|cleaned=membersihkan (lampau)|climb=memanjat|clock=jam dinding|cloud=awan|clown=badut|clue=petunjuk|coat=mantel|coin=koin|cold=dingin|column=kolom|comb=sisir|cook=memasak|corn=jagung|cough=batuk|country=negara|cow=sapi|crab=kepiting|crash=tabrakan|cream=krim|crowd=kerumunan|cry=menangis|cube=kubus|cup=cangkir|cups=cangkir-cangkir|cure=menyembuhkan|cut=memotong|cute=lucu|cycle=siklus|dad=ayah|dark=gelap|day=hari|dead=mati|dear=tersayang|debt=utang|decision=keputusan|den=sarang|desk=meja belajar|dew=embun|die=meninggal|dig=menggali|dip=mencelupkan|dish=piring|dishes=piring-piring|doctor=dokter|doe=rusa betina|dog=anjing|dogs=anjing-anjing|dolphin=lumba-lumba|dot=titik|double=ganda|doubt=ragu|dough=adonan|down=ke bawah|draw=menggambar|dream=mimpi|drink=minum|drive=mengemudi|drop=menjatuhkan|duck=bebek|ear=telinga|early=lebih awal|earth=bumi|echo=gema|education=pendidikan|elephant=gajah|elf=peri|elk=rusa besar|ended=berakhir (lampau)|enough=cukup|eve=malam menjelang|fair=adil|famous=terkenal|fan=kipas|farm=peternakan|fast=cepat|fat=gemuk|father=ayah|feather=bulu unggas|fed=memberi makan (lampau)|feet=kaki-kaki|felt=merasakan (lampau)|few=sedikit|field=lapangan|fig=buah ara|fight=bertarung|fill=mengisi|fin=sirip|fine=baik|first=pertama|fish=ikan|fit=pas|five=lima|flag=bendera|flew=terbang (lampau)|float=mengapung|flood=banjir|floor=lantai|flow=mengalir|flower=bunga|flute=seruling|fly=terbang|foe=musuh|fog=kabut|food=makanan|foot=kaki|fork=garpu|fox=rubah|free=bebas|friend=teman|frog=katak|fruit=buah|fun=menyenangkan|future=masa depan|game=permainan|gap=celah|gate=gerbang|gem=permata|gentle=lembut|germ=kuman|get=mendapatkan|giant=raksasa|gift=hadiah|giraffe=jerapah|girl=anak perempuan|glad=senang|glass=gelas|glow=bersinar|glue=lem|gnat=agas|gnaw=menggerogoti|gnome=kurcaci|go=pergi|goat=kambing|gold=emas|good=baik|grape=anggur|grass=rumput|great=hebat|green=hijau|grew=tumbuh (lampau)|group=kelompok|grow=tumbuh|gulp=menelan|gum=permen karet|gym=gimnasium|hair=rambut|ham=daging ham|hand=tangan|happy=bahagia|hat=topi|hats=topi-topi|he=dia (laki-laki)|head=kepala|hear=mendengar|help=membantu|helped=membantu (lampau)|hen=ayam betina|her=dia (perempuan)|hi=hai|hide=bersembunyi|high=tinggi|hill=bukit|hit=memukul|home=rumah|honest=jujur|honour=kehormatan|hood=tudung|hop=melompat|hope=harapan|horse=kuda|hot=panas|hour=jam (durasi)|house=rumah|how=bagaimana|hug=memeluk|hum=bersenandung|human=manusia|hurt=sakit|hut=gubuk|hymn=nyanyian pujian|jam=selai|jog=joging|juice=jus|jump=melompat|jumped=melompat (lampau)|june=Juni|kelp=rumput laut|kindness=kebaikan|king=raja|kit=perlengkapan|kite=layang-layang|knee=lutut|knife=pisau|knit=merajut|knock=mengetuk|knot=simpul|know=tahu|lake=danau|lamb=anak domba|lamp=lampu|lap=pangkuan|last=terakhir|late=terlambat|laugh=tertawa|law=hukum|leaf=daun|learn=belajar|led=memimpin (lampau)|let=membiarkan|lie=berbaring|lift=mengangkat|light=cahaya|like=menyukai|lip=bibir|listen=mendengarkan|little=kecil|loaf=sepotong roti utuh|log=batang kayu|long=panjang|look=melihat|lot=banyak|loud=nyaring|low=rendah|lunch=makan siang|machine=mesin|mad=marah|magician=pesulap|mail=surat|make=membuat|man=pria|map=peta|mask=masker|mat=tikar|may=mungkin|me=aku|meat=daging|men=para pria|milk=susu|mission=misi|moon=bulan|mop=pel|more=lebih banyak|mother=ibu|mouse=tikus|mouth=mulut|movement=gerakan|much=banyak|mug=cangkir besar|mum=ibu|music=musik|musician=pemusik|mute=bisu|my=milikku|myth=mitos|name=nama|nap=tidur siang|nature=alam|near=dekat|neck=leher|needed=membutuhkan (lampau)|nervous=gugup|nest=sarang|net=jaring|new=baru|night=malam|no=tidak|nose=hidung|not=bukan|note=catatan|now=sekarang|nurse=perawat|nut=kacang|oil=minyak|open=membuka|out=keluar|ox=sapi jantan|pad=bantalan|pain=rasa sakit|paint=cat|pair=pasangan|palm=telapak tangan|pan=wajan|paper=kertas|park=taman|passion=semangat|pat=menepuk|path=jalan setapak|paw=telapak kaki hewan|pay=membayar|payment=pembayaran|pen=pena|pens=pena-pena|person=orang|pet=hewan peliharaan|phone=telepon|photo=foto|picture=gambar|pie=pai|piece=potongan|pig=babi|pilot=pilot|pin=pin|pine=pohon pinus|pit=lubang|plant=tanaman|play=bermain|played=bermain (lampau)|playing=sedang bermain|please=tolong|plum=buah plum|pond=kolam|pool=kolam renang|pop=meletup|pot=panci|pray=berdoa|price=harga|print=mencetak|problem=masalah|proud=bangga|psychic=cenayang|psychology=psikologi|pup=anak anjing|pure=murni|rag=kain lap|rain=hujan|rained=turun hujan (lampau)|ram=domba jantan|ran=berlari (lampau)|rat=tikus|ray=sinar|reading=sedang membaca|ready=siap|red=merah|rich=kaya|right=kanan / benar|ring=cincin|rip=merobek|road=jalan|rope=tali|rose=mawar|rough=kasar|row=baris|rug=karpet|rule=aturan|run=berlari|sad=sedih|sadness=kesedihan|sail=berlayar|salt=garam|sand=pasir|sat=duduk (lampau)|sauce=saus|saw=melihat (lampau)|say=mengatakan|scan=memindai|scarf=selendang|scene=adegan|school=sekolah|scout=pramuka|scratch=menggaruk|scream=berteriak|screen=layar|sea=laut|seat=tempat duduk|see=melihat|seed=biji|self=diri sendiri|sell=menjual|serve=melayani|set=mengatur|share=berbagi|sheep=domba|shelf=rak|shell=cangkang|ship=kapal|shirt=kemeja|shoe=sepatu|shop=toko|shore=pesisir|short=pendek|shoulder=bahu|show=menunjukkan|sight=penglihatan|silent=diam|silk=sutra|sing=bernyanyi|sip=menyeruput|sit=duduk|skate=berseluncur|skin=kulit|skip=melewati|sky=langit|sleep=tidur|slide=meluncur|slip=tergelincir|slow=lambat|small=kecil|smell=mencium bau|smile=tersenyum|smoke=asap|snack=camilan|snail=siput|snake=ular|snow=salju|so=jadi|soap=sabun|sock=kaus kaki|soft=lembut|soon=segera|soul=jiwa|soup=sup|space=ruang|speak=berbicara|spin=berputar|splash=cipratan|splendid=luar biasa|split=membelah|spoon=sendok|spray=semprotan|spread=menyebar|spring=musim semi|square=persegi|squeeze=meremas|squid=cumi-cumi|stamp=perangko|star=bintang|started=memulai (lampau)|station=stasiun|stay=tinggal|steak=steik|stick=tongkat|stone=batu|stood=berdiri (lampau)|stop=berhenti|store=toko|street=jalan|string=benang|strong=kuat|suit=setelan|sum=jumlah|sun=matahari|sunny=cerah|support=mendukung|swan=angsa|sweet=manis|swim=berenang|swing=ayunan|sword=pedang|symbol=simbol|table=meja|tag=label|tail=ekor|take=mengambil|talk=berbicara|tan=cokelat muda|tap=mengetuk|task=tugas|tea=teh|teacher=guru|team=tim|teeth=gigi-gigi|tell=memberi tahu|ten=sepuluh|tent=tenda|term=istilah|that=itu|them=mereka|theme=tema|then=lalu|these=ini (jamak)|they=mereka|thief=pencuri|thin=tipis|think=berpikir|this=ini|though=meskipun|thought=pikiran|thread=benang|three=tiga|threw=melempar (lampau)|through=melalui|thumb=ibu jari|tie=mengikat|tiger=harimau|tight=ketat|time=waktu|tin=kaleng|tip=ujung|toad=katak darat|today=hari ini|toe=jari kaki|tool=alat|tooth=gigi|top=bagian atas|touch=menyentuh|tough=tangguh|town=kota kecil|toy=mainan|train=kereta api|tread=menginjak|tree=pohon|trip=perjalanan|truck=truk|true=benar|turn=berbelok|two=dua|unicorn=unicorn|unit=satuan|up=ke atas|use=menggunakan|van=mobil van|vision=penglihatan|wag=mengibaskan|wait=menunggu|walk=berjalan|walked=berjalan (lampau)|walking=sedang berjalan|wanted=menginginkan (lampau)|washed=mencuci (lampau)|watches=jam tangan|way=cara / jalan|we=kita|weak=lemah|well=baik|wet=basah|what=apa|when=kapan|where=di mana|whistle=bersiul|white=putih|wig=rambut palsu|will=akan|win=menang|wind=angin|wing=sayap|wish=keinginan|wood=kayu|wrap=membungkus|wreck=reruntuhan|wring=memeras|wrist=pergelangan tangan|write=menulis|wrong=salah|yam=ubi|yellow=kuning|yes=ya|you=kamu|young=muda|zoo=kebun binatang|ghost=hantu|ghastly=mengerikan|ghoul=hantu dalam cerita|gherkin=acar mentimun|eight=delapan|caught=menangkap (lampau)|spread=menyebar|rough=kasar|enough=cukup|tough=tangguh`;
+const glossary=Object.fromEntries(meaningsRaw.split("|").map(s=>{const i=s.indexOf("=");return [s.slice(0,i).trim(),s.slice(i+1).trim()]}));
+function applyMeanings(){for(const c of cards)for(const w of c.words){w.meaning=w.meaning||glossary[w.word.toLowerCase()]||""}}
+applyMeanings();
+// Grouped grapheme lessons: the same spelling is taught as one swipeable card.
+function ghVariants(id){
+  const old=topic(id).cards.find(x=>x.label==="GH"&&x.sound==="f");
+  const words="laugh|lɑːf|tertawa;cough|kɒf|batuk;rough|rʌf|kasar;tough|tʌf|tangguh;enough|ɪˈnʌf|cukup";
+  if(old)old.words=words.split(";").map(s=>{const [word,ipa,meaning]=s.split("|");return {word,ipa,meaning}});
+  else add(id,"GH","f",words,"GH berbunyi /f/ pada beberapa kata yang berakhir -augh atau -ough.","GH","",1);
+  add(id,"GH","ɡ","ghost|ɡəʊst|hantu;ghastly|ˈɡɑːstli|mengerikan;ghoul|ɡuːl|hantu dalam cerita;gherkin|ˈɡɜːkɪn|acar mentimun","GH di awal kata biasanya berbunyi /ɡ/ pada kelompok kata ini.","GH");
+  add(id,"GH","","night|naɪt|malam;light|laɪt|cahaya;high|haɪ|tinggi;eight|eɪt|delapan;sight|saɪt|penglihatan;thought|θɔːt|pikiran;caught|kɔːt|menangkap (lampau);though|ðəʊ|meskipun","GH biasanya diam pada -igh dan -ight, serta sejumlah kata dengan -ght atau -ough.","GH");
+  const x=topic(id).cards.at(-1);x.silent="GH";x.readerSilent=true;
+}
+ghVariants("digraph");ghVariants("multiple");
+// OI, OY, OU and OW can be learned as spelling patterns, not just IPA groups.
+add("teams","OI","ɔɪ","coin|kɔɪn|koin;oil|ɔɪl|minyak;boil|bɔɪl|merebus;point|pɔɪnt|titik","OI biasanya mewakili /ɔɪ/ di tengah suku kata.","OI");
+add("teams","OY","ɔɪ","boy|bɔɪ|anak laki-laki;toy|tɔɪ|mainan;joy|dʒɔɪ|kegembiraan;enjoy|ɪnˈdʒɔɪ|menikmati","OY sering muncul di akhir suku kata dan berbunyi /ɔɪ/.","OY");
+add("teams","OU","aʊ","house|haʊs|rumah;mouse|maʊs|tikus;out|aʊt|keluar;loud|laʊd|nyaring;mouth|maʊθ|mulut;cloud|klaʊd|awan","OU dapat menghasilkan /aʊ/ tetapi punya beberapa variasi.","OU");
+applyMeanings();
+const patternNotes={
+ "EA":{ "iː":"EA sering berbunyi /iː/. Ini pola umum, misalnya tea dan sea.", "ɛ":"Pada sejumlah kata umum, EA berbunyi /ɛ/. Tidak ada aturan posisi yang selalu pasti.", "eɪ":"Beberapa pengecualian menggunakan /eɪ/: great, break, steak."},
+ "OO":{"uː":"OO sering berbunyi /uː/, seperti moon dan food.","ʊ":"OO pada kata seperti book dan foot berbunyi /ʊ/. Banyak kata berakhir -ook memakai bunyi ini.","ʌ":"Pengecualian khusus: blood dan flood berbunyi /ʌ/."},
+ "OW":{"əʊ":"OW dapat berbunyi /əʊ/, sering pada kata seperti snow dan grow.","aʊ":"OW juga dapat berbunyi /aʊ/, seperti cow dan down. Posisi akhir bukan jaminan."},
+ "OU":{"aʊ":"OU sering mewakili /aʊ/, seperti house dan out.","ʌ":"Dalam sejumlah kata, OU berbunyi /ʌ/, seperti young dan touch.","uː":"Pada beberapa kata, OU berbunyi /uː/, seperti soup dan group.","əʊ":"Pada kata tertentu, OU mewakili /əʊ/, seperti soul."},
+ "IE":{"iː":"IE sering berbunyi /iː/ dalam kata seperti field dan piece.","aɪ":"IE di akhir kata pendek sering berbunyi /aɪ/, seperti pie dan tie."},
+ "EW":{"uː":"EW sering berbunyi /uː/, misalnya grew dan flew.","juː":"EW juga dapat berbunyi /juː/, misalnya few dan new (British)."},
+ "GH":{"ɡ":"Pada kelompok kata berawalan GH seperti ghost, GH dibaca /ɡ/.","f":"Pada beberapa kata berakhiran -augh atau -ough, GH berbunyi /f/. Tidak semuanya.","silent":"GH biasanya tidak dibaca pada pola -igh/-ight dan beberapa kata berakhiran -ght atau -ough."},
+ "CH":{"tʃ":"CH paling sering berbunyi /tʃ/, seperti chair dan cheese.","k":"CH dalam beberapa kata, banyak berasal dari Yunani, berbunyi /k/, seperti school.","ʃ":"CH pada beberapa kata serapan dari Prancis berbunyi /ʃ/, seperti chef."},
+ "TH":{"θ":"Ujung lidah sedikit di antara gigi. Alirkan udara tanpa getaran suara, seperti think.","ð":"Posisi lidah sama, tetapi pita suara bergetar, seperti this dan mother."},
+ "Y":{"j":"Y sebelum vokal di awal suku kata sering berbunyi /j/, seperti yes.","ɪ":"Y dapat berbunyi /ɪ/ pada kata seperti gym atau myth.","i":"Y di akhir suku kata tak bertekanan sering berbunyi /i/, seperti happy.","aɪ":"Y di akhir kata bersuku kata tunggal sering berbunyi /aɪ/, seperti fly."},
+ "S":{"s":"S sering berbunyi /s/, seperti sun dan bus.","z":"S juga dapat berbunyi /z/, seperti rose dan music."},
+ "OUGH":{"əʊ":"OUGH pada though dan dough berbunyi /əʊ/.","uː":"OUGH pada through berbunyi /uː/.","ʌf":"OUGH pada tough, rough, enough berbunyi /ʌf/.","ɔː":"OUGH sebelum T pada thought dan bought berbunyi /ɔː/.","ɒf":"OUGH pada cough berbunyi /ɒf/.","aʊ":"OUGH pada bough berbunyi /aʊ/."},
+ "C":{"k":"C biasanya berbunyi /k/ sebelum A, O, U atau konsonan.","s":"C biasanya berbunyi /s/ sebelum E, I, atau Y."},
+ "G":{"ɡ":"G biasanya berbunyi /ɡ/ sebelum A, O, U. Get, give, girl juga memakai /ɡ/.","dʒ":"G sering berbunyi /dʒ/ sebelum E, I atau Y. Ada pengecualian."},
+ "EAR":{"ɪə":"EAR pada hear dan near berbunyi /ɪə/ dalam British English.","ɜː":"EAR pada earth dan learn berbunyi /ɜː/. Tidak ada aturan pasti untuk semua kata."},
+ "U_E":{"juː":"U + konsonan + e akhir sering berbunyi /juː/. E terakhir diam.","uː":"U + konsonan + e juga dapat berbunyi /uː/, seperti rule dan flute."},
+ "-S / -ES":{"s":"Setelah bunyi tanpa suara /p, t, k, f, θ/, akhiran S menjadi /s/.","z":"Setelah vokal atau konsonan bersuara, selain desis, akhiran S menjadi /z/.","ɪz":"Setelah /s, z, ʃ, ʒ, tʃ, dʒ/, akhiran S/ES menjadi /ɪz/."},
+ "-ED":{"t":"Setelah bunyi tanpa suara selain /t/, ED berbunyi /t/.","d":"Setelah vokal atau bunyi bersuara selain /d/, ED berbunyi /d/.","ɪd":"Setelah /t/ atau /d/, ED menjadi /ɪd/ dan menambah satu suku kata."},
+ "SION":{"ʃən":"SION dalam sejumlah kata, seperti mission, berbunyi /ʃən/.","ʒən":"SION pada kata seperti vision dan decision berbunyi /ʒən/."}
+};
+function patternLabel(c){
+ if(c.topic==="hard")return c.target.toUpperCase();
+ if(c.topic==="ending"&&["-S","-ES"].includes(c.label))return "-S / -ES";
+ return c.label;
+}
+function groupedLessons(t){
+ const map=new Map;
+ for(const c of t.cards){
+  const key=patternLabel(c);
+  if(!map.has(key))map.set(key,[]);
+  map.get(key).push(c);
+ }
+ // Vowel teams and consonant patterns include alternative pronunciations, not only the first phoneme.
+ if(t.id==="teams"||t.id==="digraph"){
+  for(const [key,arr] of map){for(const c of topic("multiple").cards.filter(x=>x.label===key)){
+   if(!arr.some(x=>x.sound===c.sound))arr.push(c);
+  }}
+ }
+ // The GH pattern always uses the same order as the learning sheet.
+ const ghOrder=["ɡ","f",""];
+ return [...map].map(([label,arr],i)=>{
+  if(label==="GH")arr.sort((a,b)=>ghOrder.indexOf(a.sound)-ghOrder.indexOf(b.sound));
+  const known=new Set();
+  const variants=arr.filter(c=>{const k=c.sound+"|"+c.target;if(known.has(k))return false;known.add(k);return true});
+  return {id:t.id+"::"+label,label,topic:t.id,variants,words:variants.flatMap(c=>c.words)};
+ });
+}
+const groupMap=Object.fromEntries(topics.map(t=>[t.id,groupedLessons(t)]));
+const totalPatterns=Object.values(groupMap).reduce((n,x)=>n+x.length,0);
+function noteFor(group,c){const key=group.label;let notes=patternNotes[key]||patternNotes[key.replace(/^-/,"")];return notes?.[c.sound||"silent"]||c.rule||topic(c.topic).rule}
+// One small interface, shared data. Learning is one word per full-screen card.
+const app=document.querySelector("#app");
+const palette=["#c83e49","#2776bc","#21865d","#8250b0","#ac6b28","#576d8c"];
+const tints=["#fff0f1","#edf5fe","#e7f7ed","#f3edfc","#fff4e3","#edf2f8"];
+const escape=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const focusStyle=i=>"--focus:"+palette[i%palette.length]+";--tint:"+tints[i%tints.length];
+const silentStyle="--focus:#838980;--tint:#f2f3ef";
+const phonemes=["tʃ","dʒ","iː","ɑː","ɔː","uː","ɜː","eɪ","aɪ","ɔɪ","aʊ","əʊ","ɪə","eə","ʊə"];
+function tokenize(ipa){
+ let arr=[],i=0;
+ while(i<ipa.length){let p=phonemes.find(x=>ipa.startsWith(x,i))||ipa[i];arr.push({p,i});i+=p.length}
+ return arr;
+}
+const diphSpelling={"aɪ":["igh","i","y"],"aʊ":["ou","ow"],"ɔɪ":["oi","oy"],"eɪ":["ai","ay","a"],"əʊ":["oa","ow","o"],"ɪə":["ear","eer"],"eə":["air","are"],"ʊə":["ure"]};
+function mark(s,target,cls="focus-letter",last=false){
+ s=String(s);target=String(target||"");if(!target)return escape(s);
+ let i=last?s.toLowerCase().lastIndexOf(target.toLowerCase()):s.toLowerCase().indexOf(target.toLowerCase());
+ return i<0?escape(s):escape(s.slice(0,i))+'<span class="'+cls+'">'+escape(s.slice(i,i+target.length))+'</span>'+escape(s.slice(i+target.length));
+}
+function wordHTML(item){
+ const {w,c,focus}=item;let str=w.word;
+ // IPA-only matches without a reliable grapheme mapping leave the spelling uncoloured.
+ if(item.ipaOnly&&c.sound!==focus)return escape(str);
+ if(c.readerSilent)return mark(str,"gh","silent-letter");
+ if(c.topic==="magic"){
+  let i=str.toLowerCase().indexOf(c.label[0].toLowerCase());if(i<0||!str.endsWith("e"))return escape(str);
+  return escape(str.slice(0,i))+'<span class="focus-letter">'+escape(str[i])+'</span>'+escape(str.slice(i+1,-1))+'<span class="silent-letter">e</span>';
+ }
+ if(c.topic==="silent"&&c.silent){
+  const i=str.toLowerCase().indexOf(c.target.toLowerCase()),part=i>=0?str.slice(i,i+c.target.length):"",j=part.toLowerCase().indexOf(c.silent.toLowerCase());if(i<0||j<0)return escape(str);
+  return escape(str.slice(0,i))+'<span class="focus-letter">'+escape(part.slice(0,j))+'</span><span class="silent-letter">'+escape(part.slice(j,j+c.silent.length))+'</span><span class="focus-letter">'+escape(part.slice(j+c.silent.length))+'</span>'+escape(str.slice(i+c.target.length));
+ }
+ let target=w.highlight??c.target;
+ if(c.topic==="diph")target=(diphSpelling[focus]||[]).find(s=>str.toLowerCase().includes(s))||"";
+ if(c.topic==="schwa"&&str==="banana")return 'b<span class="focus-letter">a</span>nan<span class="focus-letter">a</span>';
+ return mark(str,target,"focus-letter",c.topic==="ending"||c.topic==="families"||(c.topic==="blends"&&c.label.startsWith("-")));
+}
+function ipaHTML(item){
+ const {w,c,focus}=item;if(!focus)return escape(w.ipa);
+ if(item.ipaOnly)return tokenize(w.ipa).map(({p})=>p===focus?'<span class="focus-letter">'+escape(p)+'</span>':escape(p)).join("");
+ if(c.readerSilent)return escape(w.ipa);
+ if(c.topic==="schwa")return escape(w.ipa).replaceAll("ə",'<span class="focus-letter">ə</span>');
+ return mark(w.ipa,focus,"focus-letter",c.topic==="ending"||c.topic==="families"||(c.topic==="blends"&&c.label.startsWith("-")));
+}
+function unique(items){return [...new Map(items.map(x=>[(x.w.word.toLowerCase()+"|"+x.w.ipa),x])).values()]}
+function patternItems(g){return unique(g.variants.flatMap((c,i)=>c.words.map(w=>({w,c,focus:c.sound,color:i,silent:c.readerSilent||!c.sound}))))}
+// Build phoneme decks, prioritizing words where the spelling is explicitly mapped to the phoneme.
+const allExamples=cards.flatMap(c=>c.words.map(w=>({w,c})));
+const soundDecks=new Map();
+for(const [_,sounds] of ipaGroups)for(const [sound,example] of sounds){
+ const matching=allExamples.filter(({w})=>tokenize(w.ipa).some(x=>x.p===sound));
+ const exact=matching.filter(({c})=>c.sound===sound);
+ const fallback=matching.filter(({c})=>c.sound!==sound);
+ let seen=new Set(), items=[];
+ for(const {w,c} of [...exact,...fallback]){let k=w.word.toLowerCase()+"|"+w.ipa;if(seen.has(k))continue;seen.add(k);items.push({w,c,focus:sound,color:0,ipaOnly:true});}
+ // The representative word is first, then the regular grapheme examples.
+ const idx=items.findIndex(x=>x.w.word.toLowerCase()===example.toLowerCase());if(idx>0)items.unshift(items.splice(idx,1)[0]);
+ soundDecks.set(sound,items);
+}
+
+const extraRules={
+ "OU":{"aʊ":["OU sering mewakili diftong /aʊ/, seperti pada cloud dan house.","Banyak kata memakai pola ini, tetapi posisi OU saja tidak selalu menentukan bunyi."],"ʌ":["OU pada kelompok kata seperti young, touch, country, dan double dibaca /ʌ/ (bunyi pendek yang mendekati a).","Tidak ada aturan posisi yang selalu pasti; kenali kelompok kata ini sebagai pengecualian."],"uː":["Pada beberapa kata seperti soup dan group, OU dibaca /uː/.","OU tidak otomatis berbunyi /aʊ/; hafalkan contoh kata kelompok ini."],"əʊ":["Pada kata seperti soul dan shoulder, OU dapat dibaca /əʊ/.","Ini kelompok kata tertentu, bukan aturan untuk seluruh ejaan OU."]},
+ "GH":{"ɡ":["GH di awal kelompok kata seperti ghost dan ghastly mewakili /ɡ/.","Dua huruf GH berfungsi bersama untuk bunyi /ɡ/ pada contoh ini."],"f":["GH berbunyi /f/ pada beberapa kata yang berakhir -augh atau -ough, seperti laugh dan cough.","Tidak semua kata yang berakhir GH memakai /f/."],"silent":["GH sering tidak dibunyikan pada pola -igh dan -ight, juga pada beberapa kata dengan -ght atau -ough.","Contoh: night, light, high, eight. Bunyi vokal di depannya tetap dibaca."]},
+ "EA":{"iː":["EA sering mewakili /iː/, seperti tea dan sea.","Dua huruf vokal bekerja bersama untuk satu bunyi."],"ɛ":["EA pada kata seperti head dan bread berbunyi /ɛ/, bukan /iː/.","Tidak ada syarat posisi yang selalu pasti; kenali kelompok kata pengecualian ini."],"eɪ":["Pada beberapa kata khusus seperti great, break, dan steak, EA dibaca /eɪ/.","Ini pengecualian yang perlu diingat."]},
+ "OO":{"uː":["OO sering menghasilkan /uː/, seperti moon dan food.","Bunyikan vokal dengan bibir membulat."],"ʊ":["OO pada banyak kata -ook serta pada foot dan good menghasilkan /ʊ/.","Pola -ook sering membantu, tetapi bunyi /ʊ/ bukan aturan untuk semua OO."],"ʌ":["Pada kata blood dan flood, OO menghasilkan /ʌ/.","Ini pengecualian yang perlu dipelajari sebagai kelompok kata."]}
+};
+const mouthTips={
+ "æ":"Buka mulut lebih lebar, posisi lidah ke depan.","ɛ":"Ucapkan e pendek dengan mulut sedikit terbuka.","ɪ":"Ucapkan i pendek dengan lidah rileks.","ɒ":"Buka mulut dan bulatkan bibir sedikit.","ʌ":"Ucapkan vokal pendek dengan bibir rileks.","ʊ":"Bulatkan bibir sedikit dan ucapkan singkat.","ə":"Lidah dan mulut rileks; bunyi singkat seperti e pepet.","iː":"Lidah ke depan dan tinggi; bunyikan lebih panjang.","ɑː":"Buka rahang, posisi lidah lebih ke belakang.","ɔː":"Bulatkan bibir dan pertahankan bunyi.","uː":"Bulatkan bibir; lidah tinggi di belakang.","ɜː":"Pertahankan bunyi tengah dengan bibir rileks.","eɪ":"Geser posisi mulut dari e menuju i dalam satu suku kata.","aɪ":"Geser posisi mulut dari a menuju i.","ɔɪ":"Mulai dengan bibir bulat, lalu geser ke i.","aʊ":"Mulai dengan mulut terbuka, lalu geser menuju u.","əʊ":"Mulai dari vokal tengah, lalu bulatkan bibir.","ɪə":"Mulai dari i pendek dan rilekskan mulut menuju schwa.","eə":"Mulai dari e dan rilekskan mulut menuju schwa.","ʊə":"Mulai dari u pendek menuju schwa, sesuai aksen British tradisional.","θ":"Letakkan ujung lidah sedikit di antara gigi, hembuskan udara tanpa getaran suara.","ð":"Letakkan ujung lidah sedikit di antara gigi dan gunakan getaran suara.","ʃ":"Majukan bibir sedikit, seperti bunyi sh saat meminta orang diam.","ʒ":"Bunyi seperti sh, tetapi pita suara bergetar.","ŋ":"Gunakan belakang lidah seperti pada akhir kata sing.","tʃ":"Gabungkan pelepasan bunyi t dan sh menjadi satu bunyi.","dʒ":"Bunyi seperti j dalam bahasa Indonesia."};
+
+function patternDeck(g){
+ let all=[],sections=[];
+ g.variants.forEach((c,i)=>{
+  const silent=c.readerSilent||!c.sound,items=unique(c.words.map(w=>({w,c,focus:c.sound,color:i,silent})));
+  if(!items.length)return;
+  const pair=extraRules[g.label]?.[c.sound||"silent"];
+  const start=all.length,rule=pair?.[0]||noteFor(g,c),tip=pair?.[1]||c.tip||"";
+  const intro={intro:true,label:g.label.toLowerCase(),sound:c.sound,focus:c.sound,color:i,silent,rule,tip,examples:items.slice(0,3),section:i};
+  all.push(intro,...items.map(x=>({...x,section:i})));
+  sections.push({start,title:c.sound?"/"+c.sound+"/":"Silent",desc:items.slice(0,3).map(x=>x.w.word).join(" · "),count:items.length,color:i,silent,pattern:g.label});
+ });
+ return {items:all,sections,title:g.label};
+}
+function letterDeck(c){
+ let items=c.words.map(w=>({w,c,focus:c.sound,color:0,section:0}));
+ return {title:c.label,sections:[{start:0,title:"/"+c.sound+"/",desc:c.words.map(w=>w.word).slice(0,3).join(" · "),count:items.length,color:0}],items:[{intro:true,label:c.label,sound:c.sound,focus:c.sound,color:0,rule:c.rule,tip:c.tip||mouthTips[c.sound]||"",examples:items.slice(0,3),section:0},...items]};
+}
+function ipaDeck(sound){
+ let gi=ipaGroups.findIndex(g=>g[1].some(x=>x[0]===sound)),color=Math.max(gi,0);
+ const items=(soundDecks.get(sound)||[]).map(x=>({...x,color,section:0}));
+ const spellings=[...new Set(items.filter(x=>x.c.sound===sound&&x.c.target).map(x=>x.c.target.toLowerCase()))].slice(0,6);
+ const rule=spellings.length?"Bunyi /"+sound+"/ dapat ditulis dengan pola seperti "+spellings.join(", ")+". Ejaan berbeda bisa menghasilkan bunyi yang sama.":"Kenali bunyi /"+sound+"/ dalam kata-kata berikut.";
+ return {title:"/"+sound+"/",sections:[{start:0,title:"/"+sound+"/",desc:items.slice(0,3).map(x=>x.w.word).join(" · "),count:items.length,color}],items:[{intro:true,label:"/"+sound+"/",sound:"",focus:sound,color,rule,tip:mouthTips[sound]||"Dengarkan kata, lalu tirukan bunyinya dengan perlahan.",examples:items.slice(0,3),section:0,ipaIntro:true},...items]};
+}
+
+// V5: folders, full-screen paper deck, separate game.
+const icons={home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',back:'<path d="m15 18-6-6 6-6"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',list:'<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',play:'<path d="m9 5 11 7-11 7z" fill="currentColor" stroke="none"/>',sound:'<path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>'};
+const ico=(n,size=23)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[n]+'</svg>';
+const folderList=[];
+function makeFolder(meta,lessons){
+ const f={...meta,items:[],sections:[]};
+ for(const d of lessons){
+  for(const sec of d.sections){
+   const index=f.sections.length,start=f.items.length,part=d.items.slice(sec.start,sec.start+sec.count+1);
+   const name=d.title===sec.title?sec.title:d.title+' · '+sec.title;
+   const intro=part[0], rule=intro.rule,tip=intro.tip;
+   f.sections.push({...sec,start,index,name,label:d.title,rule,tip});
+   f.items.push(...part.map((x,j)=>({...x,section:index,local:j,rule,tip,sectionName:name})));
+  }
+ }
+ f.total=f.items.filter(x=>!x.intro).length;folderList.push(f);return f;
+}
+const ipaMeta=[['#9bc6ff','/æ/','🐱','Vokal pendek dan bunyi schwa.'],['#f6d67d','/iː/','🌙','Vokal dengan bunyi lebih panjang.'],['#8dd6aa','/aɪ/','🪁','Dua posisi vokal dalam satu bunyi.'],['#f4a9cf','/ʃ/','🐑','Kenali bunyi konsonan.']];
+ipaGroups.forEach(([title,sounds],i)=>{let [color,art,emoji,desc]=ipaMeta[i];makeFolder({id:'ipa-'+i,tab:'ipa',title,color,art,emoji,desc},sounds.map(([s])=>ipaDeck(s)))});
+const letterCards=topic('letters').cards;
+[['A–F','A B C','🍎','#f6d67d'],['G–L','G H I','🪁','#93dbb6'],['M–R','M N O','🌙','#9bc6ff'],['S–Z','S T U','☀️','#f4a9cf']].forEach(([title,art,emoji,color],i)=>makeFolder({id:'letters-'+i,tab:'letters',title:'Letters '+title,art,emoji,color,desc:'Kenali huruf dan bunyi awalnya.'},letterCards.slice(i*6,i===3?26:(i+1)*6).map(letterDeck)));
+topics.filter(t=>t.id!=='letters').forEach(t=>{
+ const gs=[...groupMap[t.id]];
+ if(t.id==='multiple')gs.sort((a,b)=>(({'GH':0,'EA':1,'OU':2,'OO':3})[a.label]??4)-(({'GH':0,'EA':1,'OU':2,'OO':3})[b.label]??4));
+ makeFolder({...t,tab:'patterns'},gs.map(patternDeck));
+});
+const folderBy=id=>folderList.find(f=>f.id===id);
+let menuTab='patterns',level='All',query='',view='grid',screen='menu',activeFolder=null,cardIndex=0,drawerOpen=false,busy=false,animationTimer=null,gesture=null,swipeAt=0,wheelAt=0,noticeTimer,quiz=null;
+const tabTitles={ipa:'IPA Sounds',letters:'Letter Sounds',patterns:'Sound Patterns',game:'Game'};
+let visited={};try{visited=JSON.parse(localStorage.getItem('kitoro-sound-v5')||'{}')||{}}catch{}
+function done(f){return (visited[f.id]||[]).length}
+function markOpened(){if(!activeFolder||activeFolder.items[cardIndex].intro)return;const ids=visited[activeFolder.id]||[];if(!ids.includes(cardIndex)){ids.push(cardIndex);visited[activeFolder.id]=ids;try{localStorage.setItem('kitoro-sound-v5',JSON.stringify(visited))}catch{}}}
+const totalDone=()=>folderList.reduce((n,f)=>n+done(f),0);
+function notify(text){const n=document.querySelector("#notice");n.textContent=text;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>{n.textContent=""},2200)}
+function playWord(word){
+ if(!("speechSynthesis" in window)){notify("Audio tidak tersedia di perangkat ini.");return}
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(word);u.lang="en-GB";u.rate=.65;const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang==="en-GB"&&v.localService)||voices.find(v=>v.lang==="en-GB")||voices.find(v=>v.lang.startsWith("en"));if(voice)u.voice=voice;u.onerror=()=>notify("Audio tidak dapat diputar.");speechSynthesis.speak(u)}catch{notify("Audio tidak tersedia.")}
+}
+const emojiMap={cat:"🐱",bat:"🦇",hat:"🎩",map:"🗺️",rat:"🐀",bag:"🎒",bed:"🛏️",pen:"🖊️",hen:"🐔",pig:"🐷",dog:"🐶",box:"📦",fox:"🦊",cup:"☕",sun:"☀️",bus:"🚌",apple:"🍎",fish:"🐟",moon:"🌙",book:"📕",cow:"🐮",snow:"❄️",boat:"⛵",shoe:"👟",chair:"🪑",tree:"🌳",rain:"🌧️",train:"🚂",bee:"🐝",sheep:"🐑",house:"🏠",star:"⭐",bird:"🐦",cake:"🍰",bike:"🚲",kite:"🪁",ball:"⚽",car:"🚗",key:"🔑",banana:"🍌",mouse:"🐁",duck:"🦆",egg:"🥚",milk:"🥛",leaf:"🍃",flower:"🌸",frog:"🐸",goat:"🐐",coin:"🪙",toy:"🧸"};
+Object.assign(emojiMap,{knife:'🔪',knee:'🦵',knot:'🪢',ghost:'👻',ghoul:'👻',cloud:'☁️',house:'🏠',mouse:'🐭',light:'💡',night:'🌙',eight:'8️⃣',laugh:'😄',cough:'😷',bread:'🍞',head:'🙂',tea:'🍵',sea:'🌊',soup:'🥣',foot:'🦶',young:'🧒',key:'🔑',knock:'🚪',star:'⭐',rain:'🌧️'});
+function header(){return '<header class="topbar"><button class="brand" data-act="home"><span class="brandmark">K</span><span>kitoro<small>kids learning</small></span></button><div class="headerright"><span class="xp">★ '+totalDone()*5+' XP</span><span class="avatar">🦊</span></div></header>'}
+function navTabs(){return '<nav class="tabs" aria-label="Menu utama">'+Object.entries(tabTitles).map(([id,title])=>'<button class="tab '+(menuTab===id?'active':'')+'" data-act="tab" data-id="'+id+'">'+title+'</button>').join('')+'</nav>'}
+function stopReader(){clearTimeout(animationTimer);busy=false;drawerOpen=false;gesture=null;document.body.classList.remove('reading');if('speechSynthesis' in window)speechSynthesis.cancel()}
+function home(){stopReader();screen='menu';activeFolder=null;app.innerHTML='<main class="menu-page">'+header()+'<div class="hero"><h1>Sound Garden<span>.</span></h1><p>Little sounds, big words. Belajar membaca bahasa Inggris!</p></div><div class="controls">'+navTabs()+(menuTab!=='game'?'<label class="search">'+ico('search',20)+'<input id="search" placeholder="Cari pola atau kata…" value="'+escape(query)+'" aria-label="Cari pola atau kata"></label><div class="viewtoggle"><button class="viewbtn '+(view==='grid'?'active':'')+'" data-act="view" data-id="grid" aria-label="Tampilan folder">'+ico('grid',21)+'</button><button class="viewbtn '+(view==='list'?'active':'')+'" data-act="view" data-id="list" aria-label="Tampilan daftar">'+ico('list',21)+'</button></div>':'')+'</div>'+(menuTab==='patterns'?'<nav class="levels">'+['Foundation','Beginner','Patterns','Advanced','All'].map(l=>'<button class="level '+(l===level?'active':'')+'" data-act="level" data-id="'+l+'">'+l+'</button>').join('')+'</nav>':'')+(menuTab==='game'?gameMenu():'<div class="summary" id="summary"></div><section class="foldergrid" id="folders"></section>')+'</main>';
+ if(menuTab==='game'){if(quiz)renderQuiz()}else{drawFolders();document.querySelector('#search').oninput=e=>{query=e.target.value;drawFolders()}}
+ window.scrollTo(0,0);
+}
+function matchSections(f,q){return f.sections.filter(s=>s.name.toLowerCase().includes(q)||f.items.slice(s.start+1,s.start+s.count+1).some(x=>x.w.word.toLowerCase().includes(q)))}
+function drawFolders(){const q=query.trim().toLowerCase(),fs=folderList.filter(f=>f.tab===menuTab&&(!q&&menuTab==='patterns'&&level!=='All'?f.level===level:true)&&(!q||f.title.toLowerCase().includes(q)||matchSections(f,q).length));
+ const total=fs.reduce((n,f)=>n+f.total,0);
+ document.querySelector('#summary').innerHTML='<span><strong>'+fs.length+' folder</strong> · '+(menuTab==='patterns'&&level!=='All'&&!q?level:tabTitles[menuTab])+'</span><span>'+fs.reduce((n,f)=>n+done(f),0)+' / '+total+' kartu</span>';
+ const el=document.querySelector('#folders');el.className='foldergrid'+(view==='list'?' listview':'');el.innerHTML=fs.length?fs.map(f=>{
+  const n=done(f),pct=Math.round(n/Math.max(1,f.total)*100),sections=q?matchSections(f,q):[];
+  const preview=(sections.length?sections:f.sections).slice(0,3);
+  return '<button class="folder" style="--folder:'+f.color+'" data-act="open" data-id="'+escape(f.id)+'" data-start="'+(sections[0]?.start||0)+'" aria-label="Buka '+escape(f.title)+'"><span class="folder-back"></span><span class="folder-art"><span class="arttype">'+escape(f.art)+'</span><span class="artemoji">'+f.emoji+'</span></span><span class="paperstack">'+preview.map((s,i)=>'<span class="slip"><span class="slip-left"><span class="soundbubble">'+String.fromCharCode(65+i)+'</span><span>'+escape(s.label===s.title?s.desc.split(' · ')[0]:s.label)+'</span></span><span class="slip-sound">'+escape(s.title)+'</span></span>').join('')+'</span><span class="folderfront"><span><span class="foldertitle">'+escape(f.title)+'</span><span class="foldersub">'+escape(f.desc)+'</span></span><span class="frontfoot"><span class="mini-progress"><span class="progresslabel"><span>'+n+' dari '+f.total+' kartu</span><span>'+pct+'%</span></span><span class="minitrack"><span class="minifill" style="width:'+pct+'%"></span></span></span><span class="foldergo">'+ico('play',20)+'</span></span></span></button>'
+ }).join(''):'<div class="empty">Tidak ada folder yang cocok.</div>';
+}
+function folderOverview(){if(!activeFolder){home();return}stopReader();screen='folder';let f=activeFolder;app.innerHTML='<main class="menu-page">'+header()+'<div class="folder-heading"><button class="backcircle" data-act="home" aria-label="Kembali ke menu utama">'+ico('back')+'</button><div><h1>'+escape(f.title)+'</h1><p>'+f.sections.length+' pola bunyi · '+f.total+' kartu kata</p></div><div class="folder-top-actions"><button class="primary" data-act="resume">'+ico('play',18)+' Lanjutkan</button></div></div><p class="section-rule">'+escape(f.rule||f.desc)+'</p><div class="pattern-list">'+f.sections.map(s=>'<button class="pattern-choice" style="'+(s.silent?silentStyle:focusStyle(s.color))+'" data-act="jump" data-id="'+s.start+'"><span class="pattern-main"><strong>'+escape(s.name)+'</strong><span class="pattern-desc">'+escape(s.desc)+'</span><span>'+s.count+' kata</span></span><span class="pc-play">'+ico('play',17)+'</span></button>').join('')+'</div></main>';window.scrollTo(0,0)}
+function openFolder(f,start=0){if(!f||!f.items.length)return;activeFolder=f;cardIndex=start;openReader()}
+function openReader(){stopReader();screen='reader';document.body.classList.add('reading');app.innerHTML='<main class="reader" aria-label="Flashcard"><div id="stage" class="reader-stage"><div id="stack" class="card-stack" aria-live="polite"></div></div><div id="caption" class="lesson-caption"></div><nav class="reader-controls" aria-label="Navigasi belajar"><button class="roundnav" data-act="back" aria-label="Kembali ke folder" title="Kembali ke folder">'+ico('back')+'</button><button class="home-button" data-act="home" aria-label="Home" title="Home">'+ico('home',23)+'<span>Home</span></button><button id="drawerBtn" class="roundnav" data-act="drawer" aria-expanded="false" aria-label="Pilih pola bunyi" title="Pilih pola bunyi">'+ico('menu')+'</button></nav><div id="drawer" class="drawer-overlay" aria-hidden="true"><section class="drawer-panel"><div class="drawer-heading"><div><strong>'+escape(activeFolder.title)+'</strong><span>Pilih pola bunyi</span></div><button class="roundnav" data-act="drawer" aria-label="Tutup menu">'+ico('close',20)+'</button></div><div class="drawer-track" id="drawerTrack"></div></section></div></main>';
+ markOpened();renderStack();attachSwipe();window.scrollTo(0,0);
+}
+function pose(depth,index){if(depth===0)return 'translate(0px,0px) rotate(0deg) scale(1)';const sign=(index%2?1:-1);const a=sign*(2.3+(index*13%31)/10+depth*.35);return 'translate('+(sign*(depth*7+3))+'px,'+(depth*6+3)+'px) rotate('+a+'deg) scale('+(1-depth*.006)+')'}
+function cardMarkup(index,depth){const x=activeFolder.items[index],s=activeFolder.sections[x.section],front=depth===0;
+ const style=(x.silent?silentStyle:focusStyle(x.color))+';--badge:'+activeFolder.color+';z-index:'+(20-depth*2)+';transform:'+pose(depth,index)+(front?'':';background:'+(x.silent?'#f0f1ea':tints[x.color%tints.length]));
+ const visual=x.w&&(x.w.emoji||emojiMap[x.w.word.toLowerCase()]||'');
+ let body;
+ if(x.intro){body='<div class="intro-pattern">'+escape(x.label)+'</div>'+(x.ipaIntro?'':'<div class="intro-sound">'+(x.silent?'Silent':'/'+escape(x.sound)+'/')+'</div>')+'<div class="intro-rule">'+escape(x.rule)+'</div><div class="intro-examples">'+x.examples.map(z=>'<button class="intro-example" data-act="speak" data-id="'+escape(z.w.word)+'">'+wordHTML(z)+'</button>').join('')+'</div>'+(x.tip?'<div class="intro-tip">'+escape(x.tip)+'</div>':'')}
+ else {body=(visual?'<div class="word-visual" aria-hidden="true">'+visual+'</div>':'')+'<button class="word-main" data-act="speak" data-id="'+escape(x.w.word)+'"'+(x.w.word.length>12?' style="font-size:clamp(42px,7vw,85px)"':'')+'>'+wordHTML(x)+'</button><div class="word-ipa">/'+ipaHTML(x)+'/</div><div class="word-meaning">'+escape(x.w.meaning||'')+'</div><button class="listen" data-act="speak" data-id="'+escape(x.w.word)+'">'+ico('sound',21)+' Listen</button>'}
+ return '<article class="paper-card '+(front?'front':'behind')+'" data-index="'+index+'" style="'+style+'" '+(!front?'inert aria-hidden="true"':'')+'><div class="card-badge">'+escape(x.intro?'Penjelasan · '+s.name:s.name)+'</div><div class="card-count">'+(x.local+1)+' / '+(s.count+1)+'</div>'+body+'</article>';
+}
+function wrapIndex(i){let n=activeFolder.items.length;return (i%n+n)%n}
+function renderStack(){if(screen!=='reader')return;const nodes=[],n=Math.min(4,activeFolder.items.length);for(let d=n-1;d>=0;d--)nodes.push(cardMarkup(wrapIndex(cardIndex+d),d));document.querySelector('#stack').innerHTML=nodes.join('');updateCaption()}
+function updateCaption(){const x=activeFolder.items[cardIndex];document.querySelector('#caption').textContent=x.intro?'Geser kartu untuk mulai membaca contoh kata.':x.rule||''}
+function changeCard(dir,dx=0,dy=0){
+ if(screen!=='reader'||busy||drawerOpen||activeFolder.items.length<2)return;
+ const old=document.querySelector('.paper-card.front'),nextIndex=wrapIndex(cardIndex+dir),container=document.querySelector('#stack');
+ if(!old)return;busy=true;if('speechSynthesis' in window)speechSynthesis.cancel();
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){cardIndex=nextIndex;markOpened();renderStack();busy=false;return}
+ let next=container.querySelector('[data-index="'+nextIndex+'"]');
+ if(!next){container.insertAdjacentHTML('afterbegin',cardMarkup(nextIndex,1));next=container.querySelector('[data-index="'+nextIndex+'"]')}
+ old.classList.remove('dragging');next.style.zIndex=19;const horizontal=Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>15;
+ const offset=horizontal?'translate('+(Math.sign(dx)*Math.max(220,container.clientWidth*.58))+'px,0px)':'translate(0px,'+((dy?Math.sign(dy):-dir)*Math.max(170,container.clientHeight*.62))+'px)';
+ old.style.transform=offset+' rotate('+(dir*9)+'deg) scale(.98)';old.style.opacity='.5';
+ next.style.transform=pose(0,nextIndex);
+ animationTimer=setTimeout(()=>{if(screen!=='reader')return;next.classList.remove('behind');next.classList.add('front');next.style.background='';next.style.zIndex=20;next.removeAttribute('inert');next.removeAttribute('aria-hidden');old.classList.remove('front');old.classList.add('behind');old.style.zIndex=11;old.style.opacity='1';old.style.transform=pose(3,cardIndex);old.setAttribute('inert','');old.setAttribute('aria-hidden','true');cardIndex=nextIndex;markOpened();updateCaption();animationTimer=setTimeout(()=>{renderStack();busy=false},280)},145);
+}
+function attachSwipe(){
+ const stage=document.querySelector('#stage');
+ stage.addEventListener('pointerdown',e=>{if(busy||drawerOpen||!e.isPrimary||e.button!==0||e.target.closest('.listen,.intro-example'))return;gesture={x:e.clientX,y:e.clientY,id:e.pointerId,dx:0,dy:0,drag:false}});
+ stage.addEventListener('pointermove',e=>{if(!gesture||e.pointerId!==gesture.id)return;gesture.dx=e.clientX-gesture.x;gesture.dy=e.clientY-gesture.y;if(Math.hypot(gesture.dx,gesture.dy)>9&&!gesture.drag){gesture.drag=true;stage.setPointerCapture(e.pointerId)}if(gesture.drag){const el=document.querySelector('.paper-card.front');if(el){el.classList.add('dragging');el.style.transform='translate('+gesture.dx*.72+'px,'+gesture.dy*.72+'px) rotate('+Math.max(-13,Math.min(13,gesture.dx*.035+gesture.dy*.014))+'deg) scale(.99)'}}});
+ const end=e=>{if(!gesture||e.pointerId!==gesture.id)return;const {dx,dy,drag}=gesture;gesture=null;const el=document.querySelector('.paper-card.front');if(el)el.classList.remove('dragging');if(drag)swipeAt=Date.now();if(e.type==='pointerup'&&Math.max(Math.abs(dx),Math.abs(dy))>45){changeCard((Math.abs(dx)>Math.abs(dy)?dx:dy)<0?1:-1,dx,dy)}else if(el)el.style.transform=pose(0,cardIndex)};
+ stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+ stage.addEventListener('wheel',e=>{if(drawerOpen)return;e.preventDefault();if(Date.now()-wheelAt<550||busy)return;let d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(Math.abs(d)<8)return;wheelAt=Date.now();changeCard(d>0?1:-1)}, {passive:false});
+}
+function toggleDrawer(force){if(screen!=='reader')return;drawerOpen=typeof force==='boolean'?force:!drawerOpen;const drawer=document.querySelector('#drawer');drawer.classList.toggle('open',drawerOpen);document.querySelector('.reader').classList.toggle('drawer-open',drawerOpen);drawer.setAttribute('aria-hidden',String(!drawerOpen));document.querySelector('#drawerBtn').setAttribute('aria-expanded',String(drawerOpen));if(drawerOpen){const active=activeFolder.items[cardIndex].section,track=document.querySelector('#drawerTrack');track.innerHTML=activeFolder.sections.map(s=>'<button class="drawer-item '+(s.index===active?'active':'')+'" style="'+(s.silent?silentStyle:focusStyle(s.color))+'" data-act="jump" data-id="'+s.start+'"><span class="drawer-title">'+escape(s.name)+'</span><span class="drawer-desc">'+escape(s.desc)+'</span><span class="drawer-count">'+s.count+' kata</span></button>').join('');requestAnimationFrame(()=>{const sel=track.querySelector('.active');if(sel)track.scrollLeft=sel.offsetLeft-track.offsetLeft-8});track.onwheel=e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();track.scrollLeft+=e.deltaY}}} }
+function jump(i){if(!activeFolder||!activeFolder.items[i])return;cardIndex=i;if(screen==='folder'){openReader();return}clearTimeout(animationTimer);busy=false;toggleDrawer(false);markOpened();renderStack()}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startQuiz(){
+ const s=document.querySelector("#quizSound").value;
+ let source=s==="mixed"?unique(allExamples.map(({w,c})=>({w,c,focus:c.sound,color:0}))):(soundDecks.get(s)||[]);
+ quiz={items:shuffle(source).slice(0,10),index:0,score:0,answer:null,options:[]};
+ if(!quiz.items.length)return;quizQuestion();renderQuiz();
+}
+function quizQuestion(){const x=quiz.items[quiz.index],wrong=shuffle(allExamples.map(y=>y.w.ipa).filter(p=>p!==x.w.ipa));quiz.options=shuffle([x.w.ipa,...[...new Set(wrong)].slice(0,3)]);quiz.answer=null}
+function renderQuiz(){
+ let el=document.querySelector("#quizBody");if(!el||!quiz)return;
+ if(quiz.index===quiz.items.length){el.innerHTML='<section class="quiz"><h2 class="quiz-title">Great job!</h2><p>'+quiz.score+' / '+quiz.items.length+' benar</p><button class="primary" data-act="start-game">Main lagi</button></section>';return}
+ const item=quiz.items[quiz.index],ok=quiz.answer!==null&&quiz.options[quiz.answer]===item.w.ipa;
+ el.innerHTML='<section class="quiz"><span class="count">'+(quiz.index+1)+' / '+quiz.items.length+'</span><h2><button class="quiz-word" data-act="speak" data-id="'+escape(item.w.word)+'">'+escape(item.w.word)+'</button></h2><p>Pilih IPA yang benar</p><div class="options">'+quiz.options.map((s,i)=>'<button class="option '+(quiz.answer===i?(ok?"correct":"wrong"):"")+'" data-act="answer" data-id="'+i+'" '+(quiz.answer!==null?"disabled":"")+'>/'+escape(s)+'/</button>').join("")+'</div><div class="quiz-feedback">'+(quiz.answer===null?"":ok?"Benar!":"Jawaban: /"+escape(item.w.ipa)+"/")+'</div>'+(quiz.answer!==null?'<button class="primary" data-act="quiz-next">Berikutnya</button>':'')+'</section>';
+}
+function gameMenu(){return '<div class="game-form"><select class="field" id="quizSound" aria-label="Pilih bunyi"><option value="mixed">Bunyi campuran</option>'+ipaGroups.flatMap(x=>x[1]).map(([s,w])=>'<option value="'+escape(s)+'">/'+escape(s)+'/ — '+escape(w)+'</option>').join("")+'</select><button class="primary" data-act="start-game">Mulai game</button></div><div id="quizBody"></div>'}
+document.addEventListener('click',e=>{
+ if(e.target.id==='drawer'){toggleDrawer(false);return}const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,id=b.dataset.id;
+ if(a==='home'){home();return}if(a==='back'){folderOverview();return}if(a==='tab'){menuTab=id;query='';home();return}
+ if(a==='level'){level=id;query='';home();return}if(a==='view'){view=id;home();return}if(a==='open'){openFolder(folderBy(id),Number(b.dataset.start));return}
+ if(a==='drawer'){toggleDrawer();return}if(a==='jump'){jump(Number(id));return}if(a==='resume'){openReader();return}
+ if(a==='speak'){if(Date.now()-swipeAt>400&&!busy)playWord(id);return}if(a==='start-game'){startQuiz();return}
+ if(a==='answer'&&quiz&&quiz.answer===null){quiz.answer=Number(id);if(quiz.options[quiz.answer]===quiz.items[quiz.index].w.ipa)quiz.score++;renderQuiz();return}
+ if(a==='quiz-next'&&quiz&&quiz.answer!==null){quiz.index++;if(quiz.index<quiz.items.length)quizQuestion();renderQuiz()}
+});
+document.addEventListener('keydown',e=>{if(screen!=='reader')return;if(e.key==='Escape'){if(drawerOpen)toggleDrawer(false);else folderOverview();return}if(drawerOpen||e.target.matches('input,textarea,select'))return;if(['ArrowRight','ArrowUp','ArrowDown','ArrowLeft','PageUp','PageDown'].includes(e.key)){e.preventDefault();changeCard(['ArrowUp','ArrowRight','PageDown'].includes(e.key)?1:-1)}});
+home();
+
+</script></body></html>
