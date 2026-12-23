@@ -1,2983 +1,996 @@
 <!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Kitoro Kids — Toko Jajan Alina</title>
-    <meta name="theme-color" content="#ffffff" />
-    <style>
-      :root {
-        --ink: #171815;
-        --muted: #666b62;
-        --soft: #f1f2ed;
-        --line: #e7e8e2;
-        --lime: #d6f98c;
-        --yellow: #fff1c1;
-        --pink: #f7c2df;
-        --blue: #a9d2fb;
-        --green: #d7eb9f;
-        --lavender: #eae4ff;
-        --radius: 24px;
-        --aurora: radial-gradient(ellipse at 0 0, #edc5f4 0, transparent 44%), radial-gradient(ellipse at 100% 0, #fff0ac 0, transparent 50%), radial-gradient(ellipse at 0 100%, #f9e4b4 0, transparent 51%), linear-gradient(135deg, #f8e0d7, #e6f5d4 65%, #c5e7fc);
-        font-family: Inter, "Aptos", "Segoe UI", Arial, sans-serif;
-        color: var(--ink);
-        background: #fff;
-      }
-
-      * {
-        box-sizing: border-box;
-        -webkit-tap-highlight-color: transparent
-      }
-
-      body {
-        margin: 0;
-        width: 100%;
-        min-height: 100dvh;
-        overflow-x: hidden
-      }
-
-      button,
-      input,
-      a {
-        font: inherit;
-        color: inherit
-      }
-
-      button {
-        border: 0;
-        cursor: pointer;
-        background: none
-      }
-
-      button:disabled {
-        opacity: .35;
-        cursor: not-allowed
-      }
-
-      button:focus-visible,
-      input:focus-visible,
-      a:focus-visible {
-        outline: 3px solid #4583d3;
-        outline-offset: 3px
-      }
-
-      button:active:not(:disabled) {
-        transform: scale(.97)
-      }
-
-      [hidden] {
-        display: none !important
-      }
-
-      .app-shell {
-        max-width: 100%;
-        height: 100dvh;
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
-        padding: 25px clamp(20px, 4vw, 64px);
-        gap: 20px;
-        overflow: hidden;
-        background: #fff
-      }
-
-      .topbar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        flex: none
-      }
-
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        text-decoration: none;
-        width: fit-content;
-        font-size: 22px;
-        font-weight: 850;
-        letter-spacing: -.65px
-      }
-
-      .brandmark {
-        width: 43px;
-        height: 43px;
-        border-radius: 13px;
-        background: var(--lime);
-        display: grid;
-        place-items: center;
-        font-size: 29px;
-        transform: rotate(-7deg);
-      }
-
-      .brand small {
-        display: block;
-        font-size: 13px;
-        font-weight: 650;
-        letter-spacing: 0;
-        color: var(--muted)
-      }
-
-      .header-meta {
-        display: flex;
-        align-items: center;
-        gap: 9px
-      }
-
-      .star-pill {
-        background: var(--soft);
-        border-radius: 99px;
-        padding: 12px 16px;
-        font-size: 14px;
-        font-weight: 750;
-        white-space: nowrap
-      }
-
-      .sound-toggle-btn {
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        background: var(--soft);
-        display: grid;
-        place-items: center;
-        font-size: 19px
-      }
-
-      .header-right {
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 16px;
-        min-width: 0;
-        flex: 1
-      }
-
-      .hero {
-        text-align: right;
-        min-width: 0;
-        margin: 0
-      }
-
-      .header-meta {
-        flex: none
-      }
-
-      .brand-title {
-        font-size: clamp(18px, 1.9vw, 26px);
-        line-height: 1.12;
-        letter-spacing: -.045em;
-        font-weight: 900;
-        margin: 0
-      }
-
-      .brand-title span {
-        color: #90b84c
-      }
-
-      .greeting {
-        color: var(--muted);
-        font-size: 11px;
-        margin: 3px 0 0
-      }
-
-      .shop-layout {
-        flex: 1;
-        min-height: 0;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(300px, 32%);
-        gap: clamp(16px, 2.1vw, 28px)
-      }
-
-      .menu-panel {
-        min-width: 0;
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 16px
-      }
-
-      .menu-sheet {
-        flex: 1;
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 12px
-      }
-
-      .toolbar-row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 8px;
-        flex: none
-      }
-
-      .category-pills {
-        display: flex;
-        align-items: center;
-        gap: 3px;
-        padding: 4px;
-        border-radius: 99px;
-        background: var(--soft);
-        overflow-x: auto;
-        scrollbar-width: none;
-        min-width: 0;
-        flex: 1 0 100%;
-        order: -1;
-        touch-action: pan-x
-      }
-
-      .category-pills::-webkit-scrollbar {
-        display: none
-      }
-
-      .pill-btn {
-        padding: 11px 15px;
-        font-size: 13px;
-        font-weight: 750;
-        white-space: nowrap;
-        color: var(--muted);
-        border-radius: 99px;
-        flex: none
-      }
-
-      .pill-btn.active {
-        background: var(--ink);
-        color: white
-      }
-
-      .search-wrap,
-      .search-wrap.open,
-      .search-wrap:focus-within {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        border-radius: 99px;
-        padding: 0 15px;
-        background: var(--soft);
-        height: 44px;
-        flex: 1;
-        min-width: 0
-      }
-
-      .search-icon-btn {
-        display: grid;
-        place-items: center;
-        flex: none;
-        padding: 0
-      }
-
-      .search-input {
-        border: 0;
-        outline: none !important;
-        background: transparent;
-        width: 100%;
-        min-width: 0;
-        font-size: 15px
-      }
-
-      .search-input::placeholder {
-        color: #777b70
-      }
-
-      .fav-circle-btn {
-        height: 44px;
-        width: 44px;
-        display: grid;
-        place-items: center;
-        background: var(--soft);
-        border-radius: 50%;
-        color: #ac4d68;
-        flex: none
-      }
-
-      .fav-circle-btn.active {
-        background: var(--ink);
-        color: #fff
-      }
-
-      .section-heading {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 2px 2px;
-        flex: none
-      }
-
-      .section-heading h2 {
-        font-size: 16px;
-        letter-spacing: -.25px;
-        font-weight: 800;
-        margin: 0
-      }
-
-      .item-count-text {
-        font-size: 14px;
-        color: var(--muted)
-      }
-
-      .menu-grid {
-        flex: 1;
-        min-height: 0;
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        align-content: start;
-        gap: 12px;
-        overflow-y: auto;
-        padding: 2px 4px 14px 0;
-        overscroll-behavior: contain;
-        scrollbar-width: thin;
-        scrollbar-color: #d8dbce transparent
-      }
-
-      .product-card {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        background: #fff;
-        border: 1px solid var(--line);
-        border-radius: 20px;
-        padding: 6px;
-        min-width: 0;
-        isolation: isolate;
-        transition: transform .2s ease
-      }
-
-      .product-svg-wrap {
-        height: auto;
-        aspect-ratio: 1.28;
-        display: grid;
-        place-items: center;
-        position: relative;
-        overflow: hidden;
-        background: #f5f5f3;
-        border-radius: 15px;
-        min-width: 0
-      }
-
-      .product-svg-wrap img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        padding: 8px;
-        object-fit: contain;
-        display: block;
-        mix-blend-mode: multiply
-      }
-
-      .product-svg-wrap svg {
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        width: 68%;
-        height: 86%;
-        max-width: 160px
-      }
-
-      .card-fav-btn {
-        position: absolute;
-        top: 13px;
-        right: 13px;
-        z-index: 2;
-        width: 35px;
-        height: 35px;
-        border-radius: 50%;
-        background: #fff;
-        color: #b4b6af;
-        display: grid;
-        place-items: center
-      }
-
-      .card-fav-btn.active {
-        color: #e55579
-      }
-
-      .product-info {
-        margin-top: 3px;
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-        flex: 1;
-        min-width: 0;
-        background: white;
-        border-radius: 14px;
-        padding: 8px 7px 6px
-      }
-
-      .product-name {
-        font-size: clamp(13px, 1.15vw, 16px);
-        font-weight: 800;
-        letter-spacing: -.4px;
-        line-height: 1.17;
-        overflow-wrap: anywhere
-      }
-
-      .product-desc {
-        font-size: 12px;
-        font-weight: 500;
-        color: var(--muted);
-        line-height: 1.3;
-        min-height: 1.3em;
-        overflow: hidden;
-        display: -webkit-box;
-        -webkit-line-clamp: 1;
-        -webkit-box-orient: vertical
-      }
-
-      .product-footer {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 5px;
-        margin-top: auto;
-        min-width: 0
-      }
-
-      .product-price {
-        font-size: clamp(13px, 1.2vw, 17px);
-        font-weight: 850;
-        letter-spacing: -.4px;
-        white-space: nowrap;
-        font-variant-numeric: tabular-nums
-      }
-
-      .add-btn {
-        width: 34px;
-        height: 34px;
-        border-radius: 50%;
-        background: var(--ink);
-        color: white;
-        display: grid;
-        place-items: center;
-        font-size: 26px;
-        font-weight: 500;
-        line-height: 1;
-        flex: none
-      }
-
-      @media(hover:hover) {
-        .product-card:hover {
-          transform: translateY(-2px)
-        }
-
-        .pill-btn:not(.active):hover,
-        .search-icon-btn:hover {
-          color: var(--ink)
-        }
-
-        .add-btn:hover,
-        .pay-now-btn:hover:not(:disabled) {
-          background: #383b32
-        }
-      }
-
-      .order-panel {
-        height: calc(100dvh - 50px);
-        min-height: 0;
-        min-width: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 10px
-      }
-
-      .receipt-card {
-        min-height: 0;
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        border: 1px solid var(--line);
-        border-radius: 24px;
-        background: #fff;
-        padding: 18px 18px 14px
-      }
-
-      .receipt-header {
-        text-align: center;
-        padding-bottom: 12px;
-        border-bottom: 1px dashed #d9dcd1
-      }
-
-      .receipt-header h3 {
-        font-size: 20px;
-        font-weight: 850;
-        letter-spacing: -.65px;
-        margin: 0
-      }
-
-      .receipt-sub {
-        font-size: 13px;
-        color: var(--muted);
-        margin-top: 2px
-      }
-
-      .receipt-date {
-        font-size: 11px;
-        font-weight: 600;
-        color: var(--muted);
-        margin-top: 5px
-      }
-
-      .receipt-meta {
-        display: flex;
-        justify-content: space-between;
-        gap: 5px;
-        flex-wrap: wrap;
-        padding: 10px 0;
-        border-bottom: 1px dashed #d9dcd1;
-        font-size: 12px;
-        color: var(--muted)
-      }
-
-      .receipt-order-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 7px 0
-      }
-
-      .receipt-order-label {
-        font-size: 13px;
-        font-weight: 800
-      }
-
-      .clear-cart-btn,
-      .remove-link {
-        color: var(--muted);
-        font-size: 12px;
-        font-weight: 650;
-        padding: 8px 1px
-      }
-
-      .clear-cart-btn:hover,
-      .remove-link:hover {
-        color: #b91c1c
-      }
-
-      .cart-list {
-        flex: 1;
-        min-height: 0;
-        overflow: auto;
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-        scrollbar-width: thin;
-        scrollbar-color: #d8dbce transparent;
-        overscroll-behavior: contain
-      }
-
-      .empty-cart {
-        margin: auto;
-        padding: 18px 6px;
-        text-align: center;
-        font-size: 14px;
-        color: var(--muted);
-        line-height: 1.5
-      }
-
-      .cart-row {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-items: center;
-        gap: 4px 9px;
-        padding: 9px 0;
-        border-bottom: 1px solid var(--line)
-      }
-
-      .cart-row-name {
-        font-size: 14px;
-        font-weight: 750;
-        line-height: 1.25
-      }
-
-      .cart-row-price {
-        font-size: 14px;
-        font-weight: 850;
-        white-space: nowrap
-      }
-
-      .cart-row-controls {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        grid-column: 1/-1
-      }
-
-      .qty-inline {
-        display: flex;
-        align-items: center;
-        gap: 8px
-      }
-
-      .qty-btn {
-        width: 33px;
-        height: 33px;
-        border-radius: 50%;
-        background: var(--soft);
-        display: grid;
-        place-items: center;
-        font-size: 18px;
-        font-weight: 750
-      }
-
-      .qty-val {
-        min-width: 18px;
-        text-align: center;
-        font-size: 14px;
-        font-weight: 750
-      }
-
-      .receipt-total-row {
-        display: flex;
-        justify-content: space-between;
-        gap: 12px;
-        font-weight: 850;
-        font-size: 16px;
-        padding-top: 10px;
-        margin-top: 6px;
-        border-top: 1px dashed #d9dcd1
-      }
-
-      .invoice-card {
-        background: #fff;
-        border: 1px solid var(--line);
-        border-radius: 24px;
-        padding: 4px;
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-        flex: none
-      }
-
-      .invoice-inner {
-        background: #fff;
-        border-radius: 18px;
-        padding: 14px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px
-      }
-
-      .invoice-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 7px
-      }
-
-      .invoice-title {
-        font-size: 20px;
-        font-weight: 850;
-        letter-spacing: -.6px
-      }
-
-      .invoice-sub,
-      .invoice-total-label {
-        font-size: 12px;
-        color: var(--muted);
-        font-weight: 650
-      }
-
-      .status-pill {
-        background: var(--soft);
-        color: var(--muted);
-        padding: 6px 11px;
-        font-size: 12px;
-        font-weight: 750;
-        border-radius: 99px;
-        white-space: nowrap
-      }
-
-      .status-pill.lunas {
-        background: #d9f4bb;
-        color: #35631e
-      }
-
-      .invoice-thumbs-row {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        overflow-x: auto;
-        min-height: 43px;
-        scrollbar-width: none
-      }
-
-      .thumb-chip {
-        width: 42px;
-        height: 42px;
-        border-radius: 10px;
-        background: var(--soft);
-        position: relative;
-        flex: none;
-        display: grid;
-        place-items: center;
-        overflow: hidden
-      }
-
-      .thumb-chip img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        mix-blend-mode: multiply
-      }
-
-      .thumb-chip svg {
-        width: 80%;
-        height: 92%
-      }
-
-      .thumb-qty {
-        position: absolute;
-        bottom: 1px;
-        right: 1px;
-        border-radius: 99px;
-        background: var(--ink);
-        color: white;
-        padding: 1px 5px;
-        font-size: 10px;
-        font-weight: 800
-      }
-
-      .invoice-total-grid {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        gap: 8px;
-        flex-wrap: wrap
-      }
-
-      .invoice-total-amount {
-        font-size: clamp(24px, 2.2vw, 32px);
-        font-weight: 900;
-        letter-spacing: -1px;
-        line-height: 1.12;
-        white-space: nowrap
-      }
-
-      .pay-preview-icons {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 3px
-      }
-
-      .pay-mini-badge {
-        background: var(--soft);
-        color: var(--muted);
-        border-radius: 99px;
-        padding: 5px 8px;
-        font-size: 10px;
-        font-weight: 750
-      }
-
-      .pay-mini-badge.active {
-        background: var(--ink);
-        color: white
-      }
-
-      .bonus-strip {
-        background: var(--soft);
-        color: var(--muted);
-        font-size: 12px;
-        font-weight: 750;
-        text-align: center;
-        padding: 9px;
-        border-radius: 12px
-      }
-
-      .pay-now-btn,
-      .confirm-pay-btn,
-      .modal-close-btn {
-        background: var(--ink);
-        color: white;
-        border-radius: 99px;
-        width: 100%;
-        min-height: 48px;
-        font-weight: 800;
-        font-size: 15px;
-        padding: 12px 14px
-      }
-
-      .mobile-cart-toggle,
-      .mobile-cart-close,
-      .cart-scrim {
-        display: none
-      }
-
-      /* Matching rounded, pastel payment panels */
-      .modal-overlay {
-        position: fixed;
-        inset: 0;
-        z-index: 900;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 15px;
-        background: #171a167a;
-        backdrop-filter: blur(6px);
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transition: opacity .25s, visibility .25s
-      }
-
-      .modal-overlay.show {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto
-      }
-
-      .calc-modal-box,
-      .modal-box {
-        background: #fff;
-        border-radius: 28px;
-        padding: 24px;
-        width: min(680px, 94vw);
-        max-height: 92dvh;
-        overflow-y: auto;
-        box-shadow: 0 6px 20px #0001;
-        transform: translateY(16px) scale(.96);
-        transition: transform .25s cubic-bezier(.2, .8, .2, 1)
-      }
-
-      .modal-overlay.show .calc-modal-box,
-      .modal-overlay.show .modal-box {
-        transform: none
-      }
-
-      .calc-modal-box {
-        display: flex;
-        flex-direction: column;
-        gap: 13px
-      }
-
-      .calc-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px
-      }
-
-      .calc-header h3,
-      .modal-box h3 {
-        font-size: 27px;
-        font-weight: 850;
-        letter-spacing: -.75px;
-        margin: 0
-      }
-
-      .calc-header p {
-        font-size: 13px;
-        color: var(--muted);
-        margin: 5px 0 0
-      }
-
-      .calc-close-btn,
-      .mobile-cart-close {
-        width: 42px;
-        height: 42px;
-        border-radius: 50%;
-        background: var(--soft);
-        font-size: 19px;
-        flex: none
-      }
-
-      .payment-methods {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 3px;
-        padding: 4px;
-        background: var(--soft);
-        border-radius: 99px
-      }
-
-      .pay-method-btn {
-        border-radius: 99px;
-        padding: 12px 6px;
-        font-size: 14px;
-        font-weight: 750;
-        color: var(--muted)
-      }
-
-      .pay-method-btn.active {
-        background: var(--ink);
-        color: #fff
-      }
-
-      .calc-display-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px
-      }
-
-      .calc-screen-card {
-        background: var(--soft);
-        border-radius: 18px;
-        padding: 14px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 5px;
-        min-width: 0
-      }
-
-      .calc-screen-card.total-card {
-        background: #fff;
-        border: 1px solid var(--line)
-      }
-
-      .calc-screen-label {
-        font-size: 13px;
-        font-weight: 650;
-        color: #44483e
-      }
-
-      .calc-screen-value {
-        font-size: clamp(20px, 3.3vw, 32px);
-        font-weight: 900;
-        letter-spacing: -.8px;
-        font-variant-numeric: tabular-nums;
-        overflow-wrap: anywhere
-      }
-
-      .change-banner {
-        border-radius: 16px;
-        text-align: center;
-        padding: 12px 8px;
-        font-size: 20px;
-        font-weight: 850;
-        line-height: 1.15
-      }
-
-      .change-banner.neutral {
-        background: var(--soft);
-        color: var(--muted)
-      }
-
-      .change-banner.short {
-        background: #fadddf;
-        color: #9b2e40
-      }
-
-      .change-banner.exact,
-      .change-banner.ok {
-        background: #dcf2be;
-        color: #305e24
-      }
-
-      .numpad-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 7px
-      }
-
-      .num-btn {
-        min-height: 45px;
-        padding: 10px 6px;
-        border-radius: 14px;
-        background: var(--soft);
-        font-size: 22px;
-        font-weight: 800
-      }
-
-      .num-btn.action-clear {
-        background: #f9d4d9;
-        color: #9b2e40
-      }
-
-      .num-btn.action-back {
-        background: var(--yellow)
-      }
-
-      .num-btn.action-exact {
-        background: #d7eb9f;
-        font-size: 15px
-      }
-
-      .modal-box {
-        width: min(440px, 94vw);
-        text-align: center;
-        background: #fff;
-        border: 1px solid var(--line)
-      }
-
-      .modal-badge {
-        display: grid;
-        place-items: center;
-        border-radius: 50%;
-        width: 70px;
-        height: 70px;
-        margin: 0 auto 13px;
-        background: var(--lime);
-        font-size: 35px;
-        font-weight: 850
-      }
-
-      .modal-bonus {
-        display: inline-block;
-        padding: 10px 14px;
-        border-radius: 99px;
-        background: var(--soft);
-        font-size: 14px;
-        font-weight: 750;
-        margin: 10px auto 14px
-      }
-
-      .modal-summary {
-        background: var(--soft);
-        border-radius: 18px;
-        padding: 14px;
-        text-align: left;
-        font-size: 14px;
-        line-height: 1.9;
-        margin-bottom: 14px
-      }
-
-      .modal-summary div {
-        display: flex;
-        justify-content: space-between;
-        gap: 10px
-      }
-
-      #confetti-canvas {
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        z-index: 1000
-      }
-
-      @media(max-width:1050px) {
-        .app-shell {
-          padding: 25px 24px;
-          gap: 16px
-        }
-
-        .shop-layout {
-          grid-template-columns: minmax(0, 1fr) minmax(280px, 33%);
-          gap: 15px
-        }
-
-        .menu-grid {
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: 9px
-        }
-
-        .receipt-card {
-          padding: 14px
-        }
-
-        .invoice-inner {
-          padding: 12px
-        }
-
-        .pill-btn {
-          padding: 10px 13px
-        }
-      }
-
-      @media(min-width:731px) and (max-width:899px) {
-        .menu-grid {
-          grid-template-columns: repeat(3, minmax(0, 1fr))
-        }
-
-        .greeting {
-          display: none
-        }
-
-        .header-right {
-          gap: 8px
-        }
-
-        .star-pill {
-          font-size: 12px;
-          padding: 10px
-        }
-
-        .brand-title {
-          font-size: 18px
-        }
-
-        .brand {
-          font-size: 19px;
-          gap: 7px
-        }
-
-        .brandmark {
-          width: 36px;
-          height: 36px;
-          font-size: 24px
-        }
-
-        .sound-toggle-btn {
-          width: 34px;
-          height: 34px
-        }
-      }
-
-      @media(max-width:730px) {
-        .app-shell {
-          height: 100dvh;
-          padding: 17px 14px 12px;
-          gap: 14px
-        }
-
-        .brand {
-          font-size: 19px;
-          gap: 8px
-        }
-
-        .brandmark {
-          width: 37px;
-          height: 37px;
-          font-size: 24px
-        }
-
-        .brand small {
-          font-size: 11px
-        }
-
-        .star-pill {
-          padding: 10px 11px;
-          font-size: 12px
-        }
-
-        .sound-toggle-btn {
-          width: 38px;
-          height: 38px
-        }
-
-        .header-right {
-          gap: 8px
-        }
-
-        .brand-title {
-          font-size: clamp(15px, 3.5vw, 20px)
-        }
-
-        .greeting {
-          display: none
-        }
-
-        .shop-layout {
-          display: flex;
-          flex-direction: column;
-          gap: 0
-        }
-
-        .menu-panel {
-          flex: 1;
-          min-height: 0;
-          gap: 12px
-        }
-
-        .menu-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 10px;
-          padding-right: 2px;
-          padding-bottom: 12px
-        }
-
-        .product-card {
-          border-radius: 19px;
-          padding: 5px
-        }
-
-        .product-svg-wrap {
-          border-radius: 14px 14px 9px 9px
-        }
-
-        .product-info {
-          border-radius: 12px;
-          padding: 9px;
-          gap: 4px
-        }
-
-        .product-name {
-          font-size: 14px
-        }
-
-        .product-price {
-          font-size: 15px
-        }
-
-        .add-btn {
-          width: 35px;
-          height: 35px
-        }
-
-        .card-fav-btn {
-          top: 9px;
-          right: 9px;
-          width: 32px;
-          height: 32px
-        }
-
-        .menu-sheet {
-          gap: 9px
-        }
-
-        .mobile-cart-toggle {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          gap: 10px;
-          color: white;
-          background: var(--ink);
-          border-radius: 99px;
-          padding: 12px 16px;
-          font-size: 15px;
-          font-weight: 800;
-          flex: none;
-          min-height: 50px;
-        }
-
-        .cart-scrim {
-          position: fixed;
-          inset: 0;
-          background: #171a167a;
-          z-index: 700;
-          display: block;
-          visibility: hidden;
-          opacity: 0;
-          pointer-events: none;
-          transition: opacity .25s, visibility .25s
-        }
-
-        .cart-scrim.show {
-          visibility: visible;
-          opacity: 1;
-          pointer-events: auto
-        }
-
-        .order-panel {
-          position: fixed;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          height: calc(100dvh - 50px);
-          z-index: 710;
-          padding: 12px 14px max(14px, env(safe-area-inset-bottom));
-          background: white;
-          border-radius: 26px 26px 0 0;
-          transform: translateY(105%);
-          visibility: hidden;
-          transition: transform .28s cubic-bezier(.2, .8, .2, 1), visibility .28s
-        }
-
-        .order-panel.show {
-          transform: none;
-          visibility: visible
-        }
-
-        .mobile-cart-close {
-          display: grid;
-          place-items: center;
-          align-self: flex-end
-        }
-
-        .receipt-card {
-          padding: 12px 14px
-        }
-
-        .receipt-header h3 {
-          font-size: 17px
-        }
-
-        .invoice-inner {
-          gap: 7px
-        }
-
-        .invoice-thumbs-row {
-          min-height: 34px
-        }
-
-        .thumb-chip {
-          width: 34px;
-          height: 34px
-        }
-
-        .calc-modal-box,
-        .modal-box {
-          padding: 18px;
-          gap: 10px;
-          border-radius: 25px
-        }
-
-        .calc-header h3 {
-          font-size: 24px
-        }
-
-        .num-btn {
-          min-height: 44px
-        }
-
-        .calc-screen-card {
-          padding: 11px
-        }
-
-        .change-banner {
-          font-size: 17px
-        }
-      }
-
-      @media(max-height:700px) and (min-width:731px) {
-        .app-shell {
-          gap: 12px
-        }
-
-        .menu-panel {
-          gap: 12px
-        }
-
-        .hero .brand-title {
-          font-size: clamp(18px, 1.9vw, 26px)
-        }
-
-        .greeting {
-          margin-top: 3px
-        }
-
-        .receipt-card {
-          padding: 12px
-        }
-
-        .receipt-header {
-          padding-bottom: 7px
-        }
-
-        .receipt-meta {
-          padding: 7px 0
-        }
-
-        .invoice-inner {
-          gap: 6px;
-          padding: 11px
-        }
-
-        .invoice-thumbs-row {
-          min-height: 32px
-        }
-
-        .thumb-chip {
-          width: 32px;
-          height: 32px
-        }
-
-        .invoice-total-amount {
-          font-size: 25px
-        }
-
-        .bonus-strip {
-          padding: 7px
-        }
-
-        .calc-modal-box {
-          gap: 8px;
-          padding: 16px
-        }
-
-        .num-btn {
-          min-height: 36px;
-          padding: 7px
-        }
-
-        .calc-screen-card {
-          padding: 10px
-        }
-      }
-
-      @media(max-width:480px) {
-        .topbar {
-          flex-wrap: wrap;
-          gap: 6px
-        }
-
-        .header-right {
-          display: contents
-        }
-
-        .hero {
-          flex: 1;
-          text-align: right
-        }
-
-        .header-meta {
-          width: 100%;
-          justify-content: flex-end;
-          gap: 6px
-        }
-
-        .star-pill {
-          padding: 6px 10px
-        }
-
-        .sound-toggle-btn {
-          width: 32px;
-          height: 32px
-        }
-      }
-
-      @media(prefers-reduced-motion:reduce) {
-
-        *,
-        *::before,
-        *::after {
-          animation-duration: .01ms !important;
-          transition-duration: .01ms !important;
-          scroll-behavior: auto !important
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <canvas id="confetti-canvas"></canvas>
-    <div class="app-shell">
-      <div class="shop-layout">
-        <main class="menu-panel">
-          <header class="topbar">
-            <a class="brand" href="/" aria-label="Kitoro — Kembali ke halaman utama">
-              <span class="brandmark">K</span>
-              <span>kitoro <small>kids learning</small>
-              </span>
-            </a>
-            <div class="header-right">
-              <section class="hero">
-                <h1 class="brand-title">Toko Jajan Alina <span>.</span>
-                </h1>
-                <p class="greeting">Pilih jajan, hitung total, dan belajar jadi kasir!</p>
-              </section>
-              <div class="header-meta">
-                <div class="star-pill" id="starBadge">★ 0 Bintang</div>
-                <button class="sound-toggle-btn" id="muteBtn" title="Suara Kasir" aria-label="Suara kasir" aria-pressed="true">🔊</button>
-              </div>
-            </div>
-          </header>
-          <section class="menu-sheet">
-            <div class="toolbar-row">
-              <div class="search-wrap" id="searchWrap" title="Cari jajan">
-                <button type="button" class="search-icon-btn" id="searchToggleBtn" aria-label="Cari">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8" />
-                    <path d="m21 21-4.3-4.3" />
-                  </svg>
-                </button>
-                <input type="search" id="searchInput" class="search-input" placeholder="Cari jajan…" aria-label="Cari jajan" />
-              </div>
-              <button type="button" id="favFilterBtn" class="fav-circle-btn" title="Favorit" aria-label="Tampilkan favorit" aria-pressed="false">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-                </svg>
-              </button>
-              <div class="category-pills" id="categoryPills"></div>
-            </div>
-            <div class="section-heading">
-              <h2 id="currentCategoryTitle">Semua Jajan</h2>
-              <span class="item-count-text" id="visibleCount">70 Item</span>
-            </div>
-            <section class="menu-grid" id="menuGrid"></section>
-          </section>
-        </main>
-        <!-- RIGHT PANEL: 30% STACKED RECEIPT & INVOICE CARDS -->
-        <aside class="order-panel" id="orderPanel" aria-label="Keranjang belanja">
-          <button class="mobile-cart-close" id="mobileCartClose" aria-label="Tutup keranjang">✕</button>
-          <!-- Top Card: Minimalist Cafe Receipt / Struk -->
-          <div class="receipt-card">
-            <div class="receipt-header">
-              <h3>Struk belanja</h3>
-              <div class="receipt-sub">jajan &amp; minuman</div>
-              <div class="receipt-date" id="receiptDate">-</div>
-            </div>
-            <div class="receipt-meta">
-              <div>Metode: <strong id="receiptPayMethod">Tunai</strong>
-              </div>
-              <div>Kasir: <strong>Alina</strong>
-              </div>
-            </div>
-            <div class="receipt-order-head">
-              <span class="receipt-order-label">Pesanan</span>
-              <button type="button" class="clear-cart-btn" id="resetCartBtn">Kosongkan</button>
-            </div>
-            <div class="cart-list" id="cartList">
-              <div class="empty-cart">Keranjang masih kosong. <br />Pilih jajan favoritmu dengan tombol <strong>+</strong>. </div>
-            </div>
-            <div class="receipt-total-row">
-              <span>Total</span>
-              <span id="receiptTotalAmount">Rp 0</span>
-            </div>
-          </div>
-          <!-- Bottom Card: Clean Invoice Card -->
-          <div class="invoice-card">
-            <div class="invoice-inner">
-              <div class="invoice-top">
-                <div>
-                  <div class="invoice-title">Total belanja</div>
-                  <div class="invoice-sub" id="invoiceItemCount">0 Item</div>
-                </div>
-                <span class="status-pill" id="invoiceStatusPill">Belum dibayar</span>
-              </div>
-              <div class="invoice-thumbs-row" id="invoiceThumbs">
-                <span style="font-size:0.74rem;color:#9A9A95;">Belum ada item dipilih</span>
-              </div>
-              <div class="invoice-total-grid">
-                <div>
-                  <div class="invoice-total-label">Jumlah bayar</div>
-                  <div class="invoice-total-amount" id="totalAmount">Rp 0</div>
-                </div>
-                <div class="pay-preview-icons" id="payPreviewIcons">
-                  <span class="pay-mini-badge active" data-badge="Tunai">Tunai</span>
-                  <span class="pay-mini-badge" data-badge="QRIS">QRIS</span>
-                  <span class="pay-mini-badge" data-badge="E-Wallet">E-Wallet</span>
-                </div>
-              </div>
-              <div class="bonus-strip">★ Kamu dapat 15 bintang jajan</div>
-              <button type="button" class="pay-now-btn" id="openCalcBtn" disabled>Bayar Sekarang</button>
-            </div>
-          </div>
-        </aside>
-      </div>
-      <button class="mobile-cart-toggle" id="mobileCartToggle" aria-controls="orderPanel" aria-expanded="false">
-        <span>Keranjang <span id="mobileCartCount">(0)</span>
-        </span>
-        <span id="mobileCartTotal">Rp 0 →</span>
-      </button>
-    </div>
-    <div class="cart-scrim" id="cartScrim"></div>
-    <!-- POPUP KALKULATOR PEMBAYARAN BESAR (60% WIDTH) -->
-    <div class="modal-overlay" id="calcModal" role="dialog" aria-modal="true" aria-label="Pembayaran">
-      <div class="calc-modal-box">
-        <div class="calc-header">
-          <div>
-            <h3>Pembayaran</h3>
-            <p>Simulasi pembayaran</p>
-          </div>
-          <button type="button" class="calc-close-btn" id="closeCalcBtn" aria-label="Tutup">✕</button>
-        </div>
-        <div class="payment-methods">
-          <button type="button" class="pay-method-btn active" data-method="Tunai">Tunai</button>
-          <button type="button" class="pay-method-btn" data-method="QRIS">QRIS</button>
-          <button type="button" class="pay-method-btn" data-method="E-Wallet">E-Wallet</button>
-        </div>
-        <div class="calc-display-grid">
-          <div class="calc-screen-card total-card">
-            <span class="calc-screen-label">Total Belanja</span>
-            <div class="calc-screen-value" id="calcTotalDisplay">Rp 0</div>
-          </div>
-          <div class="calc-screen-card">
-            <span class="calc-screen-label">Uang Dibayar</span>
-            <div class="calc-screen-value" id="paidInputDisplay">Rp 0</div>
-          </div>
-        </div>
-        <div class="change-banner neutral" id="changeBanner">Masukkan uang dibayar</div>
-        <div class="numpad-grid">
-          <button type="button" class="num-btn" onclick="appendCashDigit('1')">1</button>
-          <button type="button" class="num-btn" onclick="appendCashDigit('2')">2</button>
-          <button type="button" class="num-btn" onclick="appendCashDigit('3')">3</button>
-          <button type="button" class="num-btn" onclick="appendCashDigit('4')">4</button>
-          <button type="button" class="num-btn" onclick="appendCashDigit('5')">5</button>
-          <button type="button" class="num-btn" onclick="appendCashDigit('6')">6</button>
-          <button type="button" class="num-btn" onclick="appendCashDigit('7')">7</button>
-          <button type="button" class="num-btn" onclick="appendCashDigit('8')">8</button>
-          <button type="button" class="num-btn" onclick="appendCashDigit('9')">9</button>
-          <button type="button" class="num-btn" onclick="appendCashDigit('0')">0</button>
-          <button type="button" class="num-btn" onclick="appendCashDigit('00')">00</button>
-          <button type="button" class="num-btn" onclick="appendCashDigit('000')">000</button>
-          <button type="button" class="num-btn action-clear" onclick="clearCashInput()">C</button>
-          <button type="button" class="num-btn action-back" onclick="backspaceCashInput()">⌫</button>
-          <button type="button" class="num-btn action-exact" onclick="setExactCash()">Uang Pas</button>
-        </div>
-        <button type="button" class="confirm-pay-btn" id="confirmPayBtn" disabled>Konfirmasi Pembayaran</button>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kitoro Kids — Toko Jajan Alina</title>
+  <meta name="theme-color" content="#ffffff" />
+  <style>
+:root{
+  --ink:#171815;--muted:#666b62;--soft:#f1f2ed;--line:#e7e8e2;
+  --lime:#d6f98c;--yellow:#fff1c1;--pink:#f7c2df;--blue:#a9d2fb;
+  --green:#d7eb9f;--lavender:#eae4ff;--radius:24px;
+  --aurora:radial-gradient(ellipse at 0 0,#edc5f4 0,transparent 44%),radial-gradient(ellipse at 100% 0,#fff0ac 0,transparent 50%),radial-gradient(ellipse at 0 100%,#f9e4b4 0,transparent 51%),linear-gradient(135deg,#f8e0d7,#e6f5d4 65%,#c5e7fc);
+  font-family:Inter,"Aptos","Segoe UI",Arial,sans-serif;
+  color:var(--ink);background:#fff;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;width:100%;min-height:100dvh;overflow-x:hidden}
+button,input,a{font:inherit;color:inherit}
+button{border:0;cursor:pointer;background:none}
+button:disabled{opacity:.35;cursor:not-allowed}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #4583d3;outline-offset:3px}
+button:active:not(:disabled){transform:scale(.97)}
+[hidden]{display:none!important}
+.app-shell{max-width:100%;height:100dvh;min-height:0;display:flex;flex-direction:column;padding:25px clamp(20px,4vw,64px);gap:20px;overflow:hidden;background:#fff}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex:none}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;width:fit-content;font-size:22px;font-weight:850;letter-spacing:-.65px}
+.brandmark{width:43px;height:43px;border-radius:13px;background:var(--lime);display:grid;place-items:center;font-size:29px;transform:rotate(-7deg);}
+.brand small{display:block;font-size:13px;font-weight:650;letter-spacing:0;color:var(--muted)}
+.header-meta{display:flex;align-items:center;gap:9px}
+.star-pill{background:var(--soft);border-radius:99px;padding:12px 16px;font-size:14px;font-weight:750;white-space:nowrap}
+.sound-toggle-btn{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:19px}
+.header-right{display:flex;align-items:center;justify-content:flex-end;gap:16px;min-width:0;flex:1}.hero{text-align:right;min-width:0;margin:0}.header-meta{flex:none}
+.brand-title{font-size:clamp(18px,1.9vw,26px);line-height:1.12;letter-spacing:-.045em;font-weight:900;margin:0}
+.brand-title span{color:#90b84c}
+.greeting{color:var(--muted);font-size:11px;margin:3px 0 0}
+.shop-layout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,32%);gap:clamp(16px,2.1vw,28px)}
+.menu-panel{min-width:0;min-height:0;display:flex;flex-direction:column;gap:16px}
+.menu-sheet{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+.toolbar-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:none}
+.category-pills{display:flex;align-items:center;gap:3px;padding:4px;border-radius:99px;background:var(--soft);overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 0 100%;order:-1;touch-action:pan-x}
+.category-pills::-webkit-scrollbar{display:none}
+.pill-btn{padding:11px 15px;font-size:13px;font-weight:750;white-space:nowrap;color:var(--muted);border-radius:99px;flex:none}
+.pill-btn.active{background:var(--ink);color:white}
+.search-wrap,.search-wrap.open,.search-wrap:focus-within{display:flex;align-items:center;gap:9px;border-radius:99px;padding:0 15px;background:var(--soft);height:44px;flex:1;min-width:0}
+.search-icon-btn{display:grid;place-items:center;flex:none;padding:0}
+.search-input{border:0;outline:none!important;background:transparent;width:100%;min-width:0;font-size:15px}
+.search-input::placeholder{color:#777b70}
+.fav-circle-btn{height:44px;width:44px;display:grid;place-items:center;background:var(--soft);border-radius:50%;color:#ac4d68;flex:none}
+.fav-circle-btn.active{background:var(--ink);color:#fff}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px;flex:none}
+.section-heading h2{font-size:16px;letter-spacing:-.25px;font-weight:800;margin:0}
+.item-count-text{font-size:14px;color:var(--muted)}
+.menu-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start;gap:12px;overflow-y:auto;padding:2px 4px 14px 0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d8dbce transparent}
+.product-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px;min-width:0;isolation:isolate;transition:transform .2s ease}
+.product-svg-wrap{height:auto;aspect-ratio:1.28;display:grid;place-items:center;position:relative;overflow:hidden;background:#f5f5f3;border-radius:15px;min-width:0}
+.product-svg-wrap img{position:absolute;inset:0;width:100%;height:100%;padding:8px;object-fit:contain;display:block;mix-blend-mode:multiply}
+.product-svg-wrap svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68%;height:86%;max-width:160px}
+.card-fav-btn{position:absolute;top:13px;right:13px;z-index:2;width:35px;height:35px;border-radius:50%;background:#fff;color:#b4b6af;display:grid;place-items:center}
+.card-fav-btn.active{color:#e55579}
+.product-info{margin-top:3px;display:flex;flex-direction:column;gap:5px;flex:1;min-width:0;background:white;border-radius:14px;padding:8px 7px 6px}
+.product-name{font-size:clamp(13px,1.15vw,16px);font-weight:800;letter-spacing:-.4px;line-height:1.17;overflow-wrap:anywhere}
+.product-desc{font-size:12px;font-weight:500;color:var(--muted);line-height:1.3;min-height:1.3em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+.product-footer{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:auto;min-width:0}
+.product-price{font-size:clamp(13px,1.2vw,17px);font-weight:850;letter-spacing:-.4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.add-btn{width:34px;height:34px;border-radius:50%;background:var(--ink);color:white;display:grid;place-items:center;font-size:26px;font-weight:500;line-height:1;flex:none}
+@media(hover:hover){.product-card:hover{transform:translateY(-2px)}.pill-btn:not(.active):hover,.search-icon-btn:hover{color:var(--ink)}.add-btn:hover,.pay-now-btn:hover:not(:disabled){background:#383b32}}
+.order-panel{height:calc(100dvh - 50px);min-height:0;min-width:0;display:flex;flex-direction:column;gap:10px}
+.receipt-card{min-height:0;flex:1;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:24px;background:#fff;padding:18px 18px 14px}
+.receipt-header{text-align:center;padding-bottom:12px;border-bottom:1px dashed #d9dcd1}
+.receipt-header h3{font-size:20px;font-weight:850;letter-spacing:-.65px;margin:0}
+.receipt-sub{font-size:13px;color:var(--muted);margin-top:2px}
+.receipt-date{font-size:11px;font-weight:600;color:var(--muted);margin-top:5px}
+.receipt-meta{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap;padding:10px 0;border-bottom:1px dashed #d9dcd1;font-size:12px;color:var(--muted)}
+.receipt-order-head{display:flex;justify-content:space-between;align-items:center;padding:7px 0}
+.receipt-order-label{font-size:13px;font-weight:800}
+.clear-cart-btn,.remove-link{color:var(--muted);font-size:12px;font-weight:650;padding:8px 1px}
+.clear-cart-btn:hover,.remove-link:hover{color:#b91c1c}
+.cart-list{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:5px;scrollbar-width:thin;scrollbar-color:#d8dbce transparent;overscroll-behavior:contain}
+.empty-cart{margin:auto;padding:18px 6px;text-align:center;font-size:14px;color:var(--muted);line-height:1.5}
+.cart-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 9px;padding:9px 0;border-bottom:1px solid var(--line)}
+.cart-row-name{font-size:14px;font-weight:750;line-height:1.25}
+.cart-row-price{font-size:14px;font-weight:850;white-space:nowrap}
+.cart-row-controls{display:flex;justify-content:space-between;align-items:center;grid-column:1/-1}
+.qty-inline{display:flex;align-items:center;gap:8px}
+.qty-btn{width:33px;height:33px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:18px;font-weight:750}
+.qty-val{min-width:18px;text-align:center;font-size:14px;font-weight:750}
+.receipt-total-row{display:flex;justify-content:space-between;gap:12px;font-weight:850;font-size:16px;padding-top:10px;margin-top:6px;border-top:1px dashed #d9dcd1}
+.invoice-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:4px;display:flex;flex-direction:column;gap:5px;flex:none}
+.invoice-inner{background:#fff;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.invoice-top{display:flex;justify-content:space-between;align-items:center;gap:7px}
+.invoice-title{font-size:20px;font-weight:850;letter-spacing:-.6px}
+.invoice-sub,.invoice-total-label{font-size:12px;color:var(--muted);font-weight:650}
+.status-pill{background:var(--soft);color:var(--muted);padding:6px 11px;font-size:12px;font-weight:750;border-radius:99px;white-space:nowrap}
+.status-pill.lunas{background:#d9f4bb;color:#35631e}
+.invoice-thumbs-row{display:flex;align-items:center;gap:6px;overflow-x:auto;min-height:43px;scrollbar-width:none}
+.thumb-chip{width:42px;height:42px;border-radius:10px;background:var(--soft);position:relative;flex:none;display:grid;place-items:center;overflow:hidden}
+.thumb-chip img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.thumb-chip svg{width:80%;height:92%}
+.thumb-qty{position:absolute;bottom:1px;right:1px;border-radius:99px;background:var(--ink);color:white;padding:1px 5px;font-size:10px;font-weight:800}
+.invoice-total-grid{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;flex-wrap:wrap}
+.invoice-total-amount{font-size:clamp(24px,2.2vw,32px);font-weight:900;letter-spacing:-1px;line-height:1.12;white-space:nowrap}
+.pay-preview-icons{display:flex;flex-wrap:wrap;gap:3px}
+.pay-mini-badge{background:var(--soft);color:var(--muted);border-radius:99px;padding:5px 8px;font-size:10px;font-weight:750}
+.pay-mini-badge.active{background:var(--ink);color:white}
+.bonus-strip{background:var(--soft);color:var(--muted);font-size:12px;font-weight:750;text-align:center;padding:9px;border-radius:12px}
+.pay-now-btn,.confirm-pay-btn,.modal-close-btn{background:var(--ink);color:white;border-radius:99px;width:100%;min-height:48px;font-weight:800;font-size:15px;padding:12px 14px}
+.mobile-cart-toggle,.mobile-cart-close,.cart-scrim{display:none}
+/* Matching rounded, pastel payment panels */
+.modal-overlay{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:15px;background:#171a167a;backdrop-filter:blur(6px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility .25s}
+.modal-overlay.show{opacity:1;visibility:visible;pointer-events:auto}
+.calc-modal-box,.modal-box{background:#fff;border-radius:28px;padding:24px;width:min(680px,94vw);max-height:92dvh;overflow-y:auto;box-shadow:0 6px 20px #0001;transform:translateY(16px) scale(.96);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.modal-overlay.show .calc-modal-box,.modal-overlay.show .modal-box{transform:none}
+.calc-modal-box{display:flex;flex-direction:column;gap:13px}
+.calc-header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.calc-header h3,.modal-box h3{font-size:27px;font-weight:850;letter-spacing:-.75px;margin:0}
+.calc-header p{font-size:13px;color:var(--muted);margin:5px 0 0}
+.calc-close-btn,.mobile-cart-close{width:42px;height:42px;border-radius:50%;background:var(--soft);font-size:19px;flex:none}
+.payment-methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:4px;background:var(--soft);border-radius:99px}
+.pay-method-btn{border-radius:99px;padding:12px 6px;font-size:14px;font-weight:750;color:var(--muted)}
+.pay-method-btn.active{background:var(--ink);color:#fff}
+.calc-display-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calc-screen-card{background:var(--soft);border-radius:18px;padding:14px;display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0}
+.calc-screen-card.total-card{background:#fff;border:1px solid var(--line)}
+.calc-screen-label{font-size:13px;font-weight:650;color:#44483e}
+.calc-screen-value{font-size:clamp(20px,3.3vw,32px);font-weight:900;letter-spacing:-.8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.change-banner{border-radius:16px;text-align:center;padding:12px 8px;font-size:20px;font-weight:850;line-height:1.15}
+.change-banner.neutral{background:var(--soft);color:var(--muted)}
+.change-banner.short{background:#fadddf;color:#9b2e40}
+.change-banner.exact,.change-banner.ok{background:#dcf2be;color:#305e24}
+.numpad-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.num-btn{min-height:45px;padding:10px 6px;border-radius:14px;background:var(--soft);font-size:22px;font-weight:800}
+.num-btn.action-clear{background:#f9d4d9;color:#9b2e40}
+.num-btn.action-back{background:var(--yellow)}
+.num-btn.action-exact{background:#d7eb9f;font-size:15px}
+.modal-box{width:min(440px,94vw);text-align:center;background:#fff;border:1px solid var(--line)}
+.modal-badge{display:grid;place-items:center;border-radius:50%;width:70px;height:70px;margin:0 auto 13px;background:var(--lime);font-size:35px;font-weight:850}
+.modal-bonus{display:inline-block;padding:10px 14px;border-radius:99px;background:var(--soft);font-size:14px;font-weight:750;margin:10px auto 14px}
+.modal-summary{background:var(--soft);border-radius:18px;padding:14px;text-align:left;font-size:14px;line-height:1.9;margin-bottom:14px}
+.modal-summary div{display:flex;justify-content:space-between;gap:10px}
+#confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:1000}
+
+@media(max-width:1050px){.app-shell{padding:25px 24px;gap:16px}.shop-layout{grid-template-columns:minmax(0,1fr) minmax(280px,33%);gap:15px}.menu-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.receipt-card{padding:14px}.invoice-inner{padding:12px}.pill-btn{padding:10px 13px}}
+@media(min-width:731px) and (max-width:899px){.menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.greeting{display:none}.header-right{gap:8px}.star-pill{font-size:12px;padding:10px}.brand-title{font-size:18px}.brand{font-size:19px;gap:7px}.brandmark{width:36px;height:36px;font-size:24px}.sound-toggle-btn{width:34px;height:34px}}
+@media(max-width:730px){
+  .app-shell{height:100dvh;padding:17px 14px 12px;gap:14px}
+  .brand{font-size:19px;gap:8px}.brandmark{width:37px;height:37px;font-size:24px}.brand small{font-size:11px}
+  .star-pill{padding:10px 11px;font-size:12px}.sound-toggle-btn{width:38px;height:38px}
+  .header-right{gap:8px}.brand-title{font-size:clamp(15px,3.5vw,20px)}.greeting{display:none}.shop-layout{display:flex;flex-direction:column;gap:0}
+  .menu-panel{flex:1;min-height:0;gap:12px}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-right:2px;padding-bottom:12px}.product-card{border-radius:19px;padding:5px}.product-svg-wrap{border-radius:14px 14px 9px 9px}.product-info{border-radius:12px;padding:9px;gap:4px}.product-name{font-size:14px}.product-price{font-size:15px}.add-btn{width:35px;height:35px}
+  .card-fav-btn{top:9px;right:9px;width:32px;height:32px}.menu-sheet{gap:9px}
+  .mobile-cart-toggle{display:flex;justify-content:space-between;align-items:center;gap:10px;color:white;background:var(--ink);border-radius:99px;padding:12px 16px;font-size:15px;font-weight:800;flex:none;min-height:50px;}
+  .cart-scrim{position:fixed;inset:0;background:#171a167a;z-index:700;display:block;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .25s,visibility .25s}
+  .cart-scrim.show{visibility:visible;opacity:1;pointer-events:auto}
+  .order-panel{position:fixed;left:0;right:0;bottom:0;height:calc(100dvh - 50px);z-index:710;padding:12px 14px max(14px,env(safe-area-inset-bottom));background:white;border-radius:26px 26px 0 0;transform:translateY(105%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s}
+  .order-panel.show{transform:none;visibility:visible}.mobile-cart-close{display:grid;place-items:center;align-self:flex-end}
+  .receipt-card{padding:12px 14px}.receipt-header h3{font-size:17px}.invoice-inner{gap:7px}.invoice-thumbs-row{min-height:34px}.thumb-chip{width:34px;height:34px}
+  .calc-modal-box,.modal-box{padding:18px;gap:10px;border-radius:25px}.calc-header h3{font-size:24px}.num-btn{min-height:44px}.calc-screen-card{padding:11px}.change-banner{font-size:17px}
+}
+@media(max-height:700px) and (min-width:731px){.app-shell{gap:12px}.menu-panel{gap:12px}.hero .brand-title{font-size:clamp(18px,1.9vw,26px)}.greeting{margin-top:3px}.receipt-card{padding:12px}.receipt-header{padding-bottom:7px}.receipt-meta{padding:7px 0}.invoice-inner{gap:6px;padding:11px}.invoice-thumbs-row{min-height:32px}.thumb-chip{width:32px;height:32px}.invoice-total-amount{font-size:25px}.bonus-strip{padding:7px}.calc-modal-box{gap:8px;padding:16px}.num-btn{min-height:36px;padding:7px}.calc-screen-card{padding:10px}}
+@media(max-width:480px){.topbar{flex-wrap:wrap;gap:6px}.header-right{display:contents}.hero{flex:1;text-align:right}.header-meta{width:100%;justify-content:flex-end;gap:6px}.star-pill{padding:6px 10px}.sound-toggle-btn{width:32px;height:32px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<div class="app-shell">
+  <div class="shop-layout">
+  <main class="menu-panel">
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Kitoro — Kembali ke halaman utama"><span class="brandmark">K</span><span>kitoro<small>kids learning</small></span></a>
+    <div class="header-right">
+      <section class="hero">
+        <h1 class="brand-title">Toko Jajan Alina<span>.</span></h1>
+        <p class="greeting">Pilih jajan, hitung total, dan belajar jadi kasir!</p>
+      </section>
+      <div class="header-meta">
+        <div class="star-pill" id="starBadge">★ 0 Bintang</div>
+        <button class="sound-toggle-btn" id="muteBtn" title="Suara Kasir" aria-label="Suara kasir" aria-pressed="true">🔊</button>
       </div>
     </div>
-    <!-- MODAL STRUK LUNAS -->
-    <div class="modal-overlay" id="paidModal" role="dialog" aria-modal="true" aria-label="Sudah lunas">
-      <div class="modal-box">
-        <div class="modal-badge">✓</div>
-        <h3>Sudah Lunas</h3>
-        <p style="font-size:0.88rem;color:#6E6E6A;">Terima kasih sudah belanja di <strong>Toko Jajan Alina</strong>! </p>
-        <div class="modal-bonus">★ +15 bintang jajan ditambahkan</div>
-        <div class="modal-summary" id="modalSummary"></div>
-        <button type="button" class="modal-close-btn" id="modalCloseBtn">Transaksi Baru</button>
+  </header>
+    <section class="menu-sheet">
+      <div class="toolbar-row">
+        <div class="search-wrap" id="searchWrap" title="Cari jajan">
+          <button type="button" class="search-icon-btn" id="searchToggleBtn" aria-label="Cari">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+          <input type="search" id="searchInput" class="search-input" placeholder="Cari jajan…" aria-label="Cari jajan" />
+        </div>
+
+        <button type="button" id="favFilterBtn" class="fav-circle-btn" title="Favorit" aria-label="Tampilkan favorit" aria-pressed="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </button>
+
+        <div class="category-pills" id="categoryPills"></div>
+      </div>
+
+      <div class="section-heading">
+        <h2 id="currentCategoryTitle">Semua Jajan</h2>
+        <span class="item-count-text" id="visibleCount">70 Item</span>
+      </div>
+
+      <section class="menu-grid" id="menuGrid"></section>
+    </section>
+  </main>
+
+  <!-- RIGHT PANEL: 30% STACKED RECEIPT & INVOICE CARDS -->
+  <aside class="order-panel" id="orderPanel" aria-label="Keranjang belanja">
+    <button class="mobile-cart-close" id="mobileCartClose" aria-label="Tutup keranjang">✕</button>
+    <!-- Top Card: Minimalist Cafe Receipt / Struk -->
+    <div class="receipt-card">
+      <div class="receipt-header">
+        <h3>Struk belanja</h3>
+        <div class="receipt-sub">jajan &amp; minuman</div>
+        <div class="receipt-date" id="receiptDate">-</div>
+      </div>
+
+      <div class="receipt-meta">
+        <div>Metode: <strong id="receiptPayMethod">Tunai</strong></div>
+        <div>Kasir: <strong>Alina</strong></div>
+      </div>
+
+      <div class="receipt-order-head">
+        <span class="receipt-order-label">Pesanan</span>
+        <button type="button" class="clear-cart-btn" id="resetCartBtn">Kosongkan</button>
+      </div>
+
+      <div class="cart-list" id="cartList">
+        <div class="empty-cart">Keranjang masih kosong.<br/>Pilih jajan favoritmu dengan tombol <strong>+</strong>.</div>
+      </div>
+
+      <div class="receipt-total-row">
+        <span>Total</span>
+        <span id="receiptTotalAmount">Rp 0</span>
       </div>
     </div>
-    <script>
-      // =========================================================================
-      // 1. DATA 70 ITEM MAKANAN RINGAN & MINUMAN DINGIN ALA INDOMARET
-      // =========================================================================
-      const PRODUCTS = [
-        // --- SNACK (15) ---
-        {
-          id: 1,
-          name: "Chitato Sapi Panggang",
-          cat: "Snack",
-          price: 11500,
-          desc: "Keripik kentang bergelombang",
-          type: "chip",
-          c1: "#dc2626",
-          c2: "#991b1b",
-          label: "CHITATO",
-          img: "https://down-id.img.susercontent.com/file/d860a6548b119676149cbd3d61a5fe78"
-        }, {
-          id: 2,
-          name: "Chitato Lite",
-          cat: "Snack",
-          price: 10500,
-          desc: "Keripik tipis rumput laut",
-          type: "chip",
-          c1: "#16a34a",
-          c2: "#166534",
-          label: "CHITATO LITE",
-          img: "https://id-live-01.slatic.net/p/c6f462a4876f857fd01b512f42c49447.jpg"
-        }, {
-          id: 3,
-          name: "Pringles Original",
-          cat: "Snack",
-          price: 24500,
-          desc: "Keripik kentang tabung",
-          type: "can_tall",
-          c1: "#ef4444",
-          c2: "#b91c1c",
-          label: "PRINGLES",
-          img: "https://cdn.bormadago.com/media/images/derived/2026/11/31149-large.webp"
-        }, {
-          id: 4,
-          name: "Qtela Original",
-          cat: "Snack",
-          price: 9500,
-          desc: "Singkong renyah gurih",
-          type: "chip",
-          c1: "#ea580c",
-          c2: "#9a3412",
-          label: "QTELA",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXESRhsFA_EYGM3ee4SdBwBYbnDY5uLL-0SE0WHavXhM5w2yqq-sMji0M&s=10"
-        }, {
-          id: 5,
-          name: "Kusuka Balado",
-          cat: "Snack",
-          price: 8500,
-          desc: "Keripik singkong balado",
-          type: "chip",
-          c1: "#10b981",
-          c2: "#047857",
-          label: "KUSUKA",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqCbL8-n2hZ1h0SWEtUiNW8I4WLWyxCjF02MX2Qxta349FQt4CUXUn5J8e&s=10"
-        }, {
-          id: 6,
-          name: "Cheetos Jagung Bakar",
-          cat: "Snack",
-          price: 7500,
-          desc: "Stik jagung renyah gurih",
-          type: "chip",
-          c1: "#f59e0b",
-          c2: "#d97706",
-          label: "CHEETOS",
-          img: "https://image.astronauts.cloud/product-images/2026/7/cheetosroastedcornch_126282c2-bdc9-4623-b58c-48a09aaf31bb_900x900.jpg"
-        }, {
-          id: 7,
-          name: "Taro Seaweed",
-          cat: "Snack",
-          price: 6000,
-          desc: "Snack jaring rumput laut",
-          type: "chip",
-          c1: "#0284c7",
-          c2: "#0369a1",
-          label: "TARO",
-          img: "https://cdn.bormadago.com/media/images/derived/2026/11/50628-large.webp"
-        }, {
-          id: 8,
-          name: "Chiki Balls",
-          cat: "Snack",
-          price: 7000,
-          desc: "Bola-bola keju lumer",
-          type: "chip",
-          c1: "#eab308",
-          c2: "#ca8a04",
-          label: "CHIKI",
-          img: "https://down-id.img.susercontent.com/file/id-11134207-822wg-mpxm5pznhbm429"
-        }, {
-          id: 9,
-          name: "Piattos Original",
-          cat: "Snack",
-          price: 9000,
-          desc: "Keripik kentang heksagon",
-          type: "chip",
-          c1: "#2563eb",
-          c2: "#1d4ed8",
-          label: "PIATTOS",
-          img: "https://id-test-11.slatic.net/p/0a46ab665ce0380b3451a035a9a063cf.jpg"
-        }, {
-          id: 10,
-          name: "Cheetos Keju",
-          cat: "Snack",
-          price: 11000,
-          desc: "Cheetos rasa keju renyah",
-          type: "chip",
-          c1: "#fbbf24",
-          c2: "#d97706",
-          label: "CHEETOS",
-          img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/98/MTA-182190840/cheetos_cheetos-cheese-120g_full01-562d98aa.jpg"
-        }, {
-          id: 11,
-          name: "Cheetos Sweetos",
-          cat: "Snack",
-          price: 10500,
-          desc: "Cheetos manis gurih",
-          type: "chip",
-          c1: "#b91c1c",
-          c2: "#7f1d1d",
-          label: "SWEETOS",
-          img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/106/MTA-185684425/cheetos_full01-ee68e1ae.webp"
-        }, {
-          id: 12,
-          name: "Piattos Geprek",
-          cat: "Snack",
-          price: 9000,
-          desc: "Keripik renyah geprek",
-          type: "chip",
-          c1: "#e11d48",
-          c2: "#9f1239",
-          label: "PIATTOS",
-          img: "https://down-id.img.susercontent.com/file/sg-11134201-7rd56-m6nt3aao776xa5"
-        }, {
-          id: 13,
-          name: "Cheetos Rezos",
-          cat: "Snack",
-          price: 5500,
-          desc: "Snack renyah rasa BBQ",
-          type: "chip",
-          c1: "#0ea5e9",
-          c2: "#0369a1",
-          label: "REZOS",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4KVLhjBHk9lEXQTAtAWe_C4yWrvALcCIOUZBwkPmZVBLbxkufI5lHDKeE&s=10"
-        }, {
-          id: 14,
-          name: "Momogi Jagung Bakar",
-          cat: "Snack",
-          price: 2500,
-          desc: "Stik jagung bakar mini",
-          type: "bar",
-          c1: "#f97316",
-          c2: "#c2410c",
-          label: "MOMOGI",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSswAmlb8RlvVVPRCNxu_AgihuwpTBNO2qLEGoxYhNtDRs5kJRrk_Jaqwo&s=10"
-        }, {
-          id: 15,
-          name: "Garuda Kacang Atom",
-          cat: "Snack",
-          price: 8000,
-          desc: "Kacang berlapis tepung",
-          type: "chip",
-          c1: "#dc2626",
-          c2: "#991b1b",
-          label: "GARUDA",
-          img: "https://img.lazcdn.com/g/p/0a11f3f4d04b25a0f3954500c45fa615.jpg_960x960q80.jpg_.webp"
-        },
-        // --- MINUMAN DINGIN (15) ---
-        {
-          id: 16,
-          name: "Teh Botol Sosro",
-          cat: "Minuman Dingin",
-          price: 5000,
-          desc: "Teh melati asli dingin",
-          type: "bottle",
-          c1: "#b45309",
-          c2: "#78350f",
-          label: "SOSRO",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfL0xsSibuWrlILQ9Kgekx5Tf8ND5d-16Q8VxmsyZ2lfQG5cqeeFQ9WBk&s=10"
-        }, {
-          id: 17,
-          name: "Teh Pucuk Harum",
-          cat: "Minuman Dingin",
-          price: 4000,
-          desc: "Manis pas pucuk daun teh",
-          type: "bottle",
-          c1: "#92400e",
-          c2: "#dc2626",
-          label: "PUCUK",
-          img: "https://smb-padiumkm-images-public-prod.oss-ap-southeast-5.aliyuncs.com/product/image/05022024/631a698d7476cace453a7360/65c02d51e00c1d0c6164ac39/a67726c2fdbf9ca4d116676dbbd09a.jpg"
-        }, {
-          id: 18,
-          name: "Fruit Tea Apel",
-          cat: "Minuman Dingin",
-          price: 6000,
-          desc: "Teh dingin rasa apel",
-          type: "bottle",
-          c1: "#16a34a",
-          c2: "#dc2626",
-          label: "FRUIT TEA",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLR1lG8E_EnxHsqYqA0uByCLLp7grodDyhRV_C-ZWM1lxlLtUTlw6RioNM&s=10"
-        }, {
-          id: 19,
-          name: "Frestea Jasmine",
-          cat: "Minuman Dingin",
-          price: 5500,
-          desc: "Teh melati wangi dingin",
-          type: "bottle",
-          c1: "#059669",
-          c2: "#047857",
-          label: "FRESTEA",
-          img: "https://d3bbrrd0qs69m4.cloudfront.net/images/product/large/apotek_online_k24klik_202611170320073997611_FRESTEA-JASMINE-300ML-BTL.png"
-        }, {
-          id: 20,
-          name: "Ichi Ocha Green Tea",
-          cat: "Minuman Dingin",
-          price: 4500,
-          desc: "Teh hijau Jepang segar",
-          type: "bottle",
-          c1: "#65a30d",
-          c2: "#3f6212",
-          label: "ICHI OCHA",
-          img: "https://arti-assets.sgp1.cdn.digitaloceanspaces.com/megaswalayan/products/7f2d5fb9-16b7-461b-8256-a60c183af8e2.jpg"
-        }, {
-          id: 21,
-          name: "Floridina Orange",
-          cat: "Minuman Dingin",
-          price: 3500,
-          desc: "Jeruk dengan bulir asli",
-          type: "bottle",
-          c1: "#f97316",
-          c2: "#ea580c",
-          label: "FLORIDINA",
-          img: "https://image.astronauts.cloud/product-images/2026/7/FloridinaOrange1132_c61690cb-800e-4613-b226-b6ecaf333cd9_900x900.jpg"
-        }, {
-          id: 22,
-          name: "Minute Maid Pulpy",
-          cat: "Minuman Dingin",
-          price: 7000,
-          desc: "Bulir jeruk manis segar",
-          type: "bottle",
-          c1: "#fb923c",
-          c2: "#c2410c",
-          label: "PULPY",
-          img: "https://raisa.aeonstore.id/wp-content/uploads/2023/04/1019230.jpg"
-        }, {
-          id: 23,
-          name: "Pokka Green Tea",
-          cat: "Minuman Dingin",
-          price: 7500,
-          desc: "Teh hijau rendah gula",
-          type: "bottle",
-          c1: "#15803d",
-          c2: "#14532d",
-          label: "POKKA",
-          img: "https://www.idh.id/thumbs/49c729e2523a72ed361ffb524cf7271f89796404/f7ae4a58ede2a54a716da799ba74500af9b9918b.jpg"
-        }, {
-          id: 24,
-          name: "Pocari Sweat",
-          cat: "Minuman Dingin",
-          price: 8000,
-          desc: "Minuman ion segar",
-          type: "bottle",
-          c1: "#0284c7",
-          c2: "#0369a1",
-          label: "POCARI",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIxYPumLptTRo9U_Ez_TPnrBQgsa6L1yUUYqPfIUzgZLeGsRTj7y7j7SU&s=10"
-        }, {
-          id: 25,
-          name: "Hydro Coco",
-          cat: "Minuman Dingin",
-          price: 9500,
-          desc: "Air kelapa asli sejuk",
-          type: "box",
-          c1: "#10b981",
-          c2: "#047857",
-          label: "HYDRO",
-          img: "https://d2qjkwm11akmwu.cloudfront.net/products/160779_20-8-2021_15-59-14-1665840117.webp"
-        }, {
-          id: 26,
-          name: "Mizone Lychee Lemon",
-          cat: "Minuman Dingin",
-          price: 6500,
-          desc: "Rasa leci dan lemon segar",
-          type: "bottle",
-          c1: "#06b6d4",
-          c2: "#0e7490",
-          label: "MIZONE",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTANSrJ1EKVqdq8SmRgbAe4AtH7KlXvvZMON6hMwvXmqyyPF4wlfCzNX6Y&s=10"
-        }, {
-          id: 27,
-          name: "Aqua Botol 600ml",
-          cat: "Minuman Dingin",
-          price: 4000,
-          desc: "Air mineral pegunungan",
-          type: "bottle",
-          c1: "#38bdf8",
-          c2: "#0284c7",
-          label: "AQUA",
-          img: "https://cilubaa.id/uploads/all/TI4AwRV9M5bq5DrGbE5jS0Ztex9z5AYexbSfaeLF.jpg"
-        }, {
-          id: 28,
-          name: "Le Minerale 600ml",
-          cat: "Minuman Dingin",
-          price: 4000,
-          desc: "Air mineral manis segar",
-          type: "bottle",
-          c1: "#0ea5e9",
-          c2: "#1d4ed8",
-          label: "MINERALE",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDo11C1jQb6hKUFMrHlCann-KcfXMiWGiFGsa-D8ZALw&s=10"
-        }, {
-          id: 29,
-          name: "Sprite Kaleng",
-          cat: "Minuman Dingin",
-          price: 7000,
-          desc: "Soda lemon-lime dingin",
-          type: "can",
-          c1: "#16a34a",
-          c2: "#15803d",
-          label: "SPRITE",
-          img: "https://img.lazcdn.com/g/p/240114a5cf15c30f62ba4507d025c8d4.jpg_960x960q80.jpg_.webp"
-        }, {
-          id: 30,
-          name: "Coca-Cola Kaleng",
-          cat: "Minuman Dingin",
-          price: 7000,
-          desc: "Minuman cola bersoda",
-          type: "can",
-          c1: "#dc2626",
-          c2: "#991b1b",
-          label: "COLA",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1hdGBO9aHIXuZcBpH46TlLsu-TTLqBnJK_FMCa8Um1lKkwvyXyFaFZ-g&s=10"
-        },
-        // --- SUSU & YAKULT (12) ---
-        {
-          id: 31,
-          name: "Ultra Milk Cokelat",
-          cat: "Susu & Yakult",
-          price: 7000,
-          desc: "Susu UHT cokelat lezat",
-          type: "box",
-          c1: "#78350f",
-          c2: "#451a03",
-          label: "ULTRA",
-          img: "https://d3bbrrd0qs69m4.cloudfront.net/images/product/large/apotek_online_k24klik_20230627104133359225_ULTRA-MILK-COKLAT.png"
-        }, {
-          id: 32,
-          name: "Ultra Milk Full Cream",
-          cat: "Susu & Yakult",
-          price: 7000,
-          desc: "Susu segar putih creamy",
-          type: "box",
-          c1: "#2563eb",
-          c2: "#1e40af",
-          label: "ULTRA",
-          img: "https://d3bbrrd0qs69m4.cloudfront.net/images/product/large/apotek_online_k24klik_20230627104220359225_ULTRA-MILK-FULL-CREAM.png"
-        }, {
-          id: 33,
-          name: "Ultra Milk Stroberi",
-          cat: "Susu & Yakult",
-          price: 7000,
-          desc: "Susu rasa stroberi manis",
-          type: "box",
-          c1: "#ec4899",
-          c2: "#be185d",
-          label: "ULTRA",
-          img: "https://d3bbrrd0qs69m4.cloudfront.net/images/product/apotek_online_k24klik_20231031102421359225_ULTRA-MILK.png"
-        }, {
-          id: 34,
-          name: "Indomilk Kids Cokelat",
-          cat: "Susu & Yakult",
-          price: 4000,
-          desc: "Susu kotak mini anak",
-          type: "box",
-          c1: "#92400e",
-          c2: "#2563eb",
-          label: "INDOMILK",
-          img: "https://image.astronauts.cloud/product-images/2026/7/IndomilkKidsUHTChoco_b729223f-3d2e-4fdc-a5e4-417c9627b422_900x900.jpg"
-        }, {
-          id: 35,
-          name: "Indomilk Pisang",
-          cat: "Susu & Yakult",
-          price: 6500,
-          desc: "Susu rasa pisang Korea",
-          type: "bottle",
-          c1: "#facc15",
-          c2: "#ca8a04",
-          label: "PISANG",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMzVoWQ0OMlclqlomm8QOs55Keume5cEwScOUQW45LWfGwQSlYd5olmJE&s=10"
-        }, {
-          id: 36,
-          name: "Milo UHT Kotak",
-          cat: "Susu & Yakult",
-          price: 6000,
-          desc: "Susu cokelat malt energi",
-          type: "box",
-          c1: "#16a34a",
-          c2: "#14532d",
-          label: "MILO",
-          img: "https://d2qjkwm11akmwu.cloudfront.net/products/12472_23-7-2021_10-20-20-1665839250.webp"
-        }, {
-          id: 37,
-          name: "Dancow UHT Fortigro",
-          cat: "Susu & Yakult",
-          price: 5500,
-          desc: "Susu kotak bergizi",
-          type: "box",
-          c1: "#eab308",
-          c2: "#78350f",
-          label: "DANCOW",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBZRMkej_VXU1aspSNDPRzH6tRpmFADIYRbciHQvCaFg&s=10"
-        }, {
-          id: 38,
-          name: "Frisian Flag Cokelat",
-          cat: "Susu & Yakult",
-          price: 6500,
-          desc: "Susu bendera cokelat",
-          type: "box",
-          c1: "#1d4ed8",
-          c2: "#7c2d12",
-          label: "FLAG",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwB35b3j5Zxl16SiAVV1qyoNXkG60exqsjywa2RNTQu08Q0L9NNcyofbE&s=10"
-        }, {
-          id: 39,
-          name: "Cimory Yogurt Original",
-          cat: "Susu & Yakult",
-          price: 10000,
-          desc: "Yogurt pouch praktis",
-          type: "pouch",
-          c1: "#0284c7",
-          c2: "#1d4ed8",
-          label: "CIMORY",
-          img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/MTA-17909238/cimory_cimory_yogurt_squeeze_bluberi_120_g_full03_pch6fgyi.jpeg"
-        }, {
-          id: 40,
-          name: "Cimory Yogurt Stroberi",
-          cat: "Susu & Yakult",
-          price: 10000,
-          desc: "Yogurt stroberi segar",
-          type: "pouch",
-          c1: "#f43f5e",
-          c2: "#be123c",
-          label: "CIMORY",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQjk1xA9v21sXn7A1vU3Q6madpHH3aLuTRbli-JzI6_A&s"
-        }, {
-          id: 41,
-          name: "Yakult 1 Botol",
-          cat: "Susu & Yakult",
-          price: 2500,
-          desc: "Minuman probiotik segar",
-          type: "bottle_mini",
-          c1: "#ef4444",
-          c2: "#fef2f2",
-          label: "YAKULT",
-          img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full//94/MTA-10783335/yakult_yakult-pack_full01.jpg"
-        }, {
-          id: 42,
-          name: "Bear Brand Kaleng",
-          cat: "Susu & Yakult",
-          price: 10500,
-          desc: "Susu steril kaleng",
-          type: "can",
-          c1: "#f8fafc",
-          c2: "#cbd5e1",
-          label: "BEAR",
-          img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/99/MTA-180148337/br-m036969-09820_bear-brand-susu-steril-189-ml-kaleng_full01-616bb51e.jpg"
-        },
-        // --- BISKUIT (12) ---
-        {
-          id: 43,
-          name: "Oreo Original",
-          cat: "Biskuit",
-          price: 9500,
-          desc: "Biskuit krim vanila",
-          type: "bar",
-          c1: "#1d4ed8",
-          c2: "#1e3a8a",
-          label: "OREO",
-          img: "https://down-id.img.susercontent.com/file/id-11134207-81ztg-mu7uym1ki4ndf5"
-        }, {
-          id: 44,
-          name: "Good Time Chocochips",
-          cat: "Biskuit",
-          price: 8500,
-          desc: "Kukis tabur chocochips",
-          type: "bar",
-          c1: "#7f1d1d",
-          c2: "#450a0a",
-          label: "GOOD TIME",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbf1YjCMpzYcvhc7fs9QAzhHn7j1MjlUqCv8YkEHnPcagrovDtU4QqsVj2&s=10"
-        }, {
-          id: 45,
-          name: "Roma Kelapa",
-          cat: "Biskuit",
-          price: 11500,
-          desc: "Biskuit kelapa renyah",
-          type: "bar",
-          c1: "#dc2626",
-          c2: "#16a34a",
-          label: "ROMA",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSz7ZVwBjQHFag8EELBJ51HPMdlhf8VSo6xfPbuApt5Jw&s"
-        }, {
-          id: 46,
-          name: "Malkist Abon",
-          cat: "Biskuit",
-          price: 7500,
-          desc: "Krekers rasa abon gurih",
-          type: "bar",
-          c1: "#b91c1c",
-          c2: "#f59e0b",
-          label: "MALKIST",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTS90SEoLM0RRqlw4eUsbbQjL-XDMv5obNQyDsqPwR8Fetb70hOF4bog0sp&s=10"
-        }, {
-          id: 47,
-          name: "Tango Wafer Cokelat",
-          cat: "Biskuit",
-          price: 8000,
-          desc: "Wafer berlapis cokelat",
-          type: "bar",
-          c1: "#78350f",
-          c2: "#dc2626",
-          label: "TANGO",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaUwBsCG-rjIB0e6mwMYmvPkDOtJSy1SkA3zds22z0MeVDe8ywGDYuNBOP&s=10"
-        }, {
-          id: 48,
-          name: "Nabati Wafer Keju",
-          cat: "Biskuit",
-          price: 7000,
-          desc: "Wafer krim keju tebal",
-          type: "bar",
-          c1: "#f59e0b",
-          c2: "#d97706",
-          label: "NABATI",
-          img: "https://id-test-11.slatic.net/p/74a1db61043d9eb97e8182f53742ea99.jpg"
-        }, {
-          id: 49,
-          name: "Beng-Beng Cokelat",
-          cat: "Biskuit",
-          price: 3000,
-          desc: "Wafer karamel krispi",
-          type: "bar",
-          c1: "#dc2626",
-          c2: "#78350f",
-          label: "BENG-BENG",
-          img: "https://down-id.img.susercontent.com/file/db572b217ce298e397ea8fc452302f8a"
-        }, {
-          id: 50,
-          name: "SilverQueen Chunky",
-          cat: "Biskuit",
-          price: 22500,
-          desc: "Cokelat mete tebal",
-          type: "bar",
-          c1: "#581c87",
-          c2: "#eab308",
-          label: "S-QUEEN",
-          img: "https://img.lazcdn.com/g/p/01846e019dcac622400b58cdceadc4b0.jpg_720x720q80.jpg"
-        }, {
-          id: 51,
-          name: "KitKat 2 Finger",
-          cat: "Biskuit",
-          price: 7500,
-          desc: "Wafer cokelat lembut",
-          type: "bar",
-          c1: "#dc2626",
-          c2: "#991b1b",
-          label: "KITKAT",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ22t6ZKl6EEKXYRiABRGAoExSs9_qkxYuXzq5Jptqn4g&s=10"
-        }, {
-          id: 52,
-          name: "Pocky Chocolate",
-          cat: "Biskuit",
-          price: 8500,
-          desc: "Stik biskuit celup cokelat",
-          type: "box",
-          c1: "#dc2626",
-          c2: "#78350f",
-          label: "POCKY",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQv6asnLb8bxCwDCJ7WyspOBg5xpRKypI7-vT3CnLSAPSeonmrt3FGnYzk&s=10"
-        }, {
-          id: 53,
-          name: "Hello Panda Cokelat",
-          cat: "Biskuit",
-          price: 9000,
-          desc: "Biskuit panda isi cokelat",
-          type: "box",
-          c1: "#ef4444",
-          c2: "#b45309",
-          label: "PANDA",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTe-EOM77i5geKzA-QWbeg9RFHsyVzlreFTdgSPnCg2C9dp2-NQJGaMt7zW&s=10"
-        }, {
-          id: 54,
-          name: "Nextar Brownies",
-          cat: "Biskuit",
-          price: 9500,
-          desc: "Kukis lembut isi cokelat",
-          type: "bar",
-          c1: "#451a03",
-          c2: "#d97706",
-          label: "NEXTAR",
-          img: "https://down-id.img.susercontent.com/file/id-11134207-7rasd-m1ximyarguyhd5"
-        },
-        // --- COKELAT & PERMEN (8) ---
-        {
-          id: 55,
-          name: "Yupi Gummy Bear",
-          cat: "Cokelat & Permen",
-          price: 6500,
-          desc: "Jeli beruang kenyal",
-          type: "pouch",
-          c1: "#ef4444",
-          c2: "#f59e0b",
-          label: "YUPI",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlEaXj-nd2n7uMCJdfs-_f0thYyT5Gg2CB6slN_cIpn1CjIWDSjBr-Qr50&s=10"
-        }, {
-          id: 56,
-          name: "Yupi Burger",
-          cat: "Cokelat & Permen",
-          price: 3500,
-          desc: "Permen kenyal bentuk burger",
-          type: "pouch",
-          c1: "#f97316",
-          c2: "#16a34a",
-          label: "BURGER",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRUoSZpmrKuTkQqpYvTBINyl9pEsS2XU1wf33MHY7X4qXGePu-PI5K73r0&s=10"
-        }, {
-          id: 57,
-          name: "Milkita Lollipop",
-          cat: "Cokelat & Permen",
-          price: 3000,
-          desc: "Lolipop susu manis",
-          type: "candy",
-          c1: "#ec4899",
-          c2: "#f472b6",
-          label: "MILKITA",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdu8Yy5pi1VXbj5iYgnmtFwauE5E0vbIE2Y8qwisq7yOs8KR-QJ6DD5Lg&s=10"
-        }, {
-          id: 58,
-          name: "Kopiko Permen",
-          cat: "Cokelat & Permen",
-          price: 7500,
-          desc: "Permen kopi manis",
-          type: "pouch",
-          c1: "#451a03",
-          c2: "#92400e",
-          label: "KOPIKO",
-          img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/99/MTA-180358145/kopiko_permen-kopiko-classic-kopiko-capuccino-cofee-candy_full01.jpg"
-        }, {
-          id: 59,
-          name: "Mentos Mint",
-          cat: "Cokelat & Permen",
-          price: 5000,
-          desc: "Permen bulat rasa mint",
-          type: "bar",
-          c1: "#06b6d4",
-          c2: "#0284c7",
-          label: "MENTOS",
-          img: "https://down-id.img.susercontent.com/file/a65d6da81081e5ab83651283cd1194fd"
-        }, {
-          id: 60,
-          name: "Relaxa Barley Mint",
-          cat: "Cokelat & Permen",
-          price: 6500,
-          desc: "Permen wangi segar",
-          type: "pouch",
-          c1: "#0ea5e9",
-          c2: "#0369a1",
-          label: "RELAXA",
-          img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/MTA-21637119/relaxa_full01_s92jbtp8.webp"
-        }, {
-          id: 61,
-          name: "Inaco Mini Jelly",
-          cat: "Cokelat & Permen",
-          price: 5000,
-          desc: "Jeli buah mini dingin",
-          type: "cup",
-          c1: "#f43f5e",
-          c2: "#fb923c",
-          label: "INACO",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSxRW9CfO42yGBQ5DZCsX7qG8VTRqWltVV2yqEhSXIDg&s=10"
-        }, {
-          id: 62,
-          name: "Wong Coco Pudding",
-          cat: "Cokelat & Permen",
-          price: 8500,
-          desc: "Puding mangga lembut",
-          type: "cup",
-          c1: "#f59e0b",
-          c2: "#eab308",
-          label: "PUDING",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdSooL2Nms-z7pLuML2pSv_D31CxfLPWvz2fgONg9hwg&s=10"
-        },
-        // --- ROTI & MIE (8) ---
-        {
-          id: 63,
-          name: "Sari Roti Tawar Kupas",
-          cat: "Roti & Mie",
-          price: 16000,
-          desc: "Roti tawar lembut",
-          type: "bread",
-          c1: "#2563eb",
-          c2: "#dbeafe",
-          label: "SARI ROTI",
-          img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/100/MTA-182599111/brd-15181_sari-roti-tawar-spesial-jumbo-500gr_full01-272cf6b0.jpg"
-        }, {
-          id: 64,
-          name: "Sari Roti Cokelat",
-          cat: "Roti & Mie",
-          price: 5500,
-          desc: "Roti manis krim cokelat",
-          type: "bread",
-          c1: "#78350f",
-          c2: "#fef3c7",
-          label: "SARI ROTI",
-          img: "https://image.astronauts.cloud/product-images/2026/7/AL7012f6a5e2cb0d4_810b576c-49a4-4224-ad5f-d4048fb503f0_900x900.png"
-        }, {
-          id: 65,
-          name: "Sari Roti Keju",
-          cat: "Roti & Mie",
-          price: 5500,
-          desc: "Roti empuk krim keju",
-          type: "bread",
-          c1: "#eab308",
-          c2: "#fef9c3",
-          label: "SARI ROTI",
-          img: "https://image.astronauts.cloud/product-images/2026/7/AL71f469cf27bac84_0fd430ce-8175-4f58-b083-6473cb182c60_900x900.png"
-        }, {
-          id: 66,
-          name: "Sari Roti Dorayaki",
-          cat: "Roti & Mie",
-          price: 6500,
-          desc: "Kue dorayaki manis",
-          type: "bread",
-          c1: "#d97706",
-          c2: "#92400e",
-          label: "DORAYAKI",
-          img: "https://image.astronauts.cloud/product-images/2026/7/AL20260615T173925744_098e4a09-ebb3-4a52-bd50-1a57ce755358_900x900.jpg"
-        }, {
-          id: 67,
-          name: "Roti'O Bun",
-          cat: "Roti & Mie",
-          price: 13000,
-          desc: "Roti kopi mentega wangi",
-          type: "bread",
-          c1: "#92400e",
-          c2: "#f59e0b",
-          label: "ROTI'O",
-          img: "https://dineout.grab.com/_next/image?url=%2Fapi%2Fimage-proxy%3Furl%3Dhttps%253A%252F%252Ffood-cms.grab.com%252Fcompressed_webp%252Fitems%252FIDITE202605011040341001610%252Fphoto%252F0218f75b39fd4eadbb1c265ca1f0821d_1785659889639302317.webp&w=3840&q=75"
-        }, {
-          id: 68,
-          name: "Mr. Bread Cokelat",
-          cat: "Roti & Mie",
-          price: 5000,
-          desc: "Roti manis praktis",
-          type: "bread",
-          c1: "#16a34a",
-          c2: "#78350f",
-          label: "MR BREAD",
-          img: "https://down-id.img.susercontent.com/file/id-11134201-7qul1-lgludodb9upaf7"
-        }, {
-          id: 69,
-          name: "Aoka Roti Panggang",
-          cat: "Roti & Mie",
-          price: 3500,
-          desc: "Roti panggang isi cokelat",
-          type: "bread",
-          c1: "#b45309",
-          c2: "#451a03",
-          label: "AOKA",
-          img: "https://down-id.img.susercontent.com/file/sg-11134201-7rdyu-ly0jrvlzcg20af"
-        }, {
-          id: 70,
-          name: "Padimas Kue Cokelat",
-          cat: "Roti & Mie",
-          price: 3000,
-          desc: "Kue bolu lapis cokelat",
-          type: "bread",
-          c1: "#dc2626",
-          c2: "#78350f",
-          label: "PADIMAS",
-          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLN5TtoClEr_GsFQXl57HDVsrD-VP9dgNPqDz3qtsibb1WZQUlKPaCmj0&s=10"
-        },
-      ];
-      const CATEGORIES = ["Semua", "Snack", "Biskuit", "Cokelat & Permen", "Minuman Dingin", "Susu & Yakult", "Roti & Mie"];
-      // =========================================================================
-      // 2. MODULAR SVG GENERATOR & MEDIA RENDERER
-      // =========================================================================
-      function renderProductMedia(item) {
-        if (item.img) {
-          return `
-			<img src="${item.img}" alt="${item.name}" loading="lazy" onerror="this.parentElement.innerHTML = generateProductSVG(PRODUCTS.find(p => p.id === ${item.id}))" />`;
-        }
-        return generateProductSVG(item);
-      }
 
-      function generateProductSVG(item) {
-        const {
-          type,
-          c1,
-          c2,
-          label
-        } = item;
-        const textCol = (c1 === '#f8fafc' || c1 === '#facc15' || c1 === '#fbbf24') ? '#1f2937' : '#ffffff';
-        const shortLabel = label.length > 9 ? label.slice(0, 8) : label;
-        switch (type) {
-          case 'chip':
-            return `
-			<svg viewBox="0 0 100 110"
-				xmlns="http://www.w3.org/2000/svg">
-				<path d="M18 14 L82 14 L78 24 L84 96 L16 96 L22 24 Z" fill="${c1}"/>
-				<path d="M18 14 L82 14 L80 22 L20 22 Z" fill="${c2}"/>
-				<path d="M16 96 L84 96 L82 88 L18 88 Z" fill="${c2}"/>
-				<circle cx="50" cy="58" r="24" fill="#fff" opacity="0.22"/>
-				<rect x="24" y="42" width="52" height="22" rx="6" fill="${c2}"/>
-				<text x="50" y="57" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="#fff" text-anchor="middle">${shortLabel}</text>
-				<circle cx="42" cy="76" r="7" fill="#fde047"/>
-				<circle cx="56" cy="79" r="6" fill="#facc15"/>
-			</svg>`;
-          case 'bottle':
-            return `
-			<svg viewBox="0 0 100 110"
-				xmlns="http://www.w3.org/2000/svg">
-				<rect x="40" y="6" width="20" height="10" rx="3" fill="${c2}"/>
-				<path d="M40 16 L60 16 L68 38 L68 94 C68 99 63 102 58 102 L42 102 C37 102 32 99 32 94 L32 38 Z" fill="${c1}"/>
-				<rect x="32" y="46" width="36" height="30" fill="#fff" opacity="0.94"/>
-				<rect x="32" y="46" width="36" height="6" fill="${c2}"/>
-				<text x="50" y="65" font-family="Inter,Arial,sans-serif" font-size="7" font-weight="800" fill="${c2}" text-anchor="middle">${shortLabel}</text>
-				<path d="M39 24 L37 36" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
-			</svg>`;
-          case 'bottle_mini':
-            return `
-			<svg viewBox="0 0 100 110"
-				xmlns="http://www.w3.org/2000/svg">
-				<rect x="36" y="18" width="28" height="8" rx="2" fill="${c1}"/>
-				<path d="M34 26 L66 26 L62 46 L68 92 C68 97 62 100 50 100 C38 100 32 97 32 92 L38 46 Z" fill="#fff" stroke="#e5e7eb" stroke-width="2"/>
-				<rect x="34" y="54" width="32" height="22" fill="${c1}"/>
-				<text x="50" y="68" font-family="Inter,Arial,sans-serif" font-size="7" font-weight="800" fill="#fff" text-anchor="middle">${shortLabel}</text>
-			</svg>`;
-          case 'can':
-          case 'can_tall':
-            const topY = type === 'can_tall' ? 12 : 24;
-            return `
-			<svg viewBox="0 0 100 110"
-				xmlns="http://www.w3.org/2000/svg">
-				<rect x="28" y="${topY}" width="44" height="${100 - topY}" rx="10" fill="${c1}" stroke="#d1d5db" stroke-width="1.5"/>
-				<ellipse cx="50" cy="${topY + 4}" rx="20" ry="5" fill="#e5e7eb"/>
-				<rect x="28" y="48" width="44" height="26" fill="${c2}" opacity="0.9"/>
-				<text x="50" y="65" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="${textCol === '#1f2937' ? '#1f2937' : '#fff'}" text-anchor="middle">${shortLabel}</text>
-				<path d="M35 ${topY + 12} L35 90" stroke="#fff" stroke-width="3" opacity="0.3" stroke-linecap="round"/>
-			</svg>`;
-          case 'box':
-            return `
-			<svg viewBox="0 0 100 110"
-				xmlns="http://www.w3.org/2000/svg">
-				<rect x="24" y="18" width="52" height="82" rx="6" fill="${c1}"/>
-				<path d="M24 18 L76 18 L68 10 L32 10 Z" fill="${c2}"/>
-				<rect x="30" y="42" width="40" height="32" rx="5" fill="#fff" opacity="0.95"/>
-				<text x="50" y="62" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="${c1}" text-anchor="middle">${shortLabel}</text>
-				<circle cx="62" cy="14" r="3" fill="#fff" opacity="0.7"/>
-			</svg>`;
-          case 'pouch':
-            return `
-			<svg viewBox="0 0 100 110"
-				xmlns="http://www.w3.org/2000/svg">
-				<rect x="43" y="8" width="14" height="10" rx="2" fill="#e5e7eb"/>
-				<path d="M28 18 L72 18 L78 92 C78 98 70 100 50 100 C30 100 22 98 22 92 Z" fill="${c1}"/>
-				<rect x="28" y="44" width="44" height="28" rx="8" fill="#fff" opacity="0.92"/>
-				<text x="50" y="61" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="${c1}" text-anchor="middle">${shortLabel}</text>
-			</svg>`;
-          case 'cup':
-            return `
-			<svg viewBox="0 0 100 110"
-				xmlns="http://www.w3.org/2000/svg">
-				<path d="M22 36 L78 36 L68 94 C67 98 62 100 50 100 C38 100 33 98 32 94 Z" fill="${c1}"/>
-				<ellipse cx="50" cy="36" rx="28" ry="8" fill="${c2}"/>
-				<ellipse cx="50" cy="36" rx="22" ry="5" fill="#fff" opacity="0.3"/>
-				<rect x="30" y="54" width="40" height="20" rx="5" fill="#fff" opacity="0.9"/>
-				<text x="50" y="67" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="${c1}" text-anchor="middle">${shortLabel}</text>
-			</svg>`;
-          case 'candy':
-            return `
-			<svg viewBox="0 0 100 110"
-				xmlns="http://www.w3.org/2000/svg">
-				<rect x="47" y="54" width="6" height="46" rx="3" fill="#e5e7eb"/>
-				<circle cx="50" cy="38" r="26" fill="${c1}"/>
-				<circle cx="50" cy="38" r="18" fill="${c2}" opacity="0.7"/>
-				<text x="50" y="42" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="#fff" text-anchor="middle">${shortLabel}</text>
-			</svg>`;
-          case 'bread':
-            return `
-			<svg viewBox="0 0 100 110"
-				xmlns="http://www.w3.org/2000/svg">
-				<path d="M18 46 C18 22 82 22 82 46 L82 90 C82 95 76 98 70 98 L30 98 C24 98 18 95 18 90 Z" fill="${c1}"/>
-				<path d="M26 52 C26 36 74 36 74 52 L74 86 L26 86 Z" fill="${c2}" opacity="0.88"/>
-				<rect x="24" y="58" width="52" height="20" rx="6" fill="#fff"/>
-				<text x="50" y="71" font-family="Inter,Arial,sans-serif" font-size="7" font-weight="800" fill="${c1}" text-anchor="middle">${shortLabel}</text>
-			</svg>`;
-          default:
-            return `
-			<svg viewBox="0 0 100 110"
-				xmlns="http://www.w3.org/2000/svg">
-				<rect x="14" y="34" width="72" height="42" rx="8" fill="${c1}"/>
-				<rect x="14" y="34" width="10" height="42" rx="4" fill="${c2}"/>
-				<rect x="76" y="34" width="10" height="42" rx="4" fill="${c2}"/>
-				<rect x="26" y="44" width="48" height="22" rx="5" fill="#fff" opacity="0.95"/>
-				<text x="50" y="59" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="${c1}" text-anchor="middle">${shortLabel}</text>
-			</svg>`;
-        }
-      }
-      // =========================================================================
-      // 3. WEB AUDIO API
-      // =========================================================================
-      let soundEnabled = true;
-      let audioCtx = null;
+    <!-- Bottom Card: Clean Invoice Card -->
+    <div class="invoice-card"><div class="invoice-inner">
+      <div class="invoice-top">
+        <div>
+          <div class="invoice-title">Total belanja</div>
+          <div class="invoice-sub" id="invoiceItemCount">0 Item</div>
+        </div>
+        <span class="status-pill" id="invoiceStatusPill">Belum dibayar</span>
+      </div>
 
-      function playBeep(freq = 580, duration = 0.08, type = 'sine') {
-        if (!soundEnabled) return;
-        try {
-          if (!audioCtx) audioCtx = new(window.AudioContext || window.webkitAudioContext)();
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-          gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + duration);
-        } catch (e) {}
-      }
+      <div class="invoice-thumbs-row" id="invoiceThumbs">
+        <span style="font-size:0.74rem;color:#9A9A95;">Belum ada item dipilih</span>
+      </div>
 
-      function playSuccessChime() {
-        playBeep(523.25, 0.12);
-        setTimeout(() => playBeep(659.25, 0.12), 110);
-        setTimeout(() => playBeep(783.99, 0.25), 220);
-      }
-      // =========================================================================
-      // 4. STATE & HELPER
-      // =========================================================================
-      let activeCategory = "Semua";
-      let searchQuery = "";
-      let showFavoritesOnly = false;
-      let selectedPayment = "Tunai";
-      let cart = [];
-      let favorites = new Set();
-      let totalStars = 0;
-      let paidAmountStr = "";
-      const formatRp = (n) => "Rp " + n.toLocaleString("id-ID");
+      <div class="invoice-total-grid">
+        <div>
+          <div class="invoice-total-label">Jumlah bayar</div>
+          <div class="invoice-total-amount" id="totalAmount">Rp 0</div>
+        </div>
+        <div class="pay-preview-icons" id="payPreviewIcons">
+          <span class="pay-mini-badge active" data-badge="Tunai">Tunai</span>
+          <span class="pay-mini-badge" data-badge="QRIS">QRIS</span>
+          <span class="pay-mini-badge" data-badge="E-Wallet">E-Wallet</span>
+        </div>
+      </div>
 
-      function getCartTotal() {
-        return cart.reduce((sum, entry) => {
-          const product = PRODUCTS.find(p => p.id === entry.id);
-          return sum + (product ? product.price * entry.qty : 0);
-        }, 0);
-      }
+      <div class="bonus-strip">★ Kamu dapat 15 bintang jajan</div>
 
-      function syncPaymentBadges() {
-        document.getElementById("receiptPayMethod").textContent = selectedPayment;
-        document.querySelectorAll(".pay-mini-badge").forEach(b => {
-          b.classList.toggle("active", b.dataset.badge === selectedPayment);
-        });
-      }
+      <button type="button" class="pay-now-btn" id="openCalcBtn" disabled>Bayar Sekarang</button>
+    </div></div>
+  </aside>
+  </div>
+  <button class="mobile-cart-toggle" id="mobileCartToggle" aria-controls="orderPanel" aria-expanded="false"><span>Keranjang <span id="mobileCartCount">(0)</span></span><span id="mobileCartTotal">Rp 0 →</span></button>
+</div>
+<div class="cart-scrim" id="cartScrim"></div>
 
-      function updateCashUI() {
-        const total = getCartTotal();
-        const paid = paidAmountStr === "" ? 0 : parseInt(paidAmountStr, 10);
-        const paidDisplay = document.getElementById("paidInputDisplay");
-        const calcTotalDisplay = document.getElementById("calcTotalDisplay");
-        const changeBanner = document.getElementById("changeBanner");
-        const confirmPayBtn = document.getElementById("confirmPayBtn");
-        calcTotalDisplay.textContent = formatRp(total);
-        paidDisplay.textContent = formatRp(paid);
-        if (total === 0) {
-          changeBanner.className = "change-banner neutral";
-          changeBanner.textContent = "Keranjang masih kosong";
-          confirmPayBtn.disabled = true;
-          return;
-        }
-        if (selectedPayment !== "Tunai") {
-          changeBanner.className = "change-banner exact";
-          changeBanner.textContent = `Bayar otomatis via ${selectedPayment}`;
-          confirmPayBtn.disabled = false;
-          return;
-        }
-        if (paid === 0) {
-          changeBanner.className = "change-banner neutral";
-          changeBanner.textContent = "Masukkan uang dibayar";
-          confirmPayBtn.disabled = true;
-        } else if (paid < total) {
-          changeBanner.className = "change-banner short";
-          changeBanner.textContent = `Kurang ${formatRp(total - paid)}`;
-          confirmPayBtn.disabled = true;
-        } else if (paid === total) {
-          changeBanner.className = "change-banner exact";
-          changeBanner.textContent = "Uang pas! Siap dibayar";
-          confirmPayBtn.disabled = false;
-        } else {
-          changeBanner.className = "change-banner ok";
-          changeBanner.textContent = `Kembalian: ${formatRp(paid - total)}`;
-          confirmPayBtn.disabled = false;
-        }
-      }
-      // =========================================================================
-      // 5. RENDER FUNCTIONS
-      // =========================================================================
-      function renderCategories() {
-        const container = document.getElementById("categoryPills");
-        container.innerHTML = CATEGORIES.map(cat => `
-      
-			<button class="pill-btn ${cat === activeCategory ? 'active' : ''}" onclick="setCategory('${cat}')">${cat}</button>
+<!-- POPUP KALKULATOR PEMBAYARAN BESAR (60% WIDTH) -->
+<div class="modal-overlay" id="calcModal" role="dialog" aria-modal="true" aria-label="Pembayaran">
+  <div class="calc-modal-box">
+    <div class="calc-header">
+      <div>
+        <h3>Pembayaran</h3>
+        <p>Simulasi pembayaran</p>
+      </div>
+      <button type="button" class="calc-close-btn" id="closeCalcBtn" aria-label="Tutup">✕</button>
+    </div>
+
+    <div class="payment-methods">
+      <button type="button" class="pay-method-btn active" data-method="Tunai">Tunai</button>
+      <button type="button" class="pay-method-btn" data-method="QRIS">QRIS</button>
+      <button type="button" class="pay-method-btn" data-method="E-Wallet">E-Wallet</button>
+    </div>
+
+    <div class="calc-display-grid">
+      <div class="calc-screen-card total-card">
+        <span class="calc-screen-label">Total Belanja</span>
+        <div class="calc-screen-value" id="calcTotalDisplay">Rp 0</div>
+      </div>
+      <div class="calc-screen-card">
+        <span class="calc-screen-label">Uang Dibayar</span>
+        <div class="calc-screen-value" id="paidInputDisplay">Rp 0</div>
+      </div>
+    </div>
+
+    <div class="change-banner neutral" id="changeBanner">Masukkan uang dibayar</div>
+
+    <div class="numpad-grid">
+      <button type="button" class="num-btn" onclick="appendCashDigit('1')">1</button>
+      <button type="button" class="num-btn" onclick="appendCashDigit('2')">2</button>
+      <button type="button" class="num-btn" onclick="appendCashDigit('3')">3</button>
+      <button type="button" class="num-btn" onclick="appendCashDigit('4')">4</button>
+      <button type="button" class="num-btn" onclick="appendCashDigit('5')">5</button>
+      <button type="button" class="num-btn" onclick="appendCashDigit('6')">6</button>
+      <button type="button" class="num-btn" onclick="appendCashDigit('7')">7</button>
+      <button type="button" class="num-btn" onclick="appendCashDigit('8')">8</button>
+      <button type="button" class="num-btn" onclick="appendCashDigit('9')">9</button>
+      <button type="button" class="num-btn" onclick="appendCashDigit('0')">0</button>
+      <button type="button" class="num-btn" onclick="appendCashDigit('00')">00</button>
+      <button type="button" class="num-btn" onclick="appendCashDigit('000')">000</button>
+      <button type="button" class="num-btn action-clear" onclick="clearCashInput()">C</button>
+      <button type="button" class="num-btn action-back" onclick="backspaceCashInput()">⌫</button>
+      <button type="button" class="num-btn action-exact" onclick="setExactCash()">Uang Pas</button>
+    </div>
+
+    <button type="button" class="confirm-pay-btn" id="confirmPayBtn" disabled>Konfirmasi Pembayaran</button>
+  </div>
+</div>
+
+<!-- MODAL STRUK LUNAS -->
+<div class="modal-overlay" id="paidModal" role="dialog" aria-modal="true" aria-label="Sudah lunas">
+  <div class="modal-box">
+    <div class="modal-badge">✓</div>
+    <h3>Sudah Lunas</h3>
+    <p style="font-size:0.88rem;color:#6E6E6A;">Terima kasih sudah belanja di <strong>Toko Jajan Alina</strong>!</p>
+    <div class="modal-bonus">★ +15 bintang jajan ditambahkan</div>
+    <div class="modal-summary" id="modalSummary"></div>
+    <button type="button" class="modal-close-btn" id="modalCloseBtn">Transaksi Baru</button>
+  </div>
+</div>
+
+<script>
+  // =========================================================================
+  // 1. DATA 70 ITEM MAKANAN RINGAN & MINUMAN DINGIN ALA INDOMARET
+  // =========================================================================
+  const PRODUCTS = [
+    // --- SNACK (15) ---
+    { id: 1, name: "Chitato Sapi Panggang", cat: "Snack", price: 11500, desc: "Keripik kentang bergelombang", type: "chip", c1: "#dc2626", c2: "#991b1b", label: "CHITATO", img: "https://down-id.img.susercontent.com/file/d860a6548b119676149cbd3d61a5fe78" },
+    { id: 2, name: "Chitato Lite", cat: "Snack", price: 10500, desc: "Keripik tipis rumput laut", type: "chip", c1: "#16a34a", c2: "#166534", label: "CHITATO LITE", img: "https://id-live-01.slatic.net/p/c6f462a4876f857fd01b512f42c49447.jpg" },
+    { id: 3, name: "Pringles Original", cat: "Snack", price: 24500, desc: "Keripik kentang tabung", type: "can_tall", c1: "#ef4444", c2: "#b91c1c", label: "PRINGLES", img: "https://cdn.bormadago.com/media/images/derived/2026/11/31149-large.webp" },
+    { id: 4, name: "Qtela Original", cat: "Snack", price: 9500, desc: "Singkong renyah gurih", type: "chip", c1: "#ea580c", c2: "#9a3412", label: "QTELA", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXESRhsFA_EYGM3ee4SdBwBYbnDY5uLL-0SE0WHavXhM5w2yqq-sMji0M&s=10" },
+    { id: 5, name: "Kusuka Balado", cat: "Snack", price: 8500, desc: "Keripik singkong balado", type: "chip", c1: "#10b981", c2: "#047857", label: "KUSUKA", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqCbL8-n2hZ1h0SWEtUiNW8I4WLWyxCjF02MX2Qxta349FQt4CUXUn5J8e&s=10" },
+    { id: 6, name: "Cheetos Jagung Bakar", cat: "Snack", price: 7500, desc: "Stik jagung renyah gurih", type: "chip", c1: "#f59e0b", c2: "#d97706", label: "CHEETOS", img: "https://image.astronauts.cloud/product-images/2026/7/cheetosroastedcornch_126282c2-bdc9-4623-b58c-48a09aaf31bb_900x900.jpg" },
+    { id: 7, name: "Taro Seaweed", cat: "Snack", price: 6000, desc: "Snack jaring rumput laut", type: "chip", c1: "#0284c7", c2: "#0369a1", label: "TARO", img: "https://cdn.bormadago.com/media/images/derived/2026/11/50628-large.webp" },
+    { id: 8, name: "Chiki Balls", cat: "Snack", price: 7000, desc: "Bola-bola keju lumer", type: "chip", c1: "#eab308", c2: "#ca8a04", label: "CHIKI", img: "https://down-id.img.susercontent.com/file/id-11134207-822wg-mpxm5pznhbm429" },
+    { id: 9, name: "Piattos Original", cat: "Snack", price: 9000, desc: "Keripik kentang heksagon", type: "chip", c1: "#2563eb", c2: "#1d4ed8", label: "PIATTOS", img: "https://id-test-11.slatic.net/p/0a46ab665ce0380b3451a035a9a063cf.jpg" },
+    { id: 10, name: "Cheetos Keju", cat: "Snack", price: 11000, desc: "Cheetos rasa keju renyah", type: "chip", c1: "#fbbf24", c2: "#d97706", label: "CHEETOS", img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/98/MTA-182190840/cheetos_cheetos-cheese-120g_full01-562d98aa.jpg" },
+    { id: 11, name: "Cheetos Sweetos", cat: "Snack", price: 10500, desc: "Cheetos manis gurih", type: "chip", c1: "#b91c1c", c2: "#7f1d1d", label: "SWEETOS", img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/106/MTA-185684425/cheetos_full01-ee68e1ae.webp" },
+    { id: 12, name: "Piattos Geprek", cat: "Snack", price: 9000, desc: "Keripik renyah geprek", type: "chip", c1: "#e11d48", c2: "#9f1239", label: "PIATTOS", img: "https://down-id.img.susercontent.com/file/sg-11134201-7rd56-m6nt3aao776xa5" },
+    { id: 13, name: "Cheetos Rezos", cat: "Snack", price: 5500, desc: "Snack renyah rasa BBQ", type: "chip", c1: "#0ea5e9", c2: "#0369a1", label: "REZOS", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4KVLhjBHk9lEXQTAtAWe_C4yWrvALcCIOUZBwkPmZVBLbxkufI5lHDKeE&s=10" },
+    { id: 14, name: "Momogi Jagung Bakar", cat: "Snack", price: 2500, desc: "Stik jagung bakar mini", type: "bar", c1: "#f97316", c2: "#c2410c", label: "MOMOGI", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSswAmlb8RlvVVPRCNxu_AgihuwpTBNO2qLEGoxYhNtDRs5kJRrk_Jaqwo&s=10" },
+    { id: 15, name: "Garuda Kacang Atom", cat: "Snack", price: 8000, desc: "Kacang berlapis tepung", type: "chip", c1: "#dc2626", c2: "#991b1b", label: "GARUDA", img: "https://img.lazcdn.com/g/p/0a11f3f4d04b25a0f3954500c45fa615.jpg_960x960q80.jpg_.webp" },
+
+    // --- MINUMAN DINGIN (15) ---
+    { id: 16, name: "Teh Botol Sosro", cat: "Minuman Dingin", price: 5000, desc: "Teh melati asli dingin", type: "bottle", c1: "#b45309", c2: "#78350f", label: "SOSRO", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfL0xsSibuWrlILQ9Kgekx5Tf8ND5d-16Q8VxmsyZ2lfQG5cqeeFQ9WBk&s=10" },
+    { id: 17, name: "Teh Pucuk Harum", cat: "Minuman Dingin", price: 4000, desc: "Manis pas pucuk daun teh", type: "bottle", c1: "#92400e", c2: "#dc2626", label: "PUCUK", img: "https://smb-padiumkm-images-public-prod.oss-ap-southeast-5.aliyuncs.com/product/image/05022024/631a698d7476cace453a7360/65c02d51e00c1d0c6164ac39/a67726c2fdbf9ca4d116676dbbd09a.jpg" },
+    { id: 18, name: "Fruit Tea Apel", cat: "Minuman Dingin", price: 6000, desc: "Teh dingin rasa apel", type: "bottle", c1: "#16a34a", c2: "#dc2626", label: "FRUIT TEA", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLR1lG8E_EnxHsqYqA0uByCLLp7grodDyhRV_C-ZWM1lxlLtUTlw6RioNM&s=10" },
+    { id: 19, name: "Frestea Jasmine", cat: "Minuman Dingin", price: 5500, desc: "Teh melati wangi dingin", type: "bottle", c1: "#059669", c2: "#047857", label: "FRESTEA", img: "https://d3bbrrd0qs69m4.cloudfront.net/images/product/large/apotek_online_k24klik_202611170320073997611_FRESTEA-JASMINE-300ML-BTL.png" },
+    { id: 20, name: "Ichi Ocha Green Tea", cat: "Minuman Dingin", price: 4500, desc: "Teh hijau Jepang segar", type: "bottle", c1: "#65a30d", c2: "#3f6212", label: "ICHI OCHA", img: "https://arti-assets.sgp1.cdn.digitaloceanspaces.com/megaswalayan/products/7f2d5fb9-16b7-461b-8256-a60c183af8e2.jpg" },
+    { id: 21, name: "Floridina Orange", cat: "Minuman Dingin", price: 3500, desc: "Jeruk dengan bulir asli", type: "bottle", c1: "#f97316", c2: "#ea580c", label: "FLORIDINA", img: "https://image.astronauts.cloud/product-images/2026/7/FloridinaOrange1132_c61690cb-800e-4613-b226-b6ecaf333cd9_900x900.jpg" },
+    { id: 22, name: "Minute Maid Pulpy", cat: "Minuman Dingin", price: 7000, desc: "Bulir jeruk manis segar", type: "bottle", c1: "#fb923c", c2: "#c2410c", label: "PULPY", img: "https://raisa.aeonstore.id/wp-content/uploads/2023/04/1019230.jpg" },
+    { id: 23, name: "Pokka Green Tea", cat: "Minuman Dingin", price: 7500, desc: "Teh hijau rendah gula", type: "bottle", c1: "#15803d", c2: "#14532d", label: "POKKA", img: "https://www.idh.id/thumbs/49c729e2523a72ed361ffb524cf7271f89796404/f7ae4a58ede2a54a716da799ba74500af9b9918b.jpg" },
+    { id: 24, name: "Pocari Sweat", cat: "Minuman Dingin", price: 8000, desc: "Minuman ion segar", type: "bottle", c1: "#0284c7", c2: "#0369a1", label: "POCARI", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIxYPumLptTRo9U_Ez_TPnrBQgsa6L1yUUYqPfIUzgZLeGsRTj7y7j7SU&s=10" },
+    { id: 25, name: "Hydro Coco", cat: "Minuman Dingin", price: 9500, desc: "Air kelapa asli sejuk", type: "box", c1: "#10b981", c2: "#047857", label: "HYDRO", img: "https://d2qjkwm11akmwu.cloudfront.net/products/160779_20-8-2021_15-59-14-1665840117.webp" },
+    { id: 26, name: "Mizone Lychee Lemon", cat: "Minuman Dingin", price: 6500, desc: "Rasa leci dan lemon segar", type: "bottle", c1: "#06b6d4", c2: "#0e7490", label: "MIZONE", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTANSrJ1EKVqdq8SmRgbAe4AtH7KlXvvZMON6hMwvXmqyyPF4wlfCzNX6Y&s=10" },
+    { id: 27, name: "Aqua Botol 600ml", cat: "Minuman Dingin", price: 4000, desc: "Air mineral pegunungan", type: "bottle", c1: "#38bdf8", c2: "#0284c7", label: "AQUA", img: "https://cilubaa.id/uploads/all/TI4AwRV9M5bq5DrGbE5jS0Ztex9z5AYexbSfaeLF.jpg" },
+    { id: 28, name: "Le Minerale 600ml", cat: "Minuman Dingin", price: 4000, desc: "Air mineral manis segar", type: "bottle", c1: "#0ea5e9", c2: "#1d4ed8", label: "MINERALE", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDo11C1jQb6hKUFMrHlCann-KcfXMiWGiFGsa-D8ZALw&s=10" },
+    { id: 29, name: "Sprite Kaleng", cat: "Minuman Dingin", price: 7000, desc: "Soda lemon-lime dingin", type: "can", c1: "#16a34a", c2: "#15803d", label: "SPRITE", img: "https://img.lazcdn.com/g/p/240114a5cf15c30f62ba4507d025c8d4.jpg_960x960q80.jpg_.webp" },
+    { id: 30, name: "Coca-Cola Kaleng", cat: "Minuman Dingin", price: 7000, desc: "Minuman cola bersoda", type: "can", c1: "#dc2626", c2: "#991b1b", label: "COLA", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1hdGBO9aHIXuZcBpH46TlLsu-TTLqBnJK_FMCa8Um1lKkwvyXyFaFZ-g&s=10" },
+
+    // --- SUSU & YAKULT (12) ---
+    { id: 31, name: "Ultra Milk Cokelat", cat: "Susu & Yakult", price: 7000, desc: "Susu UHT cokelat lezat", type: "box", c1: "#78350f", c2: "#451a03", label: "ULTRA", img: "https://d3bbrrd0qs69m4.cloudfront.net/images/product/large/apotek_online_k24klik_20230627104133359225_ULTRA-MILK-COKLAT.png" },
+    { id: 32, name: "Ultra Milk Full Cream", cat: "Susu & Yakult", price: 7000, desc: "Susu segar putih creamy", type: "box", c1: "#2563eb", c2: "#1e40af", label: "ULTRA", img: "https://d3bbrrd0qs69m4.cloudfront.net/images/product/large/apotek_online_k24klik_20230627104220359225_ULTRA-MILK-FULL-CREAM.png" },
+    { id: 33, name: "Ultra Milk Stroberi", cat: "Susu & Yakult", price: 7000, desc: "Susu rasa stroberi manis", type: "box", c1: "#ec4899", c2: "#be185d", label: "ULTRA", img: "https://d3bbrrd0qs69m4.cloudfront.net/images/product/apotek_online_k24klik_20231031102421359225_ULTRA-MILK.png" },
+    { id: 34, name: "Indomilk Kids Cokelat", cat: "Susu & Yakult", price: 4000, desc: "Susu kotak mini anak", type: "box", c1: "#92400e", c2: "#2563eb", label: "INDOMILK", img: "https://image.astronauts.cloud/product-images/2026/7/IndomilkKidsUHTChoco_b729223f-3d2e-4fdc-a5e4-417c9627b422_900x900.jpg" },
+    { id: 35, name: "Indomilk Pisang", cat: "Susu & Yakult", price: 6500, desc: "Susu rasa pisang Korea", type: "bottle", c1: "#facc15", c2: "#ca8a04", label: "PISANG", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMzVoWQ0OMlclqlomm8QOs55Keume5cEwScOUQW45LWfGwQSlYd5olmJE&s=10" },
+    { id: 36, name: "Milo UHT Kotak", cat: "Susu & Yakult", price: 6000, desc: "Susu cokelat malt energi", type: "box", c1: "#16a34a", c2: "#14532d", label: "MILO", img: "https://d2qjkwm11akmwu.cloudfront.net/products/12472_23-7-2021_10-20-20-1665839250.webp" },
+    { id: 37, name: "Dancow UHT Fortigro", cat: "Susu & Yakult", price: 5500, desc: "Susu kotak bergizi", type: "box", c1: "#eab308", c2: "#78350f", label: "DANCOW", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBZRMkej_VXU1aspSNDPRzH6tRpmFADIYRbciHQvCaFg&s=10" },
+    { id: 38, name: "Frisian Flag Cokelat", cat: "Susu & Yakult", price: 6500, desc: "Susu bendera cokelat", type: "box", c1: "#1d4ed8", c2: "#7c2d12", label: "FLAG", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwB35b3j5Zxl16SiAVV1qyoNXkG60exqsjywa2RNTQu08Q0L9NNcyofbE&s=10" },
+    { id: 39, name: "Cimory Yogurt Original", cat: "Susu & Yakult", price: 10000, desc: "Yogurt pouch praktis", type: "pouch", c1: "#0284c7", c2: "#1d4ed8", label: "CIMORY", img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/MTA-17909238/cimory_cimory_yogurt_squeeze_bluberi_120_g_full03_pch6fgyi.jpeg" },
+    { id: 40, name: "Cimory Yogurt Stroberi", cat: "Susu & Yakult", price: 10000, desc: "Yogurt stroberi segar", type: "pouch", c1: "#f43f5e", c2: "#be123c", label: "CIMORY", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQjk1xA9v21sXn7A1vU3Q6madpHH3aLuTRbli-JzI6_A&s" },
+    { id: 41, name: "Yakult 1 Botol", cat: "Susu & Yakult", price: 2500, desc: "Minuman probiotik segar", type: "bottle_mini", c1: "#ef4444", c2: "#fef2f2", label: "YAKULT", img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full//94/MTA-10783335/yakult_yakult-pack_full01.jpg" },
+    { id: 42, name: "Bear Brand Kaleng", cat: "Susu & Yakult", price: 10500, desc: "Susu steril kaleng", type: "can", c1: "#f8fafc", c2: "#cbd5e1", label: "BEAR", img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/99/MTA-180148337/br-m036969-09820_bear-brand-susu-steril-189-ml-kaleng_full01-616bb51e.jpg" },
+
+    // --- BISKUIT (12) ---
+    { id: 43, name: "Oreo Original", cat: "Biskuit", price: 9500, desc: "Biskuit krim vanila", type: "bar", c1: "#1d4ed8", c2: "#1e3a8a", label: "OREO", img: "https://down-id.img.susercontent.com/file/id-11134207-81ztg-mu7uym1ki4ndf5" },
+    { id: 44, name: "Good Time Chocochips", cat: "Biskuit", price: 8500, desc: "Kukis tabur chocochips", type: "bar", c1: "#7f1d1d", c2: "#450a0a", label: "GOOD TIME", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbf1YjCMpzYcvhc7fs9QAzhHn7j1MjlUqCv8YkEHnPcagrovDtU4QqsVj2&s=10" },
+    { id: 45, name: "Roma Kelapa", cat: "Biskuit", price: 11500, desc: "Biskuit kelapa renyah", type: "bar", c1: "#dc2626", c2: "#16a34a", label: "ROMA", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSz7ZVwBjQHFag8EELBJ51HPMdlhf8VSo6xfPbuApt5Jw&s" },
+    { id: 46, name: "Malkist Abon", cat: "Biskuit", price: 7500, desc: "Krekers rasa abon gurih", type: "bar", c1: "#b91c1c", c2: "#f59e0b", label: "MALKIST", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTS90SEoLM0RRqlw4eUsbbQjL-XDMv5obNQyDsqPwR8Fetb70hOF4bog0sp&s=10" },
+    { id: 47, name: "Tango Wafer Cokelat", cat: "Biskuit", price: 8000, desc: "Wafer berlapis cokelat", type: "bar", c1: "#78350f", c2: "#dc2626", label: "TANGO", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaUwBsCG-rjIB0e6mwMYmvPkDOtJSy1SkA3zds22z0MeVDe8ywGDYuNBOP&s=10" },
+    { id: 48, name: "Nabati Wafer Keju", cat: "Biskuit", price: 7000, desc: "Wafer krim keju tebal", type: "bar", c1: "#f59e0b", c2: "#d97706", label: "NABATI", img: "https://id-test-11.slatic.net/p/74a1db61043d9eb97e8182f53742ea99.jpg" },
+    { id: 49, name: "Beng-Beng Cokelat", cat: "Biskuit", price: 3000, desc: "Wafer karamel krispi", type: "bar", c1: "#dc2626", c2: "#78350f", label: "BENG-BENG", img: "https://down-id.img.susercontent.com/file/db572b217ce298e397ea8fc452302f8a" },
+    { id: 50, name: "SilverQueen Chunky", cat: "Biskuit", price: 22500, desc: "Cokelat mete tebal", type: "bar", c1: "#581c87", c2: "#eab308", label: "S-QUEEN", img: "https://img.lazcdn.com/g/p/01846e019dcac622400b58cdceadc4b0.jpg_720x720q80.jpg" },
+    { id: 51, name: "KitKat 2 Finger", cat: "Biskuit", price: 7500, desc: "Wafer cokelat lembut", type: "bar", c1: "#dc2626", c2: "#991b1b", label: "KITKAT", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ22t6ZKl6EEKXYRiABRGAoExSs9_qkxYuXzq5Jptqn4g&s=10" },
+    { id: 52, name: "Pocky Chocolate", cat: "Biskuit", price: 8500, desc: "Stik biskuit celup cokelat", type: "box", c1: "#dc2626", c2: "#78350f", label: "POCKY", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQv6asnLb8bxCwDCJ7WyspOBg5xpRKypI7-vT3CnLSAPSeonmrt3FGnYzk&s=10" },
+    { id: 53, name: "Hello Panda Cokelat", cat: "Biskuit", price: 9000, desc: "Biskuit panda isi cokelat", type: "box", c1: "#ef4444", c2: "#b45309", label: "PANDA", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTe-EOM77i5geKzA-QWbeg9RFHsyVzlreFTdgSPnCg2C9dp2-NQJGaMt7zW&s=10" },
+    { id: 54, name: "Nextar Brownies", cat: "Biskuit", price: 9500, desc: "Kukis lembut isi cokelat", type: "bar", c1: "#451a03", c2: "#d97706", label: "NEXTAR", img: "https://down-id.img.susercontent.com/file/id-11134207-7rasd-m1ximyarguyhd5" },
+
+    // --- COKELAT & PERMEN (8) ---
+    { id: 55, name: "Yupi Gummy Bear", cat: "Cokelat & Permen", price: 6500, desc: "Jeli beruang kenyal", type: "pouch", c1: "#ef4444", c2: "#f59e0b", label: "YUPI", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlEaXj-nd2n7uMCJdfs-_f0thYyT5Gg2CB6slN_cIpn1CjIWDSjBr-Qr50&s=10" },
+    { id: 56, name: "Yupi Burger", cat: "Cokelat & Permen", price: 3500, desc: "Permen kenyal bentuk burger", type: "pouch", c1: "#f97316", c2: "#16a34a", label: "BURGER", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRUoSZpmrKuTkQqpYvTBINyl9pEsS2XU1wf33MHY7X4qXGePu-PI5K73r0&s=10" },
+    { id: 57, name: "Milkita Lollipop", cat: "Cokelat & Permen", price: 3000, desc: "Lolipop susu manis", type: "candy", c1: "#ec4899", c2: "#f472b6", label: "MILKITA", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdu8Yy5pi1VXbj5iYgnmtFwauE5E0vbIE2Y8qwisq7yOs8KR-QJ6DD5Lg&s=10" },
+    { id: 58, name: "Kopiko Permen", cat: "Cokelat & Permen", price: 7500, desc: "Permen kopi manis", type: "pouch", c1: "#451a03", c2: "#92400e", label: "KOPIKO", img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/99/MTA-180358145/kopiko_permen-kopiko-classic-kopiko-capuccino-cofee-candy_full01.jpg" },
+    { id: 59, name: "Mentos Mint", cat: "Cokelat & Permen", price: 5000, desc: "Permen bulat rasa mint", type: "bar", c1: "#06b6d4", c2: "#0284c7", label: "MENTOS", img: "https://down-id.img.susercontent.com/file/a65d6da81081e5ab83651283cd1194fd" },
+    { id: 60, name: "Relaxa Barley Mint", cat: "Cokelat & Permen", price: 6500, desc: "Permen wangi segar", type: "pouch", c1: "#0ea5e9", c2: "#0369a1", label: "RELAXA", img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/MTA-21637119/relaxa_full01_s92jbtp8.webp" },
+    { id: 61, name: "Inaco Mini Jelly", cat: "Cokelat & Permen", price: 5000, desc: "Jeli buah mini dingin", type: "cup", c1: "#f43f5e", c2: "#fb923c", label: "INACO", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSxRW9CfO42yGBQ5DZCsX7qG8VTRqWltVV2yqEhSXIDg&s=10" },
+    { id: 62, name: "Wong Coco Pudding", cat: "Cokelat & Permen", price: 8500, desc: "Puding mangga lembut", type: "cup", c1: "#f59e0b", c2: "#eab308", label: "PUDING", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdSooL2Nms-z7pLuML2pSv_D31CxfLPWvz2fgONg9hwg&s=10" },
+
+    // --- ROTI & MIE (8) ---
+    { id: 63, name: "Sari Roti Tawar Kupas", cat: "Roti & Mie", price: 16000, desc: "Roti tawar lembut", type: "bread", c1: "#2563eb", c2: "#dbeafe", label: "SARI ROTI", img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/100/MTA-182599111/brd-15181_sari-roti-tawar-spesial-jumbo-500gr_full01-272cf6b0.jpg" },
+    { id: 64, name: "Sari Roti Cokelat", cat: "Roti & Mie", price: 5500, desc: "Roti manis krim cokelat", type: "bread", c1: "#78350f", c2: "#fef3c7", label: "SARI ROTI", img: "https://image.astronauts.cloud/product-images/2026/7/AL7012f6a5e2cb0d4_810b576c-49a4-4224-ad5f-d4048fb503f0_900x900.png" },
+    { id: 65, name: "Sari Roti Keju", cat: "Roti & Mie", price: 5500, desc: "Roti empuk krim keju", type: "bread", c1: "#eab308", c2: "#fef9c3", label: "SARI ROTI", img: "https://image.astronauts.cloud/product-images/2026/7/AL71f469cf27bac84_0fd430ce-8175-4f58-b083-6473cb182c60_900x900.png" },
+    { id: 66, name: "Sari Roti Dorayaki", cat: "Roti & Mie", price: 6500, desc: "Kue dorayaki manis", type: "bread", c1: "#d97706", c2: "#92400e", label: "DORAYAKI", img: "https://image.astronauts.cloud/product-images/2026/7/AL20260615T173925744_098e4a09-ebb3-4a52-bd50-1a57ce755358_900x900.jpg" },
+    { id: 67, name: "Roti'O Bun", cat: "Roti & Mie", price: 13000, desc: "Roti kopi mentega wangi", type: "bread", c1: "#92400e", c2: "#f59e0b", label: "ROTI'O", img: "https://dineout.grab.com/_next/image?url=%2Fapi%2Fimage-proxy%3Furl%3Dhttps%253A%252F%252Ffood-cms.grab.com%252Fcompressed_webp%252Fitems%252FIDITE202605011040341001610%252Fphoto%252F0218f75b39fd4eadbb1c265ca1f0821d_1785659889639302317.webp&w=3840&q=75" },
+    { id: 68, name: "Mr. Bread Cokelat", cat: "Roti & Mie", price: 5000, desc: "Roti manis praktis", type: "bread", c1: "#16a34a", c2: "#78350f", label: "MR BREAD", img: "https://down-id.img.susercontent.com/file/id-11134201-7qul1-lgludodb9upaf7" },
+    { id: 69, name: "Aoka Roti Panggang", cat: "Roti & Mie", price: 3500, desc: "Roti panggang isi cokelat", type: "bread", c1: "#b45309", c2: "#451a03", label: "AOKA", img: "https://down-id.img.susercontent.com/file/sg-11134201-7rdyu-ly0jrvlzcg20af" },
+    { id: 70, name: "Padimas Kue Cokelat", cat: "Roti & Mie", price: 3000, desc: "Kue bolu lapis cokelat", type: "bread", c1: "#dc2626", c2: "#78350f", label: "PADIMAS", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLN5TtoClEr_GsFQXl57HDVsrD-VP9dgNPqDz3qtsibb1WZQUlKPaCmj0&s=10" },
+  ];
+
+  const CATEGORIES = ["Semua", "Snack", "Biskuit", "Cokelat & Permen", "Minuman Dingin", "Susu & Yakult", "Roti & Mie"];
+
+  // =========================================================================
+  // 2. MODULAR SVG GENERATOR & MEDIA RENDERER
+  // =========================================================================
+  function renderProductMedia(item) {
+    if (item.img) {
+      return `<img src="${item.img}" alt="${item.name}" loading="lazy" onerror="this.parentElement.innerHTML = generateProductSVG(PRODUCTS.find(p => p.id === ${item.id}))" />`;
+    }
+    return generateProductSVG(item);
+  }
+
+  function generateProductSVG(item) {
+    const { type, c1, c2, label } = item;
+    const textCol = (c1 === '#f8fafc' || c1 === '#facc15' || c1 === '#fbbf24') ? '#1f2937' : '#ffffff';
+    const shortLabel = label.length > 9 ? label.slice(0, 8) : label;
+
+    switch (type) {
+      case 'chip':
+        return `<svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 14 L82 14 L78 24 L84 96 L16 96 L22 24 Z" fill="${c1}"/>
+          <path d="M18 14 L82 14 L80 22 L20 22 Z" fill="${c2}"/>
+          <path d="M16 96 L84 96 L82 88 L18 88 Z" fill="${c2}"/>
+          <circle cx="50" cy="58" r="24" fill="#fff" opacity="0.22"/>
+          <rect x="24" y="42" width="52" height="22" rx="6" fill="${c2}"/>
+          <text x="50" y="57" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="#fff" text-anchor="middle">${shortLabel}</text>
+          <circle cx="42" cy="76" r="7" fill="#fde047"/>
+          <circle cx="56" cy="79" r="6" fill="#facc15"/>
+        </svg>`;
+      case 'bottle':
+        return `<svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+          <rect x="40" y="6" width="20" height="10" rx="3" fill="${c2}"/>
+          <path d="M40 16 L60 16 L68 38 L68 94 C68 99 63 102 58 102 L42 102 C37 102 32 99 32 94 L32 38 Z" fill="${c1}"/>
+          <rect x="32" y="46" width="36" height="30" fill="#fff" opacity="0.94"/>
+          <rect x="32" y="46" width="36" height="6" fill="${c2}"/>
+          <text x="50" y="65" font-family="Inter,Arial,sans-serif" font-size="7" font-weight="800" fill="${c2}" text-anchor="middle">${shortLabel}</text>
+          <path d="M39 24 L37 36" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+        </svg>`;
+      case 'bottle_mini':
+        return `<svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+          <rect x="36" y="18" width="28" height="8" rx="2" fill="${c1}"/>
+          <path d="M34 26 L66 26 L62 46 L68 92 C68 97 62 100 50 100 C38 100 32 97 32 92 L38 46 Z" fill="#fff" stroke="#e5e7eb" stroke-width="2"/>
+          <rect x="34" y="54" width="32" height="22" fill="${c1}"/>
+          <text x="50" y="68" font-family="Inter,Arial,sans-serif" font-size="7" font-weight="800" fill="#fff" text-anchor="middle">${shortLabel}</text>
+        </svg>`;
+      case 'can':
+      case 'can_tall':
+        const topY = type === 'can_tall' ? 12 : 24;
+        return `<svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+          <rect x="28" y="${topY}" width="44" height="${100 - topY}" rx="10" fill="${c1}" stroke="#d1d5db" stroke-width="1.5"/>
+          <ellipse cx="50" cy="${topY + 4}" rx="20" ry="5" fill="#e5e7eb"/>
+          <rect x="28" y="48" width="44" height="26" fill="${c2}" opacity="0.9"/>
+          <text x="50" y="65" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="${textCol === '#1f2937' ? '#1f2937' : '#fff'}" text-anchor="middle">${shortLabel}</text>
+          <path d="M35 ${topY + 12} L35 90" stroke="#fff" stroke-width="3" opacity="0.3" stroke-linecap="round"/>
+        </svg>`;
+      case 'box':
+        return `<svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+          <rect x="24" y="18" width="52" height="82" rx="6" fill="${c1}"/>
+          <path d="M24 18 L76 18 L68 10 L32 10 Z" fill="${c2}"/>
+          <rect x="30" y="42" width="40" height="32" rx="5" fill="#fff" opacity="0.95"/>
+          <text x="50" y="62" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="${c1}" text-anchor="middle">${shortLabel}</text>
+          <circle cx="62" cy="14" r="3" fill="#fff" opacity="0.7"/>
+        </svg>`;
+      case 'pouch':
+        return `<svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+          <rect x="43" y="8" width="14" height="10" rx="2" fill="#e5e7eb"/>
+          <path d="M28 18 L72 18 L78 92 C78 98 70 100 50 100 C30 100 22 98 22 92 Z" fill="${c1}"/>
+          <rect x="28" y="44" width="44" height="28" rx="8" fill="#fff" opacity="0.92"/>
+          <text x="50" y="61" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="${c1}" text-anchor="middle">${shortLabel}</text>
+        </svg>`;
+      case 'cup':
+        return `<svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 36 L78 36 L68 94 C67 98 62 100 50 100 C38 100 33 98 32 94 Z" fill="${c1}"/>
+          <ellipse cx="50" cy="36" rx="28" ry="8" fill="${c2}"/>
+          <ellipse cx="50" cy="36" rx="22" ry="5" fill="#fff" opacity="0.3"/>
+          <rect x="30" y="54" width="40" height="20" rx="5" fill="#fff" opacity="0.9"/>
+          <text x="50" y="67" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="${c1}" text-anchor="middle">${shortLabel}</text>
+        </svg>`;
+      case 'candy':
+        return `<svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+          <rect x="47" y="54" width="6" height="46" rx="3" fill="#e5e7eb"/>
+          <circle cx="50" cy="38" r="26" fill="${c1}"/>
+          <circle cx="50" cy="38" r="18" fill="${c2}" opacity="0.7"/>
+          <text x="50" y="42" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="#fff" text-anchor="middle">${shortLabel}</text>
+        </svg>`;
+      case 'bread':
+        return `<svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 46 C18 22 82 22 82 46 L82 90 C82 95 76 98 70 98 L30 98 C24 98 18 95 18 90 Z" fill="${c1}"/>
+          <path d="M26 52 C26 36 74 36 74 52 L74 86 L26 86 Z" fill="${c2}" opacity="0.88"/>
+          <rect x="24" y="58" width="52" height="20" rx="6" fill="#fff"/>
+          <text x="50" y="71" font-family="Inter,Arial,sans-serif" font-size="7" font-weight="800" fill="${c1}" text-anchor="middle">${shortLabel}</text>
+        </svg>`;
+      default:
+        return `<svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="34" width="72" height="42" rx="8" fill="${c1}"/>
+          <rect x="14" y="34" width="10" height="42" rx="4" fill="${c2}"/>
+          <rect x="76" y="34" width="10" height="42" rx="4" fill="${c2}"/>
+          <rect x="26" y="44" width="48" height="22" rx="5" fill="#fff" opacity="0.95"/>
+          <text x="50" y="59" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="${c1}" text-anchor="middle">${shortLabel}</text>
+        </svg>`;
+    }
+  }
+
+  // =========================================================================
+  // 3. WEB AUDIO API
+  // =========================================================================
+  let soundEnabled = true;
+  let audioCtx = null;
+
+  function playBeep(freq = 580, duration = 0.08, type = 'sine') {
+    if (!soundEnabled) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    } catch (e) {}
+  }
+
+  function playSuccessChime() {
+    playBeep(523.25, 0.12);
+    setTimeout(() => playBeep(659.25, 0.12), 110);
+    setTimeout(() => playBeep(783.99, 0.25), 220);
+  }
+
+  // =========================================================================
+  // 4. STATE & HELPER
+  // =========================================================================
+  let activeCategory = "Semua";
+  let searchQuery = "";
+  let showFavoritesOnly = false;
+  let selectedPayment = "Tunai";
+  let cart = [];
+  let favorites = new Set();
+  let totalStars = 0;
+  let paidAmountStr = "";
+
+  const formatRp = (n) => "Rp " + n.toLocaleString("id-ID");
+
+  function getCartTotal() {
+    return cart.reduce((sum, entry) => {
+      const product = PRODUCTS.find(p => p.id === entry.id);
+      return sum + (product ? product.price * entry.qty : 0);
+    }, 0);
+  }
+
+  function syncPaymentBadges() {
+    document.getElementById("receiptPayMethod").textContent = selectedPayment;
+    document.querySelectorAll(".pay-mini-badge").forEach(b => {
+      b.classList.toggle("active", b.dataset.badge === selectedPayment);
+    });
+  }
+
+  function updateCashUI() {
+    const total = getCartTotal();
+    const paid = paidAmountStr === "" ? 0 : parseInt(paidAmountStr, 10);
+    const paidDisplay = document.getElementById("paidInputDisplay");
+    const calcTotalDisplay = document.getElementById("calcTotalDisplay");
+    const changeBanner = document.getElementById("changeBanner");
+    const confirmPayBtn = document.getElementById("confirmPayBtn");
+
+    calcTotalDisplay.textContent = formatRp(total);
+    paidDisplay.textContent = formatRp(paid);
+
+    if (total === 0) {
+      changeBanner.className = "change-banner neutral";
+      changeBanner.textContent = "Keranjang masih kosong";
+      confirmPayBtn.disabled = true;
+      return;
+    }
+
+    if (selectedPayment !== "Tunai") {
+      changeBanner.className = "change-banner exact";
+      changeBanner.textContent = `Bayar otomatis via ${selectedPayment}`;
+      confirmPayBtn.disabled = false;
+      return;
+    }
+
+    if (paid === 0) {
+      changeBanner.className = "change-banner neutral";
+      changeBanner.textContent = "Masukkan uang dibayar";
+      confirmPayBtn.disabled = true;
+    } else if (paid < total) {
+      changeBanner.className = "change-banner short";
+      changeBanner.textContent = `Kurang ${formatRp(total - paid)}`;
+      confirmPayBtn.disabled = true;
+    } else if (paid === total) {
+      changeBanner.className = "change-banner exact";
+      changeBanner.textContent = "Uang pas! Siap dibayar";
+      confirmPayBtn.disabled = false;
+    } else {
+      changeBanner.className = "change-banner ok";
+      changeBanner.textContent = `Kembalian: ${formatRp(paid - total)}`;
+      confirmPayBtn.disabled = false;
+    }
+  }
+
+  // =========================================================================
+  // 5. RENDER FUNCTIONS
+  // =========================================================================
+  function renderCategories() {
+    const container = document.getElementById("categoryPills");
+    container.innerHTML = CATEGORIES.map(cat => `
+      <button class="pill-btn ${cat === activeCategory ? 'active' : ''}" onclick="setCategory('${cat}')">${cat}</button>
     `).join("");
-      }
+  }
 
-      function renderMenu() {
-        const grid = document.getElementById("menuGrid");
-        const filtered = PRODUCTS.filter(p => {
-          const matchCat = activeCategory === "Semua" || p.cat === activeCategory;
-          const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) || p.desc.toLowerCase().includes(searchQuery.toLowerCase());
-          const matchFav = !showFavoritesOnly || favorites.has(p.id);
-          return matchCat && matchSearch && matchFav;
-        });
-        document.getElementById("visibleCount").textContent = `${filtered.length} Item`;
-        document.getElementById("currentCategoryTitle").textContent = showFavoritesOnly ? "Favorit" : (activeCategory === "Semua" ? "Semua Jajan" : activeCategory);
-        if (filtered.length === 0) {
-          grid.innerHTML = `
-			<div style="grid-column:1/-1;text-align:center;padding:48px 16px;color:#9A9A95;">Tidak ada jajan yang cocok. Coba kata kunci lain ya!</div>`;
-          return;
-        }
-        grid.innerHTML = filtered.map(item => {
-          const isFav = favorites.has(item.id);
-          return `
-        
-			<article class="product-card">
-				<button class="card-fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav(${item.id})" aria-label="Favorit ${item.name}" aria-pressed="${isFav}">
-					<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-						<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-					</svg>
-				</button>
-				<div class="product-svg-wrap">${renderProductMedia(item)}</div>
-				<div class="product-info">
-					<div class="product-name">${item.name}</div>
-					<div class="product-desc">${item.desc}</div>
-					<div class="product-footer">
-						<span class="product-price">${formatRp(item.price)}</span>
-						<button class="add-btn" onclick="addToCart(${item.id})" title="Tambah" aria-label="Tambah ${item.name}">+</button>
-					</div>
-				</div>
-			</article>
-      `;
-        }).join("");
-      }
+  function renderMenu() {
+    const grid = document.getElementById("menuGrid");
+    const filtered = PRODUCTS.filter(p => {
+      const matchCat = activeCategory === "Semua" || p.cat === activeCategory;
+      const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) || p.desc.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchFav = !showFavoritesOnly || favorites.has(p.id);
+      return matchCat && matchSearch && matchFav;
+    });
 
-      function renderCart() {
-        const cartList = document.getElementById("cartList");
-        const thumbsEl = document.getElementById("invoiceThumbs");
-        const totalEl = document.getElementById("totalAmount");
-        const receiptTotalEl = document.getElementById("receiptTotalAmount");
-        const itemCountEl = document.getElementById("invoiceItemCount");
-        const statusPill = document.getElementById("invoiceStatusPill");
-        const openCalcBtn = document.getElementById("openCalcBtn");
-        statusPill.textContent = "Belum dibayar";
-        statusPill.classList.remove("lunas");
-        if (cart.length === 0) {
-          cartList.innerHTML = `
-			<div class="empty-cart">Keranjang masih kosong.
-				<br/>Pilih jajan favoritmu dengan tombol 
-				<strong>+</strong>.
-			</div>`;
-          thumbsEl.innerHTML = `
-			<span style="font-size:0.74rem;color:#9A9A95;">Belum ada item dipilih</span>`;
-          totalEl.textContent = "Rp 0";
-          receiptTotalEl.textContent = "Rp 0";
-          itemCountEl.textContent = "0 Item";
-          document.getElementById("mobileCartCount").textContent = "(0)";
-          document.getElementById("mobileCartTotal").textContent = "Rp 0 →";
-          paidAmountStr = "";
-          openCalcBtn.disabled = true;
-          updateCashUI();
-          return;
-        }
-        let total = 0;
-        let totalQty = 0;
-        cartList.innerHTML = cart.map(entry => {
-          const product = PRODUCTS.find(p => p.id === entry.id);
-          const subtotal = product.price * entry.qty;
-          total += subtotal;
-          totalQty += entry.qty;
-          return `
-        
-			<div class="cart-row">
-				<div class="cart-row-name">${product.name}</div>
-				<div class="cart-row-price">${formatRp(subtotal)}</div>
-				<div class="cart-row-controls">
-					<div class="qty-inline">
-						<button class="qty-btn" onclick="changeQty(${product.id}, -1)">-</button>
-						<span class="qty-val">${entry.qty}</span>
-						<button class="qty-btn" onclick="changeQty(${product.id}, 1)">+</button>
-					</div>
-					<button class="remove-link" onclick="removeItem(${product.id})">Hapus</button>
-				</div>
-			</div>
+    document.getElementById("visibleCount").textContent = `${filtered.length} Item`;
+    document.getElementById("currentCategoryTitle").textContent = showFavoritesOnly ? "Favorit" : (activeCategory === "Semua" ? "Semua Jajan" : activeCategory);
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px 16px;color:#9A9A95;">Tidak ada jajan yang cocok. Coba kata kunci lain ya!</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(item => {
+      const isFav = favorites.has(item.id);
+      return `
+        <article class="product-card">
+          <button class="card-fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav(${item.id})" aria-label="Favorit ${item.name}" aria-pressed="${isFav}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </button>
+          <div class="product-svg-wrap">${renderProductMedia(item)}</div>
+          <div class="product-info"><div class="product-name">${item.name}</div>
+          <div class="product-desc">${item.desc}</div>
+          <div class="product-footer">
+            <span class="product-price">${formatRp(item.price)}</span>
+            <button class="add-btn" onclick="addToCart(${item.id})" title="Tambah" aria-label="Tambah ${item.name}">+</button>
+          </div></div>
+        </article>
       `;
-        }).join("");
-        thumbsEl.innerHTML = cart.map(entry => {
-          const product = PRODUCTS.find(p => p.id === entry.id);
-          return `
-        
-			<div class="thumb-chip" title="${product.name}">
+    }).join("");
+  }
+
+  function renderCart() {
+    const cartList = document.getElementById("cartList");
+    const thumbsEl = document.getElementById("invoiceThumbs");
+    const totalEl = document.getElementById("totalAmount");
+    const receiptTotalEl = document.getElementById("receiptTotalAmount");
+    const itemCountEl = document.getElementById("invoiceItemCount");
+    const statusPill = document.getElementById("invoiceStatusPill");
+    const openCalcBtn = document.getElementById("openCalcBtn");
+
+    statusPill.textContent = "Belum dibayar";
+    statusPill.classList.remove("lunas");
+
+    if (cart.length === 0) {
+      cartList.innerHTML = `<div class="empty-cart">Keranjang masih kosong.<br/>Pilih jajan favoritmu dengan tombol <strong>+</strong>.</div>`;
+      thumbsEl.innerHTML = `<span style="font-size:0.74rem;color:#9A9A95;">Belum ada item dipilih</span>`;
+      totalEl.textContent = "Rp 0";
+      receiptTotalEl.textContent = "Rp 0";
+      itemCountEl.textContent = "0 Item";
+      document.getElementById("mobileCartCount").textContent = "(0)";
+      document.getElementById("mobileCartTotal").textContent = "Rp 0 →";
+      paidAmountStr = "";
+      openCalcBtn.disabled = true;
+      updateCashUI();
+      return;
+    }
+
+    let total = 0;
+    let totalQty = 0;
+
+    cartList.innerHTML = cart.map(entry => {
+      const product = PRODUCTS.find(p => p.id === entry.id);
+      const subtotal = product.price * entry.qty;
+      total += subtotal;
+      totalQty += entry.qty;
+      return `
+        <div class="cart-row">
+          <div class="cart-row-name">${product.name}</div>
+          <div class="cart-row-price">${formatRp(subtotal)}</div>
+          <div class="cart-row-controls">
+            <div class="qty-inline">
+              <button class="qty-btn" onclick="changeQty(${product.id}, -1)">-</button>
+              <span class="qty-val">${entry.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${product.id}, 1)">+</button>
+            </div>
+            <button class="remove-link" onclick="removeItem(${product.id})">Hapus</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    thumbsEl.innerHTML = cart.map(entry => {
+      const product = PRODUCTS.find(p => p.id === entry.id);
+      return `
+        <div class="thumb-chip" title="${product.name}">
           ${renderProductMedia(product)}
-          
-				<span class="thumb-qty">${entry.qty}</span>
-			</div>
+          <span class="thumb-qty">${entry.qty}</span>
+        </div>
       `;
-        }).join("");
-        totalEl.textContent = formatRp(total);
-        receiptTotalEl.textContent = formatRp(total);
-        itemCountEl.textContent = `${totalQty} Item`;
-        document.getElementById("mobileCartCount").textContent = `(${totalQty})`;
-        document.getElementById("mobileCartTotal").textContent = formatRp(total) + " →";
-        openCalcBtn.disabled = false;
-        updateCashUI();
-      }
-      // =========================================================================
-      // 6. ACTIONS
-      // =========================================================================
-      window.appendCashDigit = (digits) => {
-        if (selectedPayment !== "Tunai") return;
-        const next = (paidAmountStr + digits).replace(/^0+/, "");
-        if (next.length > 9) return;
-        paidAmountStr = next;
-        playBeep(560, 0.04);
-        updateCashUI();
-      };
-      window.backspaceCashInput = () => {
-        if (selectedPayment !== "Tunai") return;
-        paidAmountStr = paidAmountStr.slice(0, -1);
-        playBeep(390, 0.04);
-        updateCashUI();
-      };
-      window.clearCashInput = () => {
-        if (selectedPayment !== "Tunai") return;
-        paidAmountStr = "";
-        playBeep(320, 0.06);
-        updateCashUI();
-      };
-      window.setExactCash = () => {
-        const total = getCartTotal();
-        if (total === 0) return;
-        selectedPayment = "Tunai";
-        document.querySelectorAll(".pay-method-btn").forEach(b => {
-          b.classList.toggle("active", b.dataset.method === "Tunai");
-        });
-        syncPaymentBadges();
-        paidAmountStr = String(total);
-        playBeep(680, 0.06);
-        updateCashUI();
-      };
-      window.setCategory = (cat) => {
-        activeCategory = cat;
-        showFavoritesOnly = false;
-        document.getElementById("favFilterBtn").classList.remove("active");
-        document.getElementById("favFilterBtn").setAttribute("aria-pressed", "false");
-        playBeep(440, 0.05);
-        renderCategories();
-        renderMenu();
-      };
-      window.toggleFav = (id) => {
-        if (favorites.has(id)) favorites.delete(id);
-        else favorites.add(id);
-        playBeep(favorites.has(id) ? 720 : 380, 0.06);
-        renderMenu();
-      };
-      window.addToCart = (id) => {
-        const existing = cart.find(c => c.id === id);
-        if (existing) existing.qty++;
-        else cart.push({
-          id,
-          qty: 1
-        });
-        playBeep(620, 0.07);
-        renderCart();
-      };
-      window.changeQty = (id, delta) => {
-        const existing = cart.find(c => c.id === id);
-        if (!existing) return;
-        existing.qty += delta;
-        if (existing.qty <= 0) cart = cart.filter(c => c.id !== id);
-        playBeep(delta > 0 ? 600 : 400, 0.05);
-        renderCart();
-      };
-      window.removeItem = (id) => {
-        cart = cart.filter(c => c.id !== id);
-        playBeep(320, 0.07);
-        renderCart();
-      };
-      // Confetti Animation
-      function fireConfetti() {
-        const canvas = document.getElementById("confetti-canvas");
-        const ctx = canvas.getContext("2d");
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        const pieces = Array.from({
-          length: 85
-        }, () => ({
-          x: Math.random() * canvas.width,
-          y: -20 - Math.random() * 100,
-          r: 4 + Math.random() * 5,
-          d: 2 + Math.random() * 4,
-          color: ["#f59e0b", "#ef4444", "#10b981", "#3b82f6", "#111111"][Math.floor(Math.random() * 5)],
-          tilt: Math.random() * 10
-        }));
-        let frame = 0;
+    }).join("");
 
-        function draw() {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          pieces.forEach(p => {
-            ctx.fillStyle = p.color;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fill();
-            p.y += p.d;
-            p.x += Math.sin(frame / 10 + p.tilt) * 1.5;
-          });
-          frame++;
-          if (frame < 130) requestAnimationFrame(draw);
-          else ctx.clearRect(0, 0, canvas.width, canvas.height);
-        }
-        draw();
-      }
-      // Event Listeners
-      const searchWrap = document.getElementById("searchWrap");
-      const searchInput = document.getElementById("searchInput");
-      document.getElementById("searchToggleBtn").addEventListener("click", () => {
-        searchWrap.classList.add("open");
-        searchInput.focus();
-      });
-      searchInput.addEventListener("input", (e) => {
-        searchQuery = e.target.value;
-        renderMenu();
-      });
-      searchInput.addEventListener("blur", () => {
-        if (!searchInput.value.trim()) searchWrap.classList.remove("open");
-      });
-      document.getElementById("favFilterBtn").addEventListener("click", (e) => {
-        showFavoritesOnly = !showFavoritesOnly;
-        e.currentTarget.classList.toggle("active", showFavoritesOnly);
-        e.currentTarget.setAttribute("aria-pressed", String(showFavoritesOnly));
-        playBeep(500, 0.05);
-        renderMenu();
-      });
-      document.getElementById("openCalcBtn").addEventListener("click", () => {
-        if (cart.length === 0) return;
-        playBeep(520, 0.06);
-        updateCashUI();
-        document.getElementById("calcModal").classList.add("show");
-      });
-      document.getElementById("closeCalcBtn").addEventListener("click", () => {
-        playBeep(360, 0.05);
-        document.getElementById("calcModal").classList.remove("show");
-      });
-      document.querySelectorAll(".pay-method-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".pay-method-btn").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          selectedPayment = btn.dataset.method;
-          syncPaymentBadges();
-          playBeep(480, 0.05);
-          updateCashUI();
-        });
-      });
-      document.getElementById("confirmPayBtn").addEventListener("click", () => {
-        if (cart.length === 0) return;
-        const total = getCartTotal();
-        const paid = selectedPayment === "Tunai" ? (parseInt(paidAmountStr || "0", 10)) : total;
-        if (selectedPayment === "Tunai" && paid < total) {
-          playBeep(240, 0.14, "sawtooth");
-          updateCashUI();
-          return;
-        }
-        const change = Math.max(0, paid - total);
-        document.getElementById("calcModal").classList.remove("show");
-        const statusPill = document.getElementById("invoiceStatusPill");
-        statusPill.textContent = "Lunas";
-        statusPill.classList.add("lunas");
-        playSuccessChime();
-        fireConfetti();
-        totalStars += 15;
-        document.getElementById("starBadge").textContent = `★ ${totalStars} Bintang`;
-        let totalQty = 0;
-        cart.forEach(entry => {
-          totalQty += entry.qty;
-        });
-        document.getElementById("modalSummary").innerHTML = `
-      
-			<div>
-				<span>Metode</span>
-				<strong>${selectedPayment}</strong>
-			</div>
-			<div>
-				<span>Jumlah Item</span>
-				<strong>${totalQty} item</strong>
-			</div>
-			<div>
-				<span>Total Belanja</span>
-				<strong>${formatRp(total)}</strong>
-			</div>
-			<div>
-				<span>Uang Dibayar</span>
-				<strong>${formatRp(paid)}</strong>
-			</div>
-			<div>
-				<span>Kembalian</span>
-				<strong>${formatRp(change)}</strong>
-			</div>
-    `;
-        document.getElementById("paidModal").classList.add("show");
-      });
-      document.getElementById("modalCloseBtn").addEventListener("click", () => {
-        document.getElementById("paidModal").classList.remove("show");
-        setMobileCart(false);
-        cart = [];
-        paidAmountStr = "";
-        renderCart();
-      });
-      document.getElementById("resetCartBtn").addEventListener("click", () => {
-        cart = [];
-        paidAmountStr = "";
-        playBeep(350, 0.08);
-        renderCart();
-      });
-      document.getElementById("muteBtn").addEventListener("click", () => {
-        soundEnabled = !soundEnabled;
-        document.getElementById("muteBtn").textContent = soundEnabled ? "🔊" : "🔇";
-        document.getElementById("muteBtn").setAttribute("aria-pressed", String(soundEnabled));
-      });
+    totalEl.textContent = formatRp(total);
+    receiptTotalEl.textContent = formatRp(total);
+    itemCountEl.textContent = `${totalQty} Item`;
+    document.getElementById("mobileCartCount").textContent = `(${totalQty})`;
+    document.getElementById("mobileCartTotal").textContent = formatRp(total) + " →";
+    openCalcBtn.disabled = false;
+    updateCashUI();
+  }
 
-      function updateClock() {
-        const now = new Date();
-        const hh = String(now.getHours()).padStart(2, '0');
-        const mm = String(now.getMinutes()).padStart(2, '0');
-        const opts = {
-          weekday: 'long',
-          day: '2-digit',
-          month: 'short',
-          year: 'numeric'
-        };
-        document.getElementById("receiptDate").textContent = `${now.toLocaleDateString('id-ID', opts)} - ${hh}:${mm} WIB`;
-      }
-      // Compact cart for phones and narrow portrait screens.
-      function setMobileCart(open) {
-        document.getElementById("orderPanel").classList.toggle("show", open);
-        document.getElementById("cartScrim").classList.toggle("show", open);
-        document.getElementById("mobileCartToggle").setAttribute("aria-expanded", String(open));
-      }
-      document.getElementById("mobileCartToggle").addEventListener("click", () => setMobileCart(true));
-      document.getElementById("mobileCartClose").addEventListener("click", () => setMobileCart(false));
-      document.getElementById("cartScrim").addEventListener("click", () => setMobileCart(false));
-      document.addEventListener("keydown", e => {
-        if (e.key === "Escape") {
-          if (document.getElementById("paidModal").classList.contains("show")) return;
-          if (document.getElementById("calcModal").classList.contains("show")) document.getElementById("closeCalcBtn").click();
-          else setMobileCart(false);
-        }
+  // =========================================================================
+  // 6. ACTIONS
+  // =========================================================================
+  window.appendCashDigit = (digits) => {
+    if (selectedPayment !== "Tunai") return;
+    const next = (paidAmountStr + digits).replace(/^0+/, "");
+    if (next.length > 9) return;
+    paidAmountStr = next;
+    playBeep(560, 0.04);
+    updateCashUI();
+  };
+
+  window.backspaceCashInput = () => {
+    if (selectedPayment !== "Tunai") return;
+    paidAmountStr = paidAmountStr.slice(0, -1);
+    playBeep(390, 0.04);
+    updateCashUI();
+  };
+
+  window.clearCashInput = () => {
+    if (selectedPayment !== "Tunai") return;
+    paidAmountStr = "";
+    playBeep(320, 0.06);
+    updateCashUI();
+  };
+
+  window.setExactCash = () => {
+    const total = getCartTotal();
+    if (total === 0) return;
+    selectedPayment = "Tunai";
+    document.querySelectorAll(".pay-method-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.method === "Tunai");
+    });
+    syncPaymentBadges();
+    paidAmountStr = String(total);
+    playBeep(680, 0.06);
+    updateCashUI();
+  };
+
+  window.setCategory = (cat) => {
+    activeCategory = cat;
+    showFavoritesOnly = false;
+    document.getElementById("favFilterBtn").classList.remove("active");
+    document.getElementById("favFilterBtn").setAttribute("aria-pressed","false");
+    playBeep(440, 0.05);
+    renderCategories();
+    renderMenu();
+  };
+
+  window.toggleFav = (id) => {
+    if (favorites.has(id)) favorites.delete(id);
+    else favorites.add(id);
+    playBeep(favorites.has(id) ? 720 : 380, 0.06);
+    renderMenu();
+  };
+
+  window.addToCart = (id) => {
+    const existing = cart.find(c => c.id === id);
+    if (existing) existing.qty++;
+    else cart.push({ id, qty: 1 });
+    playBeep(620, 0.07);
+    renderCart();
+  };
+
+  window.changeQty = (id, delta) => {
+    const existing = cart.find(c => c.id === id);
+    if (!existing) return;
+    existing.qty += delta;
+    if (existing.qty <= 0) cart = cart.filter(c => c.id !== id);
+    playBeep(delta > 0 ? 600 : 400, 0.05);
+    renderCart();
+  };
+
+  window.removeItem = (id) => {
+    cart = cart.filter(c => c.id !== id);
+    playBeep(320, 0.07);
+    renderCart();
+  };
+
+  // Confetti Animation
+  function fireConfetti() {
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const pieces = Array.from({ length: 85 }, () => ({
+      x: Math.random() * canvas.width,
+      y: -20 - Math.random() * 100,
+      r: 4 + Math.random() * 5,
+      d: 2 + Math.random() * 4,
+      color: ["#f59e0b", "#ef4444", "#10b981", "#3b82f6", "#111111"][Math.floor(Math.random() * 5)],
+      tilt: Math.random() * 10
+    }));
+    let frame = 0;
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        p.y += p.d;
+        p.x += Math.sin(frame / 10 + p.tilt) * 1.5;
       });
-      // Init
-      updateClock();
-      setInterval(updateClock, 30000);
+      frame++;
+      if (frame < 130) requestAnimationFrame(draw);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    draw();
+  }
+
+  // Event Listeners
+  const searchWrap = document.getElementById("searchWrap");
+  const searchInput = document.getElementById("searchInput");
+
+  document.getElementById("searchToggleBtn").addEventListener("click", () => {
+    searchWrap.classList.add("open");
+    searchInput.focus();
+  });
+
+  searchInput.addEventListener("input", (e) => {
+    searchQuery = e.target.value;
+    renderMenu();
+  });
+
+  searchInput.addEventListener("blur", () => {
+    if (!searchInput.value.trim()) searchWrap.classList.remove("open");
+  });
+
+  document.getElementById("favFilterBtn").addEventListener("click", (e) => {
+    showFavoritesOnly = !showFavoritesOnly;
+    e.currentTarget.classList.toggle("active", showFavoritesOnly);
+    e.currentTarget.setAttribute("aria-pressed",String(showFavoritesOnly));
+    playBeep(500, 0.05);
+    renderMenu();
+  });
+
+  document.getElementById("openCalcBtn").addEventListener("click", () => {
+    if (cart.length === 0) return;
+    playBeep(520, 0.06);
+    updateCashUI();
+    document.getElementById("calcModal").classList.add("show");
+  });
+
+  document.getElementById("closeCalcBtn").addEventListener("click", () => {
+    playBeep(360, 0.05);
+    document.getElementById("calcModal").classList.remove("show");
+  });
+
+  document.querySelectorAll(".pay-method-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".pay-method-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedPayment = btn.dataset.method;
       syncPaymentBadges();
-      renderCategories();
-      renderMenu();
-      renderCart();
-    </script>
-  </body>
+      playBeep(480, 0.05);
+      updateCashUI();
+    });
+  });
+
+  document.getElementById("confirmPayBtn").addEventListener("click", () => {
+    if (cart.length === 0) return;
+    const total = getCartTotal();
+    const paid = selectedPayment === "Tunai" ? (parseInt(paidAmountStr || "0", 10)) : total;
+    if (selectedPayment === "Tunai" && paid < total) {
+      playBeep(240, 0.14, "sawtooth");
+      updateCashUI();
+      return;
+    }
+
+    const change = Math.max(0, paid - total);
+    document.getElementById("calcModal").classList.remove("show");
+    const statusPill = document.getElementById("invoiceStatusPill");
+    statusPill.textContent = "Lunas";
+    statusPill.classList.add("lunas");
+
+    playSuccessChime();
+    fireConfetti();
+    totalStars += 15;
+    document.getElementById("starBadge").textContent = `★ ${totalStars} Bintang`;
+
+    let totalQty = 0;
+    cart.forEach(entry => { totalQty += entry.qty; });
+
+    document.getElementById("modalSummary").innerHTML = `
+      <div><span>Metode</span><strong>${selectedPayment}</strong></div>
+      <div><span>Jumlah Item</span><strong>${totalQty} item</strong></div>
+      <div><span>Total Belanja</span><strong>${formatRp(total)}</strong></div>
+      <div><span>Uang Dibayar</span><strong>${formatRp(paid)}</strong></div>
+      <div><span>Kembalian</span><strong>${formatRp(change)}</strong></div>
+    `;
+    document.getElementById("paidModal").classList.add("show");
+  });
+
+  document.getElementById("modalCloseBtn").addEventListener("click", () => {
+    document.getElementById("paidModal").classList.remove("show");
+    setMobileCart(false);
+    cart = [];
+    paidAmountStr = "";
+    renderCart();
+  });
+
+  document.getElementById("resetCartBtn").addEventListener("click", () => {
+    cart = [];
+    paidAmountStr = "";
+    playBeep(350, 0.08);
+    renderCart();
+  });
+
+  document.getElementById("muteBtn").addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    document.getElementById("muteBtn").textContent = soundEnabled ? "🔊" : "🔇";
+    document.getElementById("muteBtn").setAttribute("aria-pressed", String(soundEnabled));
+  });
+
+  function updateClock() {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const opts = { weekday: 'long', day: '2-digit', month: 'short', year: 'numeric' };
+    document.getElementById("receiptDate").textContent = `${now.toLocaleDateString('id-ID', opts)} - ${hh}:${mm} WIB`;
+  }
+
+  // Compact cart for phones and narrow portrait screens.
+  function setMobileCart(open) {
+    document.getElementById("orderPanel").classList.toggle("show",open);
+    document.getElementById("cartScrim").classList.toggle("show",open);
+    document.getElementById("mobileCartToggle").setAttribute("aria-expanded",String(open));
+  }
+  document.getElementById("mobileCartToggle").addEventListener("click",()=>setMobileCart(true));
+  document.getElementById("mobileCartClose").addEventListener("click",()=>setMobileCart(false));
+  document.getElementById("cartScrim").addEventListener("click",()=>setMobileCart(false));
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"){
+      if(document.getElementById("paidModal").classList.contains("show")) return;
+      if(document.getElementById("calcModal").classList.contains("show")) document.getElementById("closeCalcBtn").click();
+      else setMobileCart(false);
+    }
+  });
+  // Init
+  updateClock();
+  setInterval(updateClock, 30000);
+  syncPaymentBadges();
+  renderCategories();
+  renderMenu();
+  renderCart();
+</script>
+</body>
 </html>
